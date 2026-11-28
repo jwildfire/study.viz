@@ -6,7 +6,11 @@ functionality-first account of what a user can now do. The GitHub release publis
 the section here when the release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
-# study.viz v0.1.0 (Upcoming)
+# study.viz v0.1.0.9000 (Upcoming)
+
+_Nothing merged yet._
+
+# study.viz v0.1.0
 
 **See it move:** the [annotated v0.1.0 demo](https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.1.0-demo/) has captures and try-it steps, and lists what it did not check.
 
