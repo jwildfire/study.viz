@@ -102,7 +102,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # Also that the commit is on safety.viz's dev branch, as the record says.
+      # Also that the commit is the one safety.viz's tag names, as the record says.
       - name: Copied safety.viz bundle equals its source
         run: npm run safety-viz:check-source
         env:
