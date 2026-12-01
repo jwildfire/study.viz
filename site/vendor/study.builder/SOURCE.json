@@ -1,18 +1,18 @@
 {
   "bundle": "study.builder bundle and the files its R reads",
   "repository": "https://github.com/jwildfire/study.builder",
-  "ref": "v0.5.2",
-  "commit": "b6ac9458103926828393979a1086ce5b3a397af0",
-  "version": "0.5.2",
+  "ref": "v0.6.1",
+  "commit": "003fad97fc981396e0b2c809d232fd516bd4f331",
+  "version": "0.6.1",
   "license": "Apache-2.0",
-  "tag": "v0.5.2",
+  "tag": "v0.6.1",
   "merged_to_dev": false,
   "files": [
     {
       "file": "study.builder.js",
       "source": "dist/study.builder.js",
-      "sha256": "08cfffa49892992aec5d89fafe614ad7f869c08db5e3c4664a3aec68bc906439",
-      "bytes": 174101
+      "sha256": "df7b42db56e0385a75e0e2e6d0f87e4784bd850b6ea2f539269140f3635f5d00",
+      "bytes": 175027
     },
     {
       "file": "study.viewer.js",
@@ -537,16 +537,46 @@
       "bytes": 8506
     },
     {
+      "file": "protocols/cdisc-pilot.study.json.gz",
+      "source": "protocols/cdisc-pilot.study.json.gz",
+      "sha256": "dee2592b34e10274c4557fed9cce1f384c1e3eed98a481befa1e57860c73085b",
+      "bytes": 2423622
+    },
+    {
+      "file": "protocols/cdisc-pilot-devices.study.json.gz",
+      "source": "protocols/cdisc-pilot-devices.study.json.gz",
+      "sha256": "dcefc89f077af5cbd5d7daebcc8ed5afd2bed993046a70f7a1b4b13b039d1ac2",
+      "bytes": 2431418
+    },
+    {
+      "file": "protocols/alexion-wilsons.study.json.gz",
+      "source": "protocols/alexion-wilsons.study.json.gz",
+      "sha256": "f3b8952cc3edd6b3d58876811eb423c7c4cea9d1d6a44b3f61b2d9330dd33c1e",
+      "bytes": 261488
+    },
+    {
+      "file": "protocols/lilly-nasal-glucagon.study.json.gz",
+      "source": "protocols/lilly-nasal-glucagon.study.json.gz",
+      "sha256": "cd88deae7d612084fad340846f34d281f615db27f0e14ea2f52b286900546878",
+      "bytes": 673324
+    },
+    {
+      "file": "protocols/observational.study.json.gz",
+      "source": "protocols/observational.study.json.gz",
+      "sha256": "27a6df84abb9068b34be5f66419e57427b2ce0af9c69cbb681537b56d5336a2f",
+      "bytes": 591854
+    },
+    {
       "file": "studies/index.json",
       "source": "studies/index.json",
-      "sha256": "cba2bc0232dfcd0146005d7d06caf35fa28175ca0f659a66b4257c6fff12ff57",
-      "bytes": 39877
+      "sha256": "c8d3cbba9d0a57145ae810b48df268e8127d1846fe68c2abfabf3fb792d5eb98",
+      "bytes": 42534
     },
     {
       "file": "presets/index.json",
       "source": "presets/index.json",
-      "sha256": "8967fbbea2ee076afbb5f332799d091c7bcab558a1c74a6647e4dddeefb52732",
-      "bytes": 31590
+      "sha256": "e19d875c17e262edcc89b6006201a9f7e0626cfd4464fef0add43a23f5c49e46",
+      "bytes": 31985
     },
     {
       "file": "presets/phase1-small.study.json.gz",
@@ -565,6 +595,18 @@
       "source": "presets/cdisc-pilot-protocol.study.json.gz",
       "sha256": "d86727f4767a7e0f3795810b847f1f862053c602bd9acd95e3dc8a5d18d9afb5",
       "bytes": 2313688
+    },
+    {
+      "file": "presets/phase2-many-outliers.study.json.gz",
+      "source": "presets/phase2-many-outliers.study.json.gz",
+      "sha256": "917e5edd2ffab1d25f37bb8243b55de6d28954d884a9367b6f68af9bea6a5cfd",
+      "bytes": 8067830
+    },
+    {
+      "file": "presets/phase3-large.study.json.gz",
+      "source": "presets/phase3-large.study.json.gz",
+      "sha256": "5c43b37af6b735ce8d754200f5d174fb4cc4b9e45494e7dea6b59f360a41de36",
+      "bytes": 4322726
     },
     {
       "file": "LICENSE",

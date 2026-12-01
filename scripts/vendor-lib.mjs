@@ -221,7 +221,7 @@ export const STUDY_BUILDER = {
   directory: 'site/vendor/study.builder',
   // The release the copy is made from. While it names a release candidate,
   // move it to the release when that is out, and copy again.
-  tag: 'v0.5.2',
+  tag: 'v0.6.1',
   global: 'StudyBuilder',
   files: [
     { file: 'study.builder.js', source: 'dist/study.builder.js' },
@@ -318,6 +318,14 @@ export const STUDY_BUILDER = {
     'protocols/alexion-wilsons.protocol.json',
     'protocols/lilly-nasal-glucagon.protocol.json',
     'protocols/observational.protocol.json',
+    // The study study.builder v0.6.0 saved for each example protocol, which the
+    // studies feed below names with its checksum. The app opens none of them:
+    // it mounts the builder without its own list of studies.
+    'protocols/cdisc-pilot.study.json.gz',
+    'protocols/cdisc-pilot-devices.study.json.gz',
+    'protocols/alexion-wilsons.study.json.gz',
+    'protocols/lilly-nasal-glucagon.study.json.gz',
+    'protocols/observational.study.json.gz',
     // The studies feed: it names each example protocol's licence and the
     // attribution CDISC asks for, which the app shows under the builder (#423)
     // wherever the widget shows none of its own (#428).
@@ -327,6 +335,9 @@ export const STUDY_BUILDER = {
     'presets/phase1-small.study.json.gz',
     'presets/phase2-oncology.study.json.gz',
     'presets/cdisc-pilot-protocol.study.json.gz',
+    // The two ready-made studies study.builder v0.6.0 saved, which its list names.
+    'presets/phase2-many-outliers.study.json.gz',
+    'presets/phase3-large.study.json.gz',
     'LICENSE'
   ].map((entry) => (typeof entry === 'string' ? { file: entry, source: entry } : entry))
 };
