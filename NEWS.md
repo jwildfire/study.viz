@@ -8,7 +8,9 @@ the section here when the release-candidate pull request (dev -> main) merges an
 
 # study.viz v0.1.0.9000 (Upcoming)
 
-_Nothing merged yet._
+## Also in this release
+
+- **The charts are safety.viz v1.14.0's bundle, and the footer says so.** The bundle is the same bytes as v1.13.0's, so no chart changes. [#55](https://github.com/jwildfire/study.viz/issues/55)
 
 # study.viz v0.1.0
 
