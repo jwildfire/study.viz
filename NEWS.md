@@ -11,6 +11,7 @@ the section here when the release-candidate pull request (dev -> main) merges an
 ## Also in this release
 
 - **The charts are safety.viz v1.14.0's bundle, and the footer says so.** The bundle is the same bytes as v1.13.0's, so no chart changes. [#55](https://github.com/jwildfire/study.viz/issues/55)
+- **The app's files are study.viz's own.** safety.viz no longer carries the app, so the record that held each copied file to safety.viz's commit is retired with its checks, and `scripts/compare-demos.mjs` with it. study.builder is now copied straight from its release tag. [#38](https://github.com/jwildfire/study.viz/issues/38), [obot.roadmap#441](https://github.com/jwildfire/obot.roadmap/issues/441)
 
 # study.viz v0.1.0
 

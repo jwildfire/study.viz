@@ -19,7 +19,6 @@ const read = (file) =>
 
 const CHECK_NAME = 'Build, format, and test';
 const COPIES = [
-  'copied',
   'safety-viz',
   'bio-viz',
   'statistics',
@@ -115,8 +114,8 @@ describe('the required check', () => {
       expect(step.env, step.name).toEqual({ GITHUB_TOKEN: '${{ github.token }}' });
       expect(SOURCE_CHECKS, step.name).toContain(String(step.run).trim());
     }
-    // The checks that ask GitHub's API for safety.viz are handed it: unauthenticated, the API's limit is per address.
-    for (const copy of ['copied', 'safety-viz']) {
+    // The check that asks GitHub's API for safety.viz is handed it: unauthenticated, the API's limit is per address.
+    for (const copy of ['safety-viz']) {
       const step = jobs[0].steps.find(
         (one) => String(one.run).trim() === `npm run ${copy}:check-source`
       );
