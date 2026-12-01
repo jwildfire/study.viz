@@ -37,11 +37,7 @@ name: Update evidence baselines
 #
 # What differs from safety.viz's workflow: study.viz keeps no evidence.json, so
 # nothing rebuilds one; the browser tests are run directly, as the check runs
-# them; and the builds are the two the check makes before them. A baseline that
-# is rewritten is no longer the file copied from safety.viz, so the record of
-# the copy has to let it go before the check passes again: the picture is
-# listed under `left` in scripts/copied-lib.mjs, with the reason, and
-# scripts/copied.mjs writes the record again.
+# them; and the builds are the two the check makes before them.
 
 on:
   workflow_dispatch:

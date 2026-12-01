@@ -12,8 +12,6 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "demo-path": "node scripts/site.mjs && playwright test -c playwright.demo-path.config.js",
-    "copied:check": "node scripts/copied.mjs --check",
-    "copied:check-source": "node scripts/copied.mjs --check-source",
     "safety-viz:check": "node scripts/vendor-safety-viz.mjs --check",
     "safety-viz:check-source": "node scripts/vendor-safety-viz.mjs --check-source",
     "demo-data:check": "node scripts/check-demo-data.mjs",

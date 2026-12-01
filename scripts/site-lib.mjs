@@ -2,7 +2,7 @@
 // assemble into _site/. Plain Node, no framework, and every internal URL
 // relative, so one build serves the site root, /dev/, and /pr/{N}/ unchanged.
 // This is the demo half of safety.viz’s scripts/site-lib.mjs: the docs-site
-// generators stay in safety.viz (scripts/copied-lib.mjs lists what was cut).
+// generators stay in safety.viz.
 
 import { LOGO_HREF } from '../src/app/styles.js';
 import {
