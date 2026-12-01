@@ -524,10 +524,10 @@ above.
 
 ## Ready-made simulated studies and example protocols (#424)
 
-The demo app's study chip offers three ready-made simulated studies, and Build
+The demo app's study chip offers five ready-made simulated studies, and Build
 a study offers five example protocols. Both come with
 [study.builder](https://github.com/jwildfire/study.builder) and are copied with
-it into `site/vendor/study.builder/` from its v0.5.2 release (commit b6ac945).
+it into `site/vendor/study.builder/` from its v0.6.1 release (commit 003fad9).
 None is made or changed here, and `SOURCE.json` beside the copy records the
 commit and each file's checksum:
 
@@ -539,13 +539,15 @@ npm run study-builder:check-source          # files against the commit
 
 They are not among the eleven datasets above.
 
-### The three ready-made studies
+### The five ready-made studies
 
-| Study, as the chip names it | File                                         | What study.builder was asked for                                                                   | Protocol followed                                               |
-| --------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| READY-P1                    | `presets/phase1-small.study.json.gz`         | Phase 1, oncology: 40 participants at 4 sites over 6 months, every monthly snapshot kept; seed 101 | none                                                            |
-| READY-P2                    | `presets/phase2-oncology.study.json.gz`      | Phase 2, oncology: 150 participants at 20 sites over 9 months; seed 202                            | none                                                            |
-| PILOT-PROTOCOL              | `presets/cdisc-pilot-protocol.study.json.gz` | Phase 2: 120 participants at 12 sites over 7 months, every monthly snapshot kept; seed 505         | `protocols/cdisc-pilot.protocol.json`, the CDISC pilot protocol |
+| Study, as the chip names it | File                                         | What study.builder was asked for                                                                                    | Protocol followed                                               |
+| --------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| READY-P1                    | `presets/phase1-small.study.json.gz`         | Phase 1, oncology: 40 participants at 4 sites over 6 months, every monthly snapshot kept; seed 101                  | none                                                            |
+| READY-P2                    | `presets/phase2-oncology.study.json.gz`      | Phase 2, oncology: 150 participants at 20 sites over 9 months; seed 202                                             | none                                                            |
+| OUTLIERS-P2                 | `presets/phase2-many-outliers.study.json.gz` | Phase 2, virology, many outliers: 200 participants at 25 sites over 9 months, every monthly snapshot kept; seed 303 | none                                                            |
+| LARGE-P3                    | `presets/phase3-large.study.json.gz`         | Phase 3, inflammation: 500 participants at 60 sites over 12 months, the last snapshot only; seed 404                | none                                                            |
+| PILOT-PROTOCOL              | `presets/cdisc-pilot-protocol.study.json.gz` | Phase 2: 120 participants at 12 sites over 7 months, every monthly snapshot kept; seed 505                          | `protocols/cdisc-pilot.protocol.json`, the CDISC pilot protocol |
 
 - Every row is synthetic: no real participant or site is in any of them.
 - study.builder made each from the settings in `presets/index.json`, which also
@@ -632,10 +634,14 @@ They are not among the eleven datasets above.
   builds it from the sample study that ships with
   [gsm.core](https://github.com/Gilead-Public/gsm.core), which is licensed
   **Apache-2.0**. demo-301 itself states no licence.
-- The **three ready-made simulated studies** under
+- The **five ready-made simulated studies** under
   `site/vendor/study.builder/presets/` are synthetic, made by
   [study.builder](https://github.com/jwildfire/study.builder) (**Apache-2.0**)
   with a modified copy of gsm.datasim 2.1.0 (**Apache License (>= 2)**).
+- The **five studies saved for the example protocols**,
+  `site/vendor/study.builder/protocols/*.study.json.gz`, are synthetic and made
+  the same way. They come with study.builder v0.6.1, whose studies feed names
+  them; the app does not offer them.
 - The **five example protocols** under `site/vendor/study.builder/protocols/`
   are changed from CDISC's example study definitions in
   [DDF-RA](https://github.com/cdisc-org/DDF-RA), used under **CC-BY-4.0**:

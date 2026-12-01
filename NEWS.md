@@ -8,6 +8,10 @@ the section here when the release-candidate pull request (dev -> main) merges an
 
 # study.viz v0.1.0.9000 (Upcoming)
 
+## What's new
+
+- **Two more ready-made simulated studies.** The study chip and the Studies view list five of study.builder's ready-made studies: OUTLIERS-P2, a Phase 2 study of 200 participants at 25 sites where more sites stand out, and LARGE-P3, a Phase 3 study of 500 participants at 60 sites. They come with study.builder v0.6.1, now the copy here. [#56](https://github.com/jwildfire/study.viz/issues/56)
+
 ## Also in this release
 
 - **The charts are safety.viz v1.14.0's bundle, and the footer says so.** The bundle is the same bytes as v1.13.0's, so no chart changes. [#55](https://github.com/jwildfire/study.viz/issues/55)

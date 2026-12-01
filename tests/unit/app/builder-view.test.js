@@ -717,16 +717,31 @@ describe('Build a study, on the data view', () => {
     expect(built.map((entry) => entry.id)).toEqual([
       'preset:phase1-small',
       'preset:phase2-oncology',
-      'preset:cdisc-pilot-protocol'
+      'preset:phase2-many-outliers',
+      'preset:phase3-large',
+      'preset:cdisc-pilot-protocol',
+      'protocol:cdisc-pilot',
+      'protocol:cdisc-pilot-devices',
+      'protocol:alexion-wilsons',
+      'protocol:lilly-nasal-glucagon',
+      'protocol:observational'
     ]);
     for (const entry of built) {
       expect(sha256(entry.build.url.replace('../', '')), entry.id).toBe(entry.build.sha256);
     }
-    // A ready-made study has the key it had in study.builder v0.5.0 and v0.5.1.
+    // A ready-made study of study.builder v0.5.0 has the key it had in v0.5.0
+    // and v0.5.1; the studies v0.6.0 saved have the keys it gave them.
     expect(built.map((entry) => entry.build.key)).toEqual([
       'sha256:45b7142bb06f5fee9d81a90e1b34668a87653a29ba13eeedc08f1d2af2838dca',
       'sha256:001a419ded7a107c6f2ee8b932fb70578550b5830f67a134e0321f4682f488e9',
-      'sha256:9e41ba70f50756281cc1d75663231303257bf61c7dcb1eed6bfc0297c5923cd1'
+      'sha256:a0eb2e7ffa88d0f639bcdd8036b51e536adbc5d069592c91d775d56741f6002b',
+      'sha256:896e1396a2759084183fa1eb39609bab5333b07cb746f630ee700745b9ab2205',
+      'sha256:9e41ba70f50756281cc1d75663231303257bf61c7dcb1eed6bfc0297c5923cd1',
+      'sha256:d59cca8611e0f69beb11c210a845451b0f5960c41e36cf725c69f5d26744426d',
+      'sha256:74b0cc16be10f6e4403c3d16693655ae0ebf90de6ea34cacc4aa7960954f414f',
+      'sha256:a5fe1b0a728d8a815b20bc54fd33729a7e66cf6565eeb3a9ebe0c2209e3d08d4',
+      'sha256:9037295622718e01e1a8e9943942f5666b254d4b1680525ffed2afbe7d520231',
+      'sha256:c0d7d26f5432973ed6e6620c67d8a2c955db1943081878b87eb910dc4b58e5a0'
     ]);
   });
 
@@ -767,7 +782,7 @@ describe('Build a study, on the data view', () => {
   // What a study says of itself (#428). study.builder v0.5.1 still wrote plain
   // "gsm.datasim" into every study's own notes, crediting Gilead's simulator
   // with what only the modified copy has; v0.5.2 names the copy in each.
-  it('APP-LIB-044: no sentence in the notes of the three copied ready-made studies names gsm.datasim without saying it is the modified copy, and every raw table says it was made by "gsm.datasim (modified copy)"; each study has the key it had in study.builder v0.5.0 and v0.5.1 (#428)', () => {
+  it('APP-LIB-044: no sentence in the notes of the copied ready-made studies names gsm.datasim without saying it is the modified copy, and every raw table says it was made by "gsm.datasim (modified copy)"; each study has the key its list names, and the three study.builder v0.5.0 had keep the keys they had in v0.5.0 and v0.5.1 (#428)', () => {
     // A sentence names the simulator plainly when it names gsm.datasim and
     // does not say "modified copy of gsm.datasim", or names it again as
     // anything but that or Gilead's own.
@@ -790,6 +805,8 @@ describe('Build a study, on the data view', () => {
     expect(hosted.map((preset) => preset.study)).toEqual([
       'phase1-small.study.json.gz',
       'phase2-oncology.study.json.gz',
+      'phase2-many-outliers.study.json.gz',
+      'phase3-large.study.json.gz',
       'cdisc-pilot-protocol.study.json.gz'
     ]);
     const keys = [];
@@ -819,6 +836,8 @@ describe('Build a study, on the data view', () => {
     expect(keys).toEqual([
       'sha256:45b7142bb06f5fee9d81a90e1b34668a87653a29ba13eeedc08f1d2af2838dca',
       'sha256:001a419ded7a107c6f2ee8b932fb70578550b5830f67a134e0321f4682f488e9',
+      'sha256:a0eb2e7ffa88d0f639bcdd8036b51e536adbc5d069592c91d775d56741f6002b',
+      'sha256:896e1396a2759084183fa1eb39609bab5333b07cb746f630ee700745b9ab2205',
       'sha256:9e41ba70f50756281cc1d75663231303257bf61c7dcb1eed6bfc0297c5923cd1'
     ]);
     // The study that followed a protocol says whose study design made its visits.
