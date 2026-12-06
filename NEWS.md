@@ -11,6 +11,7 @@ the section here when the release-candidate pull request (dev -> main) merges an
 ## What's new
 
 - **Two more ready-made simulated studies.** The study chip and the Studies view list five of study.builder's ready-made studies: OUTLIERS-P2, a Phase 2 study of 200 participants at 25 sites where more sites stand out, and LARGE-P3, a Phase 3 study of 500 participants at 60 sites. They come with study.builder v0.6.1, now the copy here. [#56](https://github.com/jwildfire/study.viz/issues/56)
+- **Adverse event rates on a simulated study count everyone enrolled.** The Adverse Event Explorer and Adverse Event Timelines left out participants with no adverse event on a study from study.builder, so the explorer's rates were too high: on PILOT-PROTOCOL it showed 64 participants where 81 are enrolled. Both charts now count every participant in the subject-level file. The demo studies are unchanged. [#60](https://github.com/jwildfire/study.viz/issues/60)
 
 ## Also in this release
 
