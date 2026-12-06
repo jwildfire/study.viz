@@ -529,10 +529,10 @@ above.
 
 ## Ready-made simulated studies and example protocols (#424)
 
-The demo app's study chip offers five ready-made simulated studies, and Build
+The demo app's study chip offers six ready-made simulated studies, and Build
 a study offers five example protocols. Both come with
 [study.builder](https://github.com/jwildfire/study.builder) and are copied with
-it into `site/vendor/study.builder/` from its v0.6.1 release (commit 003fad9).
+it into `site/vendor/study.builder/` from its v0.8.0 release (commit 9d3bcfc).
 None is made or changed here, and `SOURCE.json` beside the copy records the
 commit and each file's checksum:
 
@@ -542,17 +542,24 @@ npm run study-builder:check                 # files against the record
 npm run study-builder:check-source          # files against the commit
 ```
 
+The copy also carries study.builder's index of gsm workflows,
+`vendor/gsm/index.json` and `vendor/gsm/manifest.csv`: a row for each workflow
+file at the package versions study.builder uses, and the commit of each
+package. R reads neither. A unit test holds this app's own copies of gsm's
+workflows to them.
+
 They are not among the eleven datasets above.
 
-### The five ready-made studies
+### The six ready-made studies
 
-| Study, as the chip names it | File                                         | What study.builder was asked for                                                                                    | Protocol followed                                               |
-| --------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| READY-P1                    | `presets/phase1-small.study.json.gz`         | Phase 1, oncology: 40 participants at 4 sites over 6 months, every monthly snapshot kept; seed 101                  | none                                                            |
-| READY-P2                    | `presets/phase2-oncology.study.json.gz`      | Phase 2, oncology: 150 participants at 20 sites over 9 months; seed 202                                             | none                                                            |
-| OUTLIERS-P2                 | `presets/phase2-many-outliers.study.json.gz` | Phase 2, virology, many outliers: 200 participants at 25 sites over 9 months, every monthly snapshot kept; seed 303 | none                                                            |
-| LARGE-P3                    | `presets/phase3-large.study.json.gz`         | Phase 3, inflammation: 500 participants at 60 sites over 12 months, the last snapshot only; seed 404                | none                                                            |
-| PILOT-PROTOCOL              | `presets/cdisc-pilot-protocol.study.json.gz` | Phase 2: 120 participants at 12 sites over 7 months, every monthly snapshot kept; seed 505                          | `protocols/cdisc-pilot.protocol.json`, the CDISC pilot protocol |
+| Study, as the chip names it | File                                           | What study.builder was asked for                                                                                                              | Protocol followed                                               |
+| --------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| READY-P1                    | `presets/phase1-small.study.json.gz`           | Phase 1, oncology: 40 participants at 4 sites over 6 months, every monthly snapshot kept; seed 101                                            | none                                                            |
+| READY-P2                    | `presets/phase2-oncology.study.json.gz`        | Phase 2, oncology: 150 participants at 20 sites over 9 months; seed 202                                                                       | none                                                            |
+| OUTLIERS-P2                 | `presets/phase2-many-outliers.study.json.gz`   | Phase 2, virology, many outliers: 200 participants at 25 sites over 9 months, every monthly snapshot kept; seed 303                           | none                                                            |
+| LARGE-P3                    | `presets/phase3-large.study.json.gz`           | Phase 3, inflammation: 500 participants at 60 sites over 12 months, the last snapshot only; seed 404                                          | none                                                            |
+| PILOT-PROTOCOL              | `presets/cdisc-pilot-protocol.study.json.gz`   | Phase 2: 120 participants at 12 sites over 7 months, every monthly snapshot kept; seed 505                                                    | `protocols/cdisc-pilot.protocol.json`, the CDISC pilot protocol |
+| PILOT-MONITORING            | `presets/cdisc-pilot-monitoring.study.json.gz` | Phase 2, with the query, data entry and data change tables: 120 participants at 12 sites over 7 months, every monthly snapshot kept; seed 505 | `protocols/cdisc-pilot.protocol.json`, the CDISC pilot protocol |
 
 - Every row is synthetic: no real participant or site is in any of them.
 - study.builder made each from the settings in `presets/index.json`, which also
@@ -570,6 +577,13 @@ They are not among the eleven datasets above.
   protocol's indication is Alzheimer's disease: the simulator has three areas.
   Its file carries the protocol it followed, so the attribution below goes with
   it too.
+- PILOT-MONITORING is the PILOT-PROTOCOL study with three more tables: data
+  queries, data entry and data changes. With them, study.builder runs gsm's
+  four data quality metrics beside the other eight. It has the same design and
+  seed, but the extra tables change what the simulator draws, so its sites and
+  participants differ. The simulator makes the three tables alike at every
+  site, so no site stands out on those four metrics. It follows the same
+  protocol, and carries it too.
 
 ### The five example protocols
 
@@ -639,13 +653,13 @@ They are not among the eleven datasets above.
   builds it from the sample study that ships with
   [gsm.core](https://github.com/Gilead-Public/gsm.core), which is licensed
   **Apache-2.0**. demo-301 itself states no licence.
-- The **five ready-made simulated studies** under
+- The **six ready-made simulated studies** under
   `site/vendor/study.builder/presets/` are synthetic, made by
   [study.builder](https://github.com/jwildfire/study.builder) (**Apache-2.0**)
   with a modified copy of gsm.datasim 2.1.0 (**Apache License (>= 2)**).
 - The **five studies saved for the example protocols**,
   `site/vendor/study.builder/protocols/*.study.json.gz`, are synthetic and made
-  the same way. They come with study.builder v0.6.1, whose studies feed names
+  the same way. They come with study.builder v0.8.0, whose studies feed names
   them; the app does not offer them.
 - The **five example protocols** under `site/vendor/study.builder/protocols/`
   are changed from CDISC's example study definitions in
@@ -679,7 +693,7 @@ lines; safety.viz's own copy carries none in the file (#263).
 | [workr](https://github.com/Gilead-Public/workr)                            | 1.1.0   | MIT + file LICENSE                                              | Built for R in the browser                                                  |
 | [gsm.kri](https://github.com/Gilead-Public/gsm.kri)                        | 1.7.0   | Apache License (>= 2)                                           | Eight metric workflows and one R file, copied; the package is not installed |
 | [gsm.viz](https://github.com/Gilead-Public/gsm.viz)                        | 2.4.1   | Apache-2.0, by its `LICENSE` file; its `package.json` names ISC | Its built bundle, copied                                                    |
-| [study.builder](https://github.com/jwildfire/study.builder)                | 0.5.2   | Apache-2.0                                                      | Its two built bundles and the files its R reads, copied, for Build a study  |
+| [study.builder](https://github.com/jwildfire/study.builder)                | 0.8.0   | Apache-2.0                                                      | Its two built bundles and the files its R reads, copied, for Build a study  |
 | A modified copy of [gsm.datasim](https://github.com/jwildfire/gsm.datasim) | 2.1.0   | Apache License (>= 2)                                           | Its R source, copied inside the copy of study.builder                       |
 
 - The versions and tags are in `site/vendor/r-wasm/pins.json` and in the

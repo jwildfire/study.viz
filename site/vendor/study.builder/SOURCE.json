@@ -1,18 +1,18 @@
 {
   "bundle": "study.builder bundle and the files its R reads",
   "repository": "https://github.com/jwildfire/study.builder",
-  "ref": "v0.6.1",
-  "commit": "003fad97fc981396e0b2c809d232fd516bd4f331",
-  "version": "0.6.1",
+  "ref": "v0.8.0",
+  "commit": "9d3bcfcb21c8d7dff2e4004b16575d3e4a8e2ece",
+  "version": "0.8.0",
   "license": "Apache-2.0",
-  "tag": "v0.6.1",
+  "tag": "v0.8.0",
   "merged_to_dev": false,
   "files": [
     {
       "file": "study.builder.js",
       "source": "dist/study.builder.js",
-      "sha256": "df7b42db56e0385a75e0e2e6d0f87e4784bd850b6ea2f539269140f3635f5d00",
-      "bytes": 175027
+      "sha256": "851d6ccbd7ec07cc8e16cada6d8f8ae352c94b1a2ac4718562d406b661496819",
+      "bytes": 176442
     },
     {
       "file": "study.viewer.js",
@@ -23,8 +23,8 @@
     {
       "file": "r/builder.R",
       "source": "r/builder.R",
-      "sha256": "57ee744bb0f33b43518ef6ee2d1517b61b3a92196dd503f310162ee5cc94358f",
-      "bytes": 33915
+      "sha256": "6e85babdcf4a4cfec1e3132d9e0f5444991909eec95bd8f7b3daa74f90ddd816",
+      "bytes": 36456
     },
     {
       "file": "vendor/gsm.datasim/R/Raw_AE.R",
@@ -387,6 +387,30 @@
       "bytes": 2386
     },
     {
+      "file": "vendor/gsm.kri/workflow/2_metrics/kri0008.yaml",
+      "source": "vendor/gsm.kri/workflow/2_metrics/kri0008.yaml",
+      "sha256": "56f384ed740b49b357a899de84821821cdf976fb3fff9dfe23ddbf3a224b302d",
+      "bytes": 2360
+    },
+    {
+      "file": "vendor/gsm.kri/workflow/2_metrics/kri0009.yaml",
+      "source": "vendor/gsm.kri/workflow/2_metrics/kri0009.yaml",
+      "sha256": "b08eda9c62e4978456f6cb91088452ba2663e8e3c7d535ead011c7269962fb98",
+      "bytes": 2574
+    },
+    {
+      "file": "vendor/gsm.kri/workflow/2_metrics/kri0010.yaml",
+      "source": "vendor/gsm.kri/workflow/2_metrics/kri0010.yaml",
+      "sha256": "3e7caa20449a1af6a7542ab70fb95efd1e557a588f184e69be9c2d97249e7f49",
+      "bytes": 2308
+    },
+    {
+      "file": "vendor/gsm.kri/workflow/2_metrics/kri0011.yaml",
+      "source": "vendor/gsm.kri/workflow/2_metrics/kri0011.yaml",
+      "sha256": "342c718a4e458327d0eff5741e3615fcabeae4781003688878f109bf1eb432c2",
+      "bytes": 2298
+    },
+    {
       "file": "vendor/gsm.kri/workflow/2_metrics/kri0012.yaml",
       "source": "vendor/gsm.kri/workflow/2_metrics/kri0012.yaml",
       "sha256": "cbd774c1c967daffd3fadc352d83bd3d1372351e42a524f56a342f32279d0bc6",
@@ -401,8 +425,8 @@
     {
       "file": "vendor/gsm.kri/SOURCE.json",
       "source": "vendor/gsm.kri/SOURCE.json",
-      "sha256": "46e47f594303839f185dee5a4084800f79c1e9e04b4914865ad0e179ed38e765",
-      "bytes": 2283
+      "sha256": "116a35952b318a2d89f804091c3e22183e2c9ac636d03f02f8e6e160d2e825c9",
+      "bytes": 3171
     },
     {
       "file": "vendor/gsm.kri/LICENSE.md",
@@ -447,6 +471,18 @@
       "bytes": 10468
     },
     {
+      "file": "vendor/gsm/index.json",
+      "source": "vendor/gsm/index.json",
+      "sha256": "a54d481868aa20b9e4b3099a588113c103773acc92753c204367a0323051ccc6",
+      "bytes": 104899
+    },
+    {
+      "file": "vendor/gsm/manifest.csv",
+      "source": "vendor/gsm/manifest.csv",
+      "sha256": "c5e7db770bcf6c0116d9ee3f40830e91047fead0c06c9a8c3be772280477aa18",
+      "bytes": 1179
+    },
+    {
       "file": "workflows/adam/ADAE.yaml",
       "source": "workflows/adam/ADAE.yaml",
       "sha256": "fc74f541da8ec1b61b6678deb2ca12e0884ec9f0e7223f1bce5633124ceb5a53",
@@ -473,8 +509,8 @@
     {
       "file": "workflows/adam/ADSL.yaml",
       "source": "workflows/adam/ADSL.yaml",
-      "sha256": "a5756234c1624a56c04f3e9509b5159f1abd9bd4aa3144bd6633797d3ce3ff0f",
-      "bytes": 1921
+      "sha256": "3f7fce9ee99ec467c7bef6052ba2cff537410f65a7ed23c724a650234d62cb48",
+      "bytes": 1922
     },
     {
       "file": "workflows/adam/ADVS.yaml",
@@ -505,6 +541,60 @@
       "source": "workflows/analysis/EfficacyModel.R",
       "sha256": "620c769333b831a53a1e40dcf0ba44aad7eeb3c9fb4c6a1a0be5d6a9a4cd3e85",
       "bytes": 3769
+    },
+    {
+      "file": "workflows/sdtm/DM.yaml",
+      "source": "workflows/sdtm/DM.yaml",
+      "sha256": "886e8b8b9df7f442888b622b1ebed7061058ffc13e2ad6c7d9eb967fa5563df7",
+      "bytes": 2940
+    },
+    {
+      "file": "workflows/sdtm/AE.yaml",
+      "source": "workflows/sdtm/AE.yaml",
+      "sha256": "00438564fd281ee0d0f8ff02708de45dacc44fb9ad67326923a2860d396f7e58",
+      "bytes": 2523
+    },
+    {
+      "file": "workflows/sdtm/LB.yaml",
+      "source": "workflows/sdtm/LB.yaml",
+      "sha256": "46439f616969e8e022aefa6521d5ad214c61c333d3226f6e9228def6487b0970",
+      "bytes": 3526
+    },
+    {
+      "file": "workflows/sdtm/Sdtm.R",
+      "source": "workflows/sdtm/Sdtm.R",
+      "sha256": "a51118316f8aca5a2b4901159b0b182717b7bb84b069eed20d493a6989d9e681",
+      "bytes": 16917
+    },
+    {
+      "file": "workflows/admiral/ADSL.yaml",
+      "source": "workflows/admiral/ADSL.yaml",
+      "sha256": "f70d656cf20c1324cd28439e7ce96f6a1ff7ed16911d0705bd8c67afb356963b",
+      "bytes": 1455
+    },
+    {
+      "file": "workflows/admiral/ADAE.yaml",
+      "source": "workflows/admiral/ADAE.yaml",
+      "sha256": "d17392988aecb28d943e2fe78b725a67efcb918ae62f7d4003d7cb923024b9b3",
+      "bytes": 2577
+    },
+    {
+      "file": "workflows/admiral/ADLB.yaml",
+      "source": "workflows/admiral/ADLB.yaml",
+      "sha256": "ce111fab4e4f32df9bf2ffd0117dbae9b6c08717f8c59ac9f48f4a2eff5da650",
+      "bytes": 3165
+    },
+    {
+      "file": "workflows/admiral/ADLBHY.yaml",
+      "source": "workflows/admiral/ADLBHY.yaml",
+      "sha256": "4065f7d891d78f4e821f20c045d3f5190bddc2f282dc7ab4ad868cec28aa7f1d",
+      "bytes": 1945
+    },
+    {
+      "file": "workflows/admiral/Admiral.R",
+      "source": "workflows/admiral/Admiral.R",
+      "sha256": "46c06905888c3f3a7941fe8c721fab55583b99507e6d19a1ee09c5999dbda866",
+      "bytes": 9267
     },
     {
       "file": "protocols/cdisc-pilot.protocol.json",
@@ -539,74 +629,80 @@
     {
       "file": "protocols/cdisc-pilot.study.json.gz",
       "source": "protocols/cdisc-pilot.study.json.gz",
-      "sha256": "dee2592b34e10274c4557fed9cce1f384c1e3eed98a481befa1e57860c73085b",
-      "bytes": 2423622
+      "sha256": "9ae32b5f438842a57559401982341ea1b7a88521afd969b3ca4a99ac17410df5",
+      "bytes": 2423616
     },
     {
       "file": "protocols/cdisc-pilot-devices.study.json.gz",
       "source": "protocols/cdisc-pilot-devices.study.json.gz",
-      "sha256": "dcefc89f077af5cbd5d7daebcc8ed5afd2bed993046a70f7a1b4b13b039d1ac2",
-      "bytes": 2431418
+      "sha256": "28e82f134d59935a493ebf380ba58b74c9dd10e12c45d1f3add5da889ca24936",
+      "bytes": 2431413
     },
     {
       "file": "protocols/alexion-wilsons.study.json.gz",
       "source": "protocols/alexion-wilsons.study.json.gz",
-      "sha256": "f3b8952cc3edd6b3d58876811eb423c7c4cea9d1d6a44b3f61b2d9330dd33c1e",
-      "bytes": 261488
+      "sha256": "245ba0f25136c32c6d1dca3951193d2f3651587e4745c1033bebc289b4ebed22",
+      "bytes": 261487
     },
     {
       "file": "protocols/lilly-nasal-glucagon.study.json.gz",
       "source": "protocols/lilly-nasal-glucagon.study.json.gz",
-      "sha256": "cd88deae7d612084fad340846f34d281f615db27f0e14ea2f52b286900546878",
-      "bytes": 673324
+      "sha256": "53aae68f7e96017afa8353fd682dafe2f8db59057b41d46d9c5eebfdd4bfc402",
+      "bytes": 673323
     },
     {
       "file": "protocols/observational.study.json.gz",
       "source": "protocols/observational.study.json.gz",
-      "sha256": "27a6df84abb9068b34be5f66419e57427b2ce0af9c69cbb681537b56d5336a2f",
-      "bytes": 591854
+      "sha256": "efb441312f95f7cd86e4fe95fd39bb2f31104e3a4ff2c9bb1417a0edbe5a2e40",
+      "bytes": 591851
     },
     {
       "file": "studies/index.json",
       "source": "studies/index.json",
-      "sha256": "c8d3cbba9d0a57145ae810b48df268e8127d1846fe68c2abfabf3fb792d5eb98",
-      "bytes": 42534
+      "sha256": "13e651a443ba4a6c12824bbb3a44f2731238a90b28aac4550782428ed7458287",
+      "bytes": 73665
     },
     {
       "file": "presets/index.json",
       "source": "presets/index.json",
-      "sha256": "e19d875c17e262edcc89b6006201a9f7e0626cfd4464fef0add43a23f5c49e46",
-      "bytes": 31985
+      "sha256": "e9d59704e47762694ead7f2c6c7093c9089d167af7e8643075378210edd92c5a",
+      "bytes": 61912
     },
     {
       "file": "presets/phase1-small.study.json.gz",
       "source": "presets/phase1-small.study.json.gz",
-      "sha256": "3b0a21e9dd26214720024d4db2e3ddb61cc9338c756273b25f3f8ae6d1d01fa5",
-      "bytes": 1163287
+      "sha256": "e37c8d3741b2ac9de68b5c0647d4a9f8bac447ca344f3bc169631eb98a90ee31",
+      "bytes": 1163283
     },
     {
       "file": "presets/phase2-oncology.study.json.gz",
       "source": "presets/phase2-oncology.study.json.gz",
-      "sha256": "0894eed2b2e57c2039ee3ac6264412217e99c2c6701a0c52b898245720f04512",
-      "bytes": 1346819
+      "sha256": "d83bc677869c2af85f6e9092a5b57f6d2fbe6a804069122c3cc40764f0cee8b6",
+      "bytes": 1346818
     },
     {
       "file": "presets/cdisc-pilot-protocol.study.json.gz",
       "source": "presets/cdisc-pilot-protocol.study.json.gz",
-      "sha256": "d86727f4767a7e0f3795810b847f1f862053c602bd9acd95e3dc8a5d18d9afb5",
+      "sha256": "4f0ffc815754534516839212370a12b9c1cfb5cd3e1f8a84d3e3b08708b0fed8",
       "bytes": 2313688
+    },
+    {
+      "file": "presets/cdisc-pilot-monitoring.study.json.gz",
+      "source": "presets/cdisc-pilot-monitoring.study.json.gz",
+      "sha256": "646cd82ab7088bf66ed21479d920c6219ef6b0c924a4b54c747d24a55a0d4332",
+      "bytes": 5794070
     },
     {
       "file": "presets/phase2-many-outliers.study.json.gz",
       "source": "presets/phase2-many-outliers.study.json.gz",
-      "sha256": "917e5edd2ffab1d25f37bb8243b55de6d28954d884a9367b6f68af9bea6a5cfd",
-      "bytes": 8067830
+      "sha256": "3a6eaef2c42f31573109f494bed2c8cac696b70841969fa16378f805705310a6",
+      "bytes": 8067827
     },
     {
       "file": "presets/phase3-large.study.json.gz",
       "source": "presets/phase3-large.study.json.gz",
-      "sha256": "5c43b37af6b735ce8d754200f5d174fb4cc4b9e45494e7dea6b59f360a41de36",
-      "bytes": 4322726
+      "sha256": "eb7ee29ab8e1196698a88792cddb81fba19ff7bcbed82988cabbeb52b3aadc79",
+      "bytes": 4322731
     },
     {
       "file": "LICENSE",

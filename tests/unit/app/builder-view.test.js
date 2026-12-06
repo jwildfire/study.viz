@@ -720,6 +720,7 @@ describe('Build a study, on the data view', () => {
       'preset:phase2-many-outliers',
       'preset:phase3-large',
       'preset:cdisc-pilot-protocol',
+      'preset:cdisc-pilot-monitoring',
       'protocol:cdisc-pilot',
       'protocol:cdisc-pilot-devices',
       'protocol:alexion-wilsons',
@@ -737,6 +738,7 @@ describe('Build a study, on the data view', () => {
       'sha256:a0eb2e7ffa88d0f639bcdd8036b51e536adbc5d069592c91d775d56741f6002b',
       'sha256:896e1396a2759084183fa1eb39609bab5333b07cb746f630ee700745b9ab2205',
       'sha256:9e41ba70f50756281cc1d75663231303257bf61c7dcb1eed6bfc0297c5923cd1',
+      'sha256:3bf6768725204fe921544eb7619b705a7a40110c00924f52b81809bff4892c29',
       'sha256:d59cca8611e0f69beb11c210a845451b0f5960c41e36cf725c69f5d26744426d',
       'sha256:74b0cc16be10f6e4403c3d16693655ae0ebf90de6ea34cacc4aa7960954f414f',
       'sha256:a5fe1b0a728d8a815b20bc54fd33729a7e66cf6565eeb3a9ebe0c2209e3d08d4',
@@ -807,7 +809,8 @@ describe('Build a study, on the data view', () => {
       'phase2-oncology.study.json.gz',
       'phase2-many-outliers.study.json.gz',
       'phase3-large.study.json.gz',
-      'cdisc-pilot-protocol.study.json.gz'
+      'cdisc-pilot-protocol.study.json.gz',
+      'cdisc-pilot-monitoring.study.json.gz'
     ]);
     const keys = [];
     for (const preset of hosted) {
@@ -838,7 +841,8 @@ describe('Build a study, on the data view', () => {
       'sha256:001a419ded7a107c6f2ee8b932fb70578550b5830f67a134e0321f4682f488e9',
       'sha256:a0eb2e7ffa88d0f639bcdd8036b51e536adbc5d069592c91d775d56741f6002b',
       'sha256:896e1396a2759084183fa1eb39609bab5333b07cb746f630ee700745b9ab2205',
-      'sha256:9e41ba70f50756281cc1d75663231303257bf61c7dcb1eed6bfc0297c5923cd1'
+      'sha256:9e41ba70f50756281cc1d75663231303257bf61c7dcb1eed6bfc0297c5923cd1',
+      'sha256:3bf6768725204fe921544eb7619b705a7a40110c00924f52b81809bff4892c29'
     ]);
     // The study that followed a protocol says whose study design made its visits.
     const pilot = JSON.parse(
@@ -1235,7 +1239,10 @@ describe('the page and the source agree', () => {
       files.filter((entry) =>
         /study\.builder\/vendor\/gsm\.kri\/workflow\/.+\.yaml$/.test(entry.served)
       )
-    ).toHaveLength(8);
+    ).toHaveLength(12);
+    // study.builder v0.8.0's index of gsm workflows, and the packages it names.
+    expect(served).toContain('study.builder/vendor/gsm/index.json');
+    expect(served).toContain('study.builder/vendor/gsm/manifest.csv');
     for (const entry of files)
       expect(existsSync(path.join(root, entry.file)), entry.file).toBe(true);
   });
