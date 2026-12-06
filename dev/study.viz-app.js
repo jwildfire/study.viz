@@ -789,6 +789,7 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-flag-green{color:#3daf06}.sva-flag-amber{color:#feaa02}.sva-flag-red{color:#ff5859}.sva-flag-none{color:#828282}
 .sva-rbqm-whybox{margin:0}
 .sva-ico{width:.95rem;height:.95rem;flex:none}
+.sva-charts .sva-view-item{padding-left:.45rem;padding-right:.45rem}
 .sva-view-item .sva-ico{width:.92rem;height:.92rem}
 .sva-ico-ran{color:#5f9e45}.sva-ico-cannot,.sva-ico-todo{color:#8b939d}
 .sva-ico-running{color:var(--accent);animation:sva-spin 1.1s linear infinite}
