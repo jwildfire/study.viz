@@ -130,6 +130,11 @@ STRESN, STNRLO, STNRHI, DY, ABLFL`).
   participants with events. AE Explorer counts them toward its group
   denominators (AE-DATA-001); AE Timelines keeps them in its participant
   total while dropping the blank-term record with a reported count.
+  A study whose AE file has no such rows (study.builder's simulated studies
+  have a row per event and nothing else) is not changed on load; the app hands
+  those two charts one blank row for each participant the subject-level file
+  has and the AE file does not, with the arm and any other column the two
+  files share by name (APP-CHART-013).
 - **ECG (QT)** projects `adeg` to the QT measure contract
   (`USUBJID, SITE, SITEID, SEX, RACE, AGE, ARM, VISIT, VISITNUM, PARAMCD, TEST,
 STRESU, STRESN, BASE, CHG, ABLFL, DY`), with the visit numbering and the
