@@ -85,12 +85,12 @@ export const GSM_MAPPING_WORKFLOWS = {
   tag: 'v1.1.6',
   files: workflowFiles(
     '1_mappings',
-    'SUBJ AE PD LB STUDCOMP SDRGCOMP SITE STUDY ENROLL COUNTRY'.split(' ')
+    'SUBJ AE PD LB STUDCOMP SDRGCOMP SITE STUDY ENROLL COUNTRY QUERY DATAENT DATACHG'.split(' ')
   )
 };
 
 /**
- * gsm.kri's metric workflows kri0001 to kri0007 and kri0012, and one file of
+ * gsm.kri's twelve site metric workflows, kri0001 to kri0012, and one file of
  * its R, copied whole: R/util-Report.R defines FilterByLatestSnapshotDate,
  * which the reporting Results workflow calls, and the `%|0|%` helper it uses.
  * gsm.kri is not installed in browser R, so the run sources this file instead.
@@ -104,7 +104,9 @@ export const GSM_KRI_WORKFLOWS = {
   files: [
     ...workflowFiles(
       '2_metrics',
-      [1, 2, 3, 4, 5, 6, 7, 12].map((number) => `kri${String(number).padStart(4, '0')}`)
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
+        (number) => `kri${String(number).padStart(4, '0')}`
+      )
     ),
     { file: 'R/util-Report.R', source: 'R/util-Report.R' }
   ]
@@ -148,11 +150,13 @@ export const GSM_WORKFLOWS = [GSM_MAPPING_WORKFLOWS, GSM_KRI_WORKFLOWS, GSM_REPO
  * The RBQM demo study's raw files (#231, #233, obot.roadmap#374): gsm's raw
  * domains for one synthetic study of 1,005 screened participants, 765 of them
  * enrolled, at 150 sites, made by jwildfire/demo-301's own script and kept in
- * its `input/` folder. These nine are what the eight site-level metrics in
- * scope need: subjects, adverse events, protocol deviations, labs and the two
- * completion tables for the metrics, and sites, the study and enrolment for
- * the Groups table and the screen failure rate. They are copied from a commit
- * of demo-301's `main`, its only branch.
+ * its `input/` folder. These nine are what eight of the twelve site-level
+ * metrics in scope need: subjects, adverse events, protocol deviations, labs
+ * and the two completion tables for the metrics, and sites, the study and
+ * enrolment for the Groups table and the screen failure rate. The other four,
+ * the data quality metrics, read the query, data entry and data change
+ * tables, which this study does not carry. The nine are copied from a
+ * commit of demo-301's `main`, its only branch.
  *
  * Eight are copied whole. The labs file is 7.3 MB as demo-301 keeps it, and is
  * kept here to the four columns gsm.mapping's labs workflow names in its spec,

@@ -527,6 +527,12 @@ workflows on five of them in R in the browser, and
 (`node scripts/rbqm-reference.mjs`). They are not among the eleven datasets
 above.
 
+The study does not carry gsm's query, data entry and data change tables
+(`Raw_QUERY.csv`, `Raw_DATAENT.csv`, `Raw_DATACHG.csv`). So the four data
+quality metrics, query rate, delayed query resolution rate, delayed data entry
+rate and data change rate, do not run on it: each says which file it needs. The
+other eight of the twelve site metrics run.
+
 ## Ready-made simulated studies and example protocols (#424)
 
 The demo app's study chip offers six ready-made simulated studies, and Build
@@ -691,7 +697,7 @@ lines; safety.viz's own copy carries none in the file (#263).
 | [gsm.mapping](https://github.com/Gilead-Public/gsm.mapping)                | 1.1.6   | Apache License (>= 2)                                           | Built for R in the browser; its mapping workflows are also copied           |
 | [gsm.reporting](https://github.com/Gilead-Public/gsm.reporting)            | 1.1.7   | Apache License (>= 2)                                           | Built for R in the browser; its reporting workflows are also copied         |
 | [workr](https://github.com/Gilead-Public/workr)                            | 1.1.0   | MIT + file LICENSE                                              | Built for R in the browser                                                  |
-| [gsm.kri](https://github.com/Gilead-Public/gsm.kri)                        | 1.7.0   | Apache License (>= 2)                                           | Eight metric workflows and one R file, copied; the package is not installed |
+| [gsm.kri](https://github.com/Gilead-Public/gsm.kri)                        | 1.7.0   | Apache License (>= 2)                                           | Twelve metric workflows and an R file, copied; the package is not installed |
 | [gsm.viz](https://github.com/Gilead-Public/gsm.viz)                        | 2.4.1   | Apache-2.0, by its `LICENSE` file; its `package.json` names ISC | Its built bundle, copied                                                    |
 | [study.builder](https://github.com/jwildfire/study.builder)                | 0.8.0   | Apache-2.0                                                      | Its two built bundles and the files its R reads, copied, for Build a study  |
 | A modified copy of [gsm.datasim](https://github.com/jwildfire/gsm.datasim) | 2.1.0   | Apache License (>= 2)                                           | Its R source, copied inside the copy of study.builder                       |

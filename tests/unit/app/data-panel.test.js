@@ -1245,8 +1245,8 @@ describe('demo app: what a tab hands the Overview tab', () => {
   it('APP-LOAD-028: the Overview tab’s own code names no site metric and no gsm raw domain: what it draws of them it is handed (#281, #282)', () => {
     const source = readFileSync(path.join(repoDir, 'src/app/data-panel.js'), 'utf8');
     const { needs } = JSON.parse(readFileSync(path.join(repoDir, 'site/rbqm/needs.json'), 'utf8'));
-    expect(needs.metrics).toHaveLength(8);
-    expect(needs.raw).toHaveLength(9);
+    expect(needs.metrics).toHaveLength(12);
+    expect(needs.raw).toHaveLength(12);
     const word = (text) => new RegExp(`\\b${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
     for (const metric of needs.metrics) {
       expect(source, metric.id).not.toMatch(word(metric.id));

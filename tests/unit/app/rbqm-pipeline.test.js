@@ -60,7 +60,7 @@ describe('the RBQM pipeline’s run, as R is given it (#231)', () => {
   it('APP-R-036: R is given the pipeline’s one R file first, then our five workflows that make a raw table from a standard domain, then every copied mapping, metric and reporting workflow and gsm.kri’s one R file, each a file the repository holds, each at a place of its own under one root (#231, #253)', () => {
     const files = pipelineFiles();
     expect(files[0]).toEqual({ file: 'site/rbqm/pipeline.R', path: '/rbqm/pipeline.R' });
-    expect(files).toHaveLength(1 + 5 + 10 + 9 + 4);
+    expect(files).toHaveLength(1 + 5 + 13 + 13 + 4);
     expect(files.slice(1, 6).map((entry) => entry.path)).toEqual(
       ['AE', 'SITE', 'STUDCOMP', 'STUDY', 'SUBJ'].map((id) => `/rbqm/standard/${id}.yaml`)
     );
