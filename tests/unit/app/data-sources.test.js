@@ -26,7 +26,8 @@ describe('the data sources page, on what comes with study.builder', () => {
       'READY-P2',
       'OUTLIERS-P2',
       'LARGE-P3',
-      'PILOT-PROTOCOL'
+      'PILOT-PROTOCOL',
+      'PILOT-MONITORING'
     ]);
     for (const preset of hosted) {
       const row = page.split('\n').find((line) => line.startsWith(`| ${preset.settings.name} `));

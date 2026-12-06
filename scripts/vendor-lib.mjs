@@ -221,7 +221,7 @@ export const STUDY_BUILDER = {
   directory: 'site/vendor/study.builder',
   // The release the copy is made from. While it names a release candidate,
   // move it to the release when that is out, and copy again.
-  tag: 'v0.6.1',
+  tag: 'v0.8.0',
   global: 'StudyBuilder',
   files: [
     { file: 'study.builder.js', source: 'dist/study.builder.js' },
@@ -291,6 +291,10 @@ export const STUDY_BUILDER = {
     'vendor/gsm.kri/workflow/2_metrics/kri0005.yaml',
     'vendor/gsm.kri/workflow/2_metrics/kri0006.yaml',
     'vendor/gsm.kri/workflow/2_metrics/kri0007.yaml',
+    'vendor/gsm.kri/workflow/2_metrics/kri0008.yaml',
+    'vendor/gsm.kri/workflow/2_metrics/kri0009.yaml',
+    'vendor/gsm.kri/workflow/2_metrics/kri0010.yaml',
+    'vendor/gsm.kri/workflow/2_metrics/kri0011.yaml',
     'vendor/gsm.kri/workflow/2_metrics/kri0012.yaml',
     'vendor/gsm.kri/R/util-Report.R',
     'vendor/gsm.kri/SOURCE.json',
@@ -301,6 +305,12 @@ export const STUDY_BUILDER = {
     'vendor/gsm.reporting/workflow/3_reporting/Metrics.yaml',
     'vendor/gsm.reporting/SOURCE.json',
     'vendor/gsm.reporting/LICENSE.md',
+    // study.builder's index of gsm workflows (v0.8.0): a row for each workflow
+    // file at the package versions in use, with its checksum as written and as
+    // it is in its package, and a list of those packages and their commits. R
+    // reads neither; a unit test holds this app's own gsm workflow copies to them.
+    'vendor/gsm/index.json',
+    'vendor/gsm/manifest.csv',
     'workflows/adam/ADAE.yaml',
     'workflows/adam/ADEG.yaml',
     'workflows/adam/ADLB.yaml',
@@ -312,6 +322,19 @@ export const STUDY_BUILDER = {
     'workflows/analysis/EfficacySummary.yaml',
     // The R file beside them, whose function the Efficacy summary calls by name.
     'workflows/analysis/EfficacyModel.R',
+    // The pharmaverse layers (study.builder v0.7.0), made only when a reader
+    // asks the builder for them: SDTM by sdtm.oak, and ADaM by admiral off
+    // that SDTM, each folder with the R file its workflows call by name. R
+    // fetches the two packages from repo.r-wasm.org the first time.
+    'workflows/sdtm/DM.yaml',
+    'workflows/sdtm/AE.yaml',
+    'workflows/sdtm/LB.yaml',
+    'workflows/sdtm/Sdtm.R',
+    'workflows/admiral/ADSL.yaml',
+    'workflows/admiral/ADAE.yaml',
+    'workflows/admiral/ADLB.yaml',
+    'workflows/admiral/ADLBHY.yaml',
+    'workflows/admiral/Admiral.R',
     // The ready-made protocols the builder's form offers to try: CDISC's five examples.
     'protocols/cdisc-pilot.protocol.json',
     'protocols/cdisc-pilot-devices.protocol.json',
@@ -335,6 +358,9 @@ export const STUDY_BUILDER = {
     'presets/phase1-small.study.json.gz',
     'presets/phase2-oncology.study.json.gz',
     'presets/cdisc-pilot-protocol.study.json.gz',
+    // The CDISC pilot protocol study with the query, data entry and data change
+    // tables, for monitoring (study.builder v0.8.0).
+    'presets/cdisc-pilot-monitoring.study.json.gz',
     // The two ready-made studies study.builder v0.6.0 saved, which its list names.
     'presets/phase2-many-outliers.study.json.gz',
     'presets/phase3-large.study.json.gz',
