@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { CANONICAL } from './evidence.js';
 import {
+  RBQM_METRICS_ON_DEMO,
   RBQM_TAB,
   RESULT_KEYS,
   RESULT_NUMBERS,
@@ -61,7 +62,7 @@ test.describe('the RBQM tab’s run in R in the browser', () => {
   // Starts real R, so it runs in the check's real-R job (CONTRIBUTING.md, "How the
   // check is laid out"). Prettier would re-indent the whole test to fit the tag.
   // prettier-ignore
-  test('APP-RBQM-012: rbqm tab pipeline: R in the browser runs every mapping, metric and reporting workflow in scope through workr on the demo study’s nine raw files, and every one of the eight metrics’ Results rows is desktop R’s: the same sites, and for each the same numerator, denominator, metric, score and flag to eight decimal places; with the labs file left out seven metrics run and the lab metric says it needs the labs file; with a column taken out of the adverse events file the two adverse event metrics name the column; with two files alone the two metrics they support run, and with three files the four; R asks no host but webR’s, the public index and the page’s own (#234)', { tag: '@real-r' }, async ({
+  test('APP-RBQM-012: rbqm tab pipeline: R in the browser runs every mapping, metric and reporting workflow in scope through workr on the demo study’s nine raw files, and every Results row of the eight metrics it has files for is desktop R’s: the same sites, and for each the same numerator, denominator, metric, score and flag to eight decimal places; each of the four it has no files for says which file it needs; with the labs file left out seven metrics run and the lab metric says it needs the labs file; with a column taken out of the adverse events file the two adverse event metrics name the column; with two files alone the two metrics they support run, and with three files the four; R asks no host but webR’s, the public index and the page’s own (#234)', { tag: '@real-r' }, async ({
     page,
     context
   }, testInfo) => {
@@ -111,24 +112,45 @@ test.describe('the RBQM tab’s run in R in the browser', () => {
       expect(answer.message || answer.status, study.id).toBe('ok');
     }
 
-    // ---- The whole study: all eight metrics, every row desktop R's ----
+    // ---- The whole study: the eight metrics it has files for, every row desktop R's ----
     const whole = outcome.answers.whole.value;
     const desktop = expected.whole;
     expect(desktop.Results.length).toBeGreaterThan(1000);
     expect(whole.Results).toHaveLength(desktop.Results.length);
     expect([...new Set(whole.Results.map((row) => row.MetricID))].sort()).toEqual(
-      RBQM_TAB.metrics.map((id) => `Analysis_${id}`)
+      RBQM_METRICS_ON_DEMO.map((id) => `Analysis_${id}`)
     );
     expectRows(keyed(whole.Results), keyed(desktop.Results), 'whole');
     // So are the three tables the charts draw beside them.
     for (const table of ['Bounds', 'Groups', 'Metrics']) {
       expect(canonical(whole[table]), table).toEqual(canonical(desktop[table]));
     }
-    // Every metric ran, and says so; the Groups table was made; R warned of nothing.
+    // Every metric the study has files for ran, and says so; each of the four it has
+    // no files for says which it needs; the Groups table was made; R warned of nothing.
     expect(whole.status).toEqual(desktop.status);
-    expect(whole.status.map((line) => [line.id, line.state])).toEqual(
-      RBQM_TAB.metrics.map((id) => [id, 'ran'])
-    );
+    expect(RBQM_TAB.metrics).toHaveLength(12);
+    expect(whole.status.map((line) => [line.id, line.state])).toEqual([
+      ['kri0001', 'ran'],
+      ['kri0002', 'ran'],
+      ['kri0003', 'ran'],
+      ['kri0004', 'ran'],
+      ['kri0005', 'ran'],
+      ['kri0006', 'ran'],
+      ['kri0007', 'ran'],
+      ['kri0008', 'no file'],
+      ['kri0009', 'no file'],
+      ['kri0010', 'no file'],
+      ['kri0011', 'no file'],
+      ['kri0012', 'ran']
+    ]);
+    expect(
+      whole.status.filter((line) => line.state !== 'ran').map((line) => line.message)
+    ).toEqual([
+      'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+      'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+      'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+      'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
+    ]);
     expect(whole.groups).toEqual(desktop.groups);
     // Each metric's thresholds, as numbers, are R's own parsing of the workflow's text.
     expect(whole.thresholds).toEqual(desktop.thresholds);
@@ -170,7 +192,14 @@ test.describe('the RBQM tab’s run in R in the browser', () => {
           .map((line) => [line.id, [line.state, line.message]])
       );
     expect(said('no-labs')).toEqual({
-      kri0005: ['no file', 'Grade 3+ Lab Abnormality Rate needs Raw_LB.csv, which is not loaded.']
+      kri0005: ['no file', 'Grade 3+ Lab Abnormality Rate needs Raw_LB.csv, which is not loaded.'],
+      kri0008: [
+        'no file',
+        'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.'
+      ],
+      kri0009: ['no file', 'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.'],
+      kri0010: ['no file', 'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.'],
+      kri0011: ['no file', 'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.']
     });
     expect(said('no-column')).toEqual({
       kri0001: [
@@ -180,7 +209,14 @@ test.describe('the RBQM tab’s run in R in the browser', () => {
       kri0002: [
         'no column',
         'Serious Adverse Event Rate needs the column aeser, which Raw_AE.csv does not have.'
-      ]
+      ],
+      kri0008: [
+        'no file',
+        'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.'
+      ],
+      kri0009: ['no file', 'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.'],
+      kri0010: ['no file', 'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.'],
+      kri0011: ['no file', 'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.']
     });
 
     // Two files alone, as a reader might load them: the two adverse event
@@ -194,6 +230,10 @@ test.describe('the RBQM tab’s run in R in the browser', () => {
       'Grade 3+ Lab Abnormality Rate needs Raw_LB.csv, which is not loaded.',
       'Study Discontinuation Rate needs Raw_STUDCOMP.csv, which is not loaded.',
       'Treatment Discontinuation Rate needs Raw_SDRGCOMP.csv, which is not loaded.',
+      'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+      'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+      'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+      'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.',
       'Screen Failure Rate needs Raw_ENROLL.csv, which is not loaded.'
     ]);
     expect(two.Groups).toEqual([]);
@@ -265,7 +305,8 @@ test.describe('the RBQM tab’s run in R in the browser', () => {
     });
     console.log(`rbqm tab measurements: ${JSON.stringify(measured)}`);
     // The gate's limits hold for the whole tab: under 80 MB to start R, and
-    // under two minutes from starting R's packages to the eight metrics' rows.
+    // under two minutes from starting R's packages to the eight metrics' rows the
+    // demo study has files for.
     expect(measured.megabytes.total).toBeLessThan(80);
     expect(measured.megabytes.total).toBeGreaterThan(10);
     expect(outcome.attaching + outcome.took.whole).toBeLessThan(120);

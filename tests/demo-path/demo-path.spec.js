@@ -23,7 +23,7 @@ const shots = fileURLToPath(new URL('../../docs/evidence/basic-app/demo-path/', 
 const R_STARTS = 180_000;
 const RBQM_RUNS = 420_000;
 
-test('the keynote’s demo path: the app opens on the pilot study, a chart, the status label, an Experimental chart’s reason, a statistic from R, the RBQM tab on the pilot study, then the RBQM demo study and its eight metrics (#287)', async ({
+test('the keynote’s demo path: the app opens on the pilot study, a chart, the status label, an Experimental chart’s reason, a statistic from R, the RBQM tab on the pilot study, then the RBQM demo study and the eight of its twelve metrics it has data for (#287)', async ({
   page
 }) => {
   mkdirSync(shots, { recursive: true });
@@ -111,7 +111,7 @@ test('the keynote’s demo path: the app opens on the pilot study, a chart, the 
     await expect(page.locator('.sva-rbqm-table table.group-overview')).toBeVisible({
       timeout: RBQM_RUNS
     });
-    await expect(page.locator('.sva-rbqm-status')).toHaveText(/^R ran 3 of 8 metrics /);
+    await expect(page.locator('.sva-rbqm-status')).toHaveText(/^R ran 3 of 12 metrics /);
     await shot('06-rbqm-on-the-pilot-study');
   });
 
@@ -127,17 +127,17 @@ test('the keynote’s demo path: the app opens on the pilot study, a chart, the 
     await expect(page.locator('.sva-chip-name')).toHaveText('RBQM study');
     await expect(
       page.locator('.sva-data .sva-support[data-support="rbqm"] .sva-support-say')
-    ).toHaveText('This data supports 8 of 8 metrics.');
+    ).toHaveText('This data supports 8 of 12 metrics.');
     await shot('07-the-rbqm-demo-study-on-the-data-tab');
   });
 
-  await test.step('8. the RBQM tab runs its eight metrics', async () => {
+  await test.step('8. the RBQM tab runs the eight metrics it has data for', async () => {
     // R is already running, so the tab runs the new study with no press.
     await page.locator('.sva-tab[data-tab="rbqm"]').click();
-    await expect(page.locator('.sva-rbqm-status')).toHaveText(/^R ran 8 of 8 metrics /, {
+    await expect(page.locator('.sva-rbqm-status')).toHaveText(/^R ran 8 of 12 metrics /, {
       timeout: RBQM_RUNS
     });
-    await expect(page.locator('.sva-view-items .sva-view-item')).toHaveCount(9);
+    await expect(page.locator('.sva-view-items .sva-view-item')).toHaveCount(13);
     await shot('08-rbqm-eight-metrics');
     await page.locator('.sva-view-item[data-item="kri0001"]').click();
     await expect(page.locator('.sva-rbqm-figures canvas')).toHaveCount(2);

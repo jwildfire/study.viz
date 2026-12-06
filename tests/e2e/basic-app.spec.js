@@ -16,6 +16,7 @@ import {
 import { SCENARIO, openAndStartR, playScenario } from '../../scripts/app-statistics-lib.mjs';
 import {
   RBQM_GATE,
+  RBQM_METRICS_ON_DEMO,
   RBQM_PILOT,
   RBQM_TAB,
   RESULT_KEYS,
@@ -2898,7 +2899,7 @@ test.describe('demo app data view sidebar', () => {
     await expect(stepStatus(page, 'map')).toHaveText('23 guessed, 6 needed by a chart');
     // The RBQM tab's count sits beside the charts' (#281): this study has no site column.
     await expect(stepStatus(page, 'open')).toHaveText(
-      '12 of 18 charts ready · 0 of 8 RBQM metrics'
+      '12 of 18 charts ready · 0 of 12 RBQM metrics'
     );
     await captureEvidence(page, 'APP-LOAD-017', 'sidebar');
 
@@ -2908,7 +2909,7 @@ test.describe('demo app data view sidebar', () => {
     await expect(step(page, 'map')).toHaveAttribute('data-state', 'done');
     await expect(step(page, 'open')).toHaveAttribute('data-state', 'current');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '18 of 18 charts ready · 0 of 8 RBQM metrics'
+      '18 of 18 charts ready · 0 of 12 RBQM metrics'
     );
     await sideAction(page, 'open-chart').click();
     await expect(item(page, 'histogram')).toHaveAttribute('aria-current', 'page');
@@ -2990,7 +2991,7 @@ test.describe('demo app data view sidebar', () => {
     // No chart reads them: the third step leads to the tab that runs them (#281).
     await expect(step(page, 'open').locator('.sva-step-title')).toHaveText('Open the RBQM tab');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '8 of 8 metrics supported · 0 of 18 charts ready'
+      '8 of 12 metrics supported · 0 of 18 charts ready'
     );
     await expect(item(page, 'data').locator('.sva-tag')).toHaveText('RBQM study');
     // On a phone the nine cards and the sidebar fit the screen's width.
@@ -3004,7 +3005,7 @@ test.describe('demo app data view sidebar', () => {
     await expect(page.locator('.sva-file.sva-raw')).toHaveCount(0);
     await expect(step(page, 'open').locator('.sva-step-title')).toHaveText('Open a chart');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '18 of 18 charts ready · 3 of 8 RBQM metrics'
+      '18 of 18 charts ready · 3 of 12 RBQM metrics'
     );
     expect(errors).toEqual([]);
   });
@@ -3046,7 +3047,7 @@ test.describe('demo app data view sidebar', () => {
     await expect(page.locator('.sva-loaded-name')).toHaveText(['adbds-abnbl.csv']);
     await expect(stepStatus(page, 'load')).toHaveText('1 file loaded');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '13 of 18 charts ready · 0 of 8 RBQM metrics'
+      '13 of 18 charts ready · 0 of 12 RBQM metrics'
     );
     await expect(page.locator('.sva-tab .sva-tab-count')).toHaveText([
       '8 of 9',
@@ -3463,7 +3464,7 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-charts')).toBeVisible();
     await expect(rbqmStatus(page)).toHaveText(PILOT_NEED);
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded study supports 3 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded study supports 3 of 12 metrics. Change the data on the Overview tab.'
     );
     // Under the note, and quieter than it: smaller, in the soft grey (#322's
     // review found a release candidate that drew it in full ink).
@@ -3484,7 +3485,7 @@ test.describe('demo app: the RBQM tab', () => {
     await rbqmTab(page).click();
     await expect(rbqmStatus(page)).toHaveText(RBQM_NEED);
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded study supports 8 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded study supports 8 of 12 metrics. Change the data on the Overview tab.'
     );
     await expect(rbqmStart(page)).toHaveText('Start R');
     await expect(rbqmStart(page)).toBeEnabled();
@@ -3616,8 +3617,8 @@ test.describe('demo app: the RBQM tab', () => {
       if (index === 2) await captureEvidence(page, 'APP-RBQM-019', 'rbqm-tab-running');
       await letGo();
     }
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 8 of 8 metrics on the 9 loaded files/);
-    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('8 of 8');
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 8 of 12 metrics on the 9 loaded files/);
+    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('8 of 12');
     // R was asked three things, in this order, and once each.
     expect(await page.evaluate(() => window.__rbqmSteps)).toEqual([
       'Sys.time',
@@ -3627,7 +3628,7 @@ test.describe('demo app: the RBQM tab', () => {
     expect(errors).toEqual([]);
   });
 
-  test('APP-RBQM-020: the tab draws what R returned with gsm.viz, one page at a time: the site overview with a row per site and a column per metric, or one metric’s scatter plot and bar chart; each of the eight metrics in turn draws both, from its item in the row or from a cell of the overview, and R is not asked again (#235, #279)', async ({
+  test('APP-RBQM-020: the tab draws what R returned with gsm.viz, one page at a time: the site overview with a row per site and a column per metric, or one metric’s scatter plot and bar chart; the row holds all twelve metrics, and each of the eight that ran in turn draws both, from its item in the row or from a cell of the overview, and R is not asked again (#235, #279)', async ({
     page
   }) => {
     test.setTimeout(MANY_CHARTS);
@@ -3648,10 +3649,24 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(rbqmOverview(page)).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.sva-rbqm canvas')).toHaveCount(0);
     await expect(page.locator('.sva-content .sva-rbqm-choice, .sva-rbqm-metrics')).toHaveCount(0);
+    // The row holds every metric, the four the study has no files for among them;
+    // the overview's columns are the eight that ran.
     await expect(rbqmItems(page)).toHaveText([
       'Overview',
-      ...whole.Metrics.map((metric) => metric.Abbreviation)
+      'AE',
+      'SAE',
+      'PD',
+      'IPD',
+      'LB',
+      'SDSC',
+      'TDSC',
+      'QRY',
+      'OQRY',
+      'ODAT',
+      'CDAT',
+      'SF'
     ]);
+    expect(whole.Metrics).toHaveLength(8);
     for (const metric of whole.Metrics) {
       await rbqmChoice(page, metric.ID).click();
       await expect(rbqmChoice(page, metric.ID)).toHaveAttribute('aria-current', 'page');
@@ -3721,20 +3736,20 @@ test.describe('demo app: the RBQM tab', () => {
       'The demo study (RBQM study) was cleared to load your files.'
     ]);
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded files support 2 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 2 of 12 metrics. Change the data on the Overview tab.'
     );
     // Before R the row already says which metrics the files cannot support.
     const states = () =>
       rbqmItems(page).evaluateAll((items) => items.slice(1).map((node) => node.dataset.state));
-    expect(await states()).toEqual(['todo', 'todo', ...Array(6).fill('cannot')]);
+    expect(await states()).toEqual(['todo', 'todo', ...Array(10).fill('cannot')]);
     await rbqmStart(page).click();
     await expect(rbqmStatus(page)).toHaveText(
-      /^R ran 2 of 8 metrics on the 2 loaded files in [\d.]+ seconds?\. The other 6 need data it does not have: change the data on the Overview tab\. Run details$/
+      /^R ran 2 of 12 metrics on the 2 loaded files in [\d.]+ seconds?\. The other 10 need data it does not have: change the data on the Overview tab\. Run details$/
     );
-    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('2 of 8');
-    expect(await states()).toEqual(['ran', 'ran', ...Array(6).fill('cannot')]);
+    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('2 of 12');
+    expect(await states()).toEqual(['ran', 'ran', ...Array(10).fill('cannot')]);
     await expect(rbqmItems(page).locator('.sva-ico-ran')).toHaveCount(2);
-    await expect(rbqmItems(page).locator('.sva-ico-cannot')).toHaveCount(6);
+    await expect(rbqmItems(page).locator('.sva-ico-cannot')).toHaveCount(10);
     // The mark of one that did not run is grey: missing data is not an error.
     await expect(rbqmChoice(page, 'kri0012').locator('.sva-ico')).toHaveCSS(
       'color',
@@ -3766,7 +3781,7 @@ test.describe('demo app: the RBQM tab', () => {
     await page.locator('.sva-rbqm-whybox .sva-rbqm-data').click();
     await expect(item(page, 'data')).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.sva-data .sva-drop')).toBeInViewport();
-    await expect(supportSay(page)).toHaveText('This data supports 2 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 2 of 12 metrics.');
     // Nothing was loaded there, so back on the tab R's answer stands.
     await rbqmTab(page).click();
     await rbqmOverview(page).click();
@@ -3814,7 +3829,7 @@ test.describe('demo app: the RBQM tab', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await openRbqm(page, '?rbqm=recorded');
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
-    // The row: the control first and in view, the nine items scrolling under it.
+    // The row: the control first and in view, the thirteen items scrolling under it.
     const control = await rbqmControl(page).boundingBox();
     expect(control.x).toBeLessThan(2);
     expect(control.x + control.width).toBeLessThanOrEqual(390);
@@ -3949,7 +3964,7 @@ test.describe('demo app: the RBQM tab', () => {
       };
     });
 
-  test('APP-RBQM-070: at 1,280 pixels the site overview is fitted to its numbers: on the study the app opens with, no number or flag column is wider than 100 pixels and the table is narrower than its card; on the RBQM study, with eight metrics, the table fits its card with nothing off to the side; the heading counts the sites and how many show, the last row in view is whole, and the key to the flags is shown (#278)', async ({
+  test('APP-RBQM-070: at 1,280 pixels the site overview is fitted to its numbers: on the study the app opens with, no number or flag column is wider than 100 pixels and the table is narrower than its card; on the RBQM study, with the eight of its twelve metrics that ran, the table fits its card with nothing off to the side; the heading counts the sites and how many show, the last row in view is whole, and the key to the flags is shown (#278)', async ({
     page
   }) => {
     const errors = watchErrors(page);
@@ -3995,7 +4010,7 @@ test.describe('demo app: the RBQM tab', () => {
     await page.locator('.sva-rbqm-table').evaluate((box) => box.scrollTo(0, 0));
     await captureEvidence(page, 'APP-RBQM-070', 'overview-fitted-pilot');
 
-    // The RBQM study: eight metrics, 150 sites.
+    // The RBQM study: eight of the twelve metrics ran, at 150 sites.
     await item(page, 'data').click();
     await page.locator('.sva-side select.sva-study').selectOption('rbqm');
     await expect(page.locator('.sva-loaded-name')).toHaveCount(9);
@@ -4017,7 +4032,7 @@ test.describe('demo app: the RBQM tab', () => {
     expect(errors).toEqual([]);
   });
 
-  test('APP-RBQM-071: at 1,280 pixels the RBQM tab has a row of its own: Overview and one item for each metric, each with a mark for its state and a name a screen reader says in full, "Adverse Event Rate: ran"; with eight metrics the row fits beside the R control and does not scroll; on the study the app opens with, the five metrics it cannot support are marked so before R, as ones that cannot run, and after, as ones that did not; the body holds no button that chooses a metric (#279)', async ({
+  test('APP-RBQM-071: at 1,280 pixels the RBQM tab has a row of its own: Overview and one item for each metric, each with a mark for its state and a name a screen reader says in full, "Adverse Event Rate: ran"; with twelve metrics the row fits beside the R control and does not scroll; on the study the app opens with, the nine metrics it cannot support are marked so before R, as ones that cannot run, and after, as ones that did not; on the RBQM study, the four it has no files for are marked as ones that did not run; the body holds no button that chooses a metric (#279)', async ({
     page
   }) => {
     const errors = watchErrors(page);
@@ -4047,7 +4062,7 @@ test.describe('demo app: the RBQM tab', () => {
       expect(control.x + control.width).toBeLessThanOrEqual(1280);
     };
 
-    // The study the app opens with: three metrics it supports, five it cannot.
+    // The study the app opens with: three metrics it supports, nine it cannot.
     await page.goto('/tests/e2e/fixtures/basic-app.html?rbqm=recorded');
     await page.evaluate(`${APP}.ready`);
     await rbqmTab(page).click();
@@ -4074,7 +4089,7 @@ test.describe('demo app: the RBQM tab', () => {
       ])
     ]);
     // A mark is decoration: the state is in the item's name.
-    await expect(rbqmItems(page).locator('svg[aria-hidden="true"]')).toHaveCount(8);
+    await expect(rbqmItems(page).locator('svg[aria-hidden="true"]')).toHaveCount(12);
     await expect(rbqmChoice(page, 'kri0001').locator('.sva-ico')).toHaveCSS(
       'color',
       'rgb(95, 158, 69)'
@@ -4084,7 +4099,7 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-content button[data-metric]')).toHaveCount(0);
     await captureEvidence(page, 'APP-RBQM-071', 'rbqm-row-pilot');
 
-    // The RBQM study: all eight run.
+    // The RBQM study: eight run, and the four it has no files for did not.
     await item(page, 'data').click();
     await page.locator('.sva-side select.sva-study').selectOption('rbqm');
     await expect(page.locator('.sva-loaded-name')).toHaveCount(9);
@@ -4092,11 +4107,18 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-rbqm-table tbody tr')).toHaveCount(150);
     expect(await named()).toEqual([
       ['Overview', null, null],
-      ...tabExpected.whole.Metrics.map((metric) => [
-        metric.Abbreviation,
-        `${metric.Metric}: ran`,
-        'sva-ico-ran'
-      ])
+      ['AE', 'Adverse Event Rate: ran', 'sva-ico-ran'],
+      ['SAE', 'Serious Adverse Event Rate: ran', 'sva-ico-ran'],
+      ['PD', 'Non-Important Protocol Deviation Rate: ran', 'sva-ico-ran'],
+      ['IPD', 'Important Protocol Deviation Rate: ran', 'sva-ico-ran'],
+      ['LB', 'Grade 3+ Lab Abnormality Rate: ran', 'sva-ico-ran'],
+      ['SDSC', 'Study Discontinuation Rate: ran', 'sva-ico-ran'],
+      ['TDSC', 'Treatment Discontinuation Rate: ran', 'sva-ico-ran'],
+      ['QRY', 'Query Rate: did not run', 'sva-ico-cannot'],
+      ['OQRY', 'Delayed Query Resolution Rate: did not run', 'sva-ico-cannot'],
+      ['ODAT', 'Delayed Data Entry Rate: did not run', 'sva-ico-cannot'],
+      ['CDAT', 'Data Change Rate: did not run', 'sva-ico-cannot'],
+      ['SF', 'Screen Failure Rate: ran', 'sva-ico-ran']
     ]);
     await fits();
     await captureEvidence(page, 'APP-RBQM-071', 'rbqm-row-rbqm');
@@ -4235,7 +4257,7 @@ test.describe('demo app: the RBQM tab', () => {
       expect.stringMatching(/^Ran the workflows [\d.]+ s$/)
     ]);
     expect(details.sections['What R was handed']).toHaveLength(2);
-    expect(details.sections['Did not run']).toHaveLength(5);
+    expect(details.sections['Did not run']).toHaveLength(9);
     expect(details.actions).toEqual(['Run again']);
     // The panel is inside the window, under the control.
     const panel = await rbqmPanel(page).boundingBox();
@@ -4271,8 +4293,8 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-loaded-name')).toHaveCount(9);
     await rbqmTab(page).click();
     await expect(page.locator('.sva-rbqm-table tbody tr')).toHaveCount(150);
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 8 of 8 metrics on the 9 loaded files in /);
-    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('8 of 8');
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 8 of 12 metrics on the 9 loaded files in /);
+    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('8 of 12');
     expect(await page.evaluate(() => window.__rbqmSteps)).toEqual([
       'Sys.time',
       'rbqm_attach',
@@ -4311,7 +4333,7 @@ test.describe('demo app: the RBQM tab', () => {
     await rbqmTab(page).click();
     // The new study is run with no press, and its result has nothing over it.
     await expect(page.locator('.sva-rbqm-table tbody tr')).toHaveCount(150);
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 8 of 8 metrics on the 9 loaded files in /);
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 8 of 12 metrics on the 9 loaded files in /);
     await expect(rbqmPanel(page)).toHaveCount(0);
     await expect(rbqmChip(page)).toHaveAttribute('aria-expanded', 'false');
     await captureEvidence(page, 'APP-R-054', 'rbqm-back-with-no-panel-1280');
@@ -4349,10 +4371,19 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-rbqm-table table.group-overview')).toBeVisible({
       timeout: 360000
     });
-    // Each metric's page in turn, from the tab's row (#279): its two charts.
+    // Each metric's page in turn, from the tab's row (#279): its two charts, or,
+    // for the four the study has no files for, R's sentence and no chart.
+    expect(RBQM_TAB.metrics).toHaveLength(12);
     for (const metric of RBQM_TAB.metrics) {
       await rbqmChoice(page, metric).click();
-      await expect(page.locator('.sva-rbqm-figures canvas')).toHaveCount(2);
+      if (RBQM_METRICS_ON_DEMO.includes(metric)) {
+        await expect(page.locator('.sva-rbqm-figures canvas')).toHaveCount(2);
+      } else {
+        await expect(page.locator('.sva-rbqm-why')).toHaveText(
+          tabExpected.whole.status.find((line) => line.id === metric).message
+        );
+        await expect(page.locator('.sva-rbqm-metric canvas')).toHaveCount(0);
+      }
     }
     // That was the last action.
     await watch.quiet();
@@ -4476,7 +4507,7 @@ test.describe('demo app: the RBQM tab', () => {
       'title',
       'Raw_AE.csv is Raw_AE, by its name. It lacks the column aeser.'
     );
-    await expect(supportSay(page)).toHaveText('This data supports 0 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 0 of 12 metrics.');
     const reasons = supportCard(page).locator('.sva-support-why li');
     await supportCard(page).locator('.sva-support-why summary').click();
     await expect(reasons.nth(0)).toHaveText(
@@ -4512,12 +4543,12 @@ test.describe('demo app: the RBQM tab', () => {
     );
     // Said before R is started, in the words desktop R said after running.
     const two = tabExpected.partial['two-files'];
-    await expect(supportSay(page)).toHaveText('This data supports 2 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 2 of 12 metrics.');
     expect(await saidOnCard(page)).toEqual(
       two.status.map((entry) => [entry.id, entry.state === 'ran', entry.message])
     );
     await expect(supportCard(page).locator('.sva-support-why summary')).toHaveText(
-      'Why 6 cannot run'
+      'Why 10 cannot run'
     );
     await expect(reasons.last()).toHaveText(two.groups.message);
     expect(await page.evaluate(() => window.__rbqmSteps)).toEqual([]);
@@ -4537,10 +4568,10 @@ test.describe('demo app: the RBQM tab', () => {
     // The card's button leads to the tab, where R is started.
     await supportCard(page).locator('[data-action="open-view"]').click();
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded files support 2 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 2 of 12 metrics. Change the data on the Overview tab.'
     );
     await rbqmStart(page).click();
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 2 of 8 metrics on the 2 loaded files/);
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 2 of 12 metrics on the 2 loaded files/);
     // R was handed the two raw files, under gsm's names, and not the third.
     expect(
       await page.evaluate(() =>
@@ -4568,14 +4599,14 @@ test.describe('demo app: the RBQM tab', () => {
     // phone's width the card and its reasons fit.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(`${APP}.select('data')`);
-    await expect(supportCard(page).locator('.sva-support-items li')).toHaveCount(8);
+    await expect(supportCard(page).locator('.sva-support-items li')).toHaveCount(12);
     expect(
       await supportCard(page)
         .locator('.sva-support-items li')
         .evaluateAll((items) => items.map((node) => node.dataset.state))
-    ).toEqual(['ran', 'ran', ...Array(6).fill('cannot')]);
+    ).toEqual(['ran', 'ran', ...Array(10).fill('cannot')]);
     await supportCard(page).locator('.sva-support-why summary').click();
-    await expect(reasons).toHaveCount(7);
+    await expect(reasons).toHaveCount(11);
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
     await captureEvidence(supportCard(page), 'APP-RBQM-036', 'own-files-390');
     expect(errors).toEqual([]);
@@ -4619,7 +4650,7 @@ test.describe('demo app: the RBQM tab', () => {
     // The study's charts lead the third step; the metrics are counted beside them.
     await expect(step(page, 'open').locator('.sva-step-title')).toHaveText('Open a chart');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '12 of 18 charts ready · 4 of 8 RBQM metrics'
+      '12 of 18 charts ready · 4 of 12 RBQM metrics'
     );
     await captureEvidence(page, 'APP-RBQM-075', 'mixed-drop-1280');
 
@@ -4640,7 +4671,7 @@ test.describe('demo app: the RBQM tab', () => {
     // The study's charts draw as they did before the Overview tab took raw files.
     await correct(page);
     await expect(stepStatus(page, 'open')).toHaveText(
-      '18 of 18 charts ready · 4 of 8 RBQM metrics'
+      '18 of 18 charts ready · 4 of 12 RBQM metrics'
     );
     await sideAction(page, 'open-chart').click();
     await expect(item(page, 'histogram')).toHaveAttribute('aria-current', 'page');
@@ -4652,11 +4683,11 @@ test.describe('demo app: the RBQM tab', () => {
     // for R answers with another study's rows here, so only what it was handed is read.
     await rbqmTab(page).click();
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded files support 4 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 4 of 12 metrics. Change the data on the Overview tab.'
     );
     await rbqmStart(page).click();
     await expect(rbqmStatus(page)).toHaveText(
-      /^R ran \d of 8 metrics on the 3 loaded files and the loaded study’s dm\.csv /
+      /^R ran \d of 12 metrics on the 3 loaded files and the loaded study’s dm\.csv /
     );
     expect(
       await page.evaluate(() =>
@@ -4668,7 +4699,7 @@ test.describe('demo app: the RBQM tab', () => {
     expect(errors).toEqual([]);
   });
 
-  test('APP-RBQM-076: the Overview tab’s one RBQM card, between the drop zone and the files, in its three states at 1,280 pixels and at 390: on three raw files, four of eight metrics with R’s reasons behind "Why 4 cannot run"; on the RBQM study, eight of eight and no reasons; on the study the app opens with, three of eight with the reasons in the open and which raw tables R makes from which file; each metric has the mark the RBQM tab’s row gives it, nothing scrolls sideways, and the card’s button opens the tab (#281)', async ({
+  test('APP-RBQM-076: the Overview tab’s one RBQM card, between the drop zone and the files, in its three states at 1,280 pixels and at 390: on three raw files, four of twelve metrics with R’s reasons behind "Why 8 cannot run"; on the RBQM study, eight of twelve with R’s reasons behind "Why 4 cannot run"; on the study the app opens with, three of twelve with the reasons in the open and which raw tables R makes from which file; each metric has the mark the RBQM tab’s row gives it, nothing scrolls sideways, and the card’s button opens the tab (#281)', async ({
     page
   }) => {
     const errors = watchErrors(page);
@@ -4722,7 +4753,7 @@ test.describe('demo app: the RBQM tab', () => {
     );
     await page.dispatchEvent('.sva-drop', 'drop', { dataTransfer: dropped });
     await expect(supportCard(page).locator('.sva-support-title')).toHaveText('RBQM');
-    await expect(supportSay(page)).toHaveText('This data supports 4 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 4 of 12 metrics.');
     expect(await marks()).toEqual(
       three.status.map((entry) => [
         entry.abbreviation,
@@ -4735,7 +4766,7 @@ test.describe('demo app: the RBQM tab', () => {
       three.status.map((entry) => [entry.id, entry.state === 'ran', entry.message])
     );
     const why = supportCard(page).locator('.sva-support-why');
-    await expect(why.locator('summary')).toHaveText('Why 4 cannot run');
+    await expect(why.locator('summary')).toHaveText('Why 8 cannot run');
     expect(await why.evaluate((node) => node.open)).toBe(false);
     await expect(why.locator('li').last()).toHaveText(three.groups.message, {
       useInnerText: false
@@ -4760,26 +4791,53 @@ test.describe('demo app: the RBQM tab', () => {
     await both('own-files');
     expect(await page.evaluate(() => window.__rbqmSteps)).toEqual([]);
 
-    // The RBQM study, on the page as it is served with its demo studies: all
-    // eight, and nothing to explain.
+    // The RBQM study, on the page as it is served with its demo studies: eight
+    // of twelve, and the four it has no files for behind their title.
     await page.goto('/tests/e2e/fixtures/basic-app.html?rbqm=recorded');
     await page.evaluate(`${APP}.ready`);
     await item(page, 'data').click();
     await page.locator('.sva-side select.sva-study').selectOption('rbqm');
     await expect(page.locator('.sva-loaded-name')).toHaveCount(9);
-    await expect(supportSay(page)).toHaveText('This data supports 8 of 8 metrics.');
-    await expect(supportCard(page).locator('.sva-support-why')).toHaveCount(0);
-    await expect(supportCard(page).locator('.sva-support-key span')).toHaveText(['not started']);
-    expect((await marks()).map(([, state]) => state)).toEqual(Array(8).fill('todo'));
+    await expect(supportSay(page)).toHaveText('This data supports 8 of 12 metrics.');
+    await expect(supportCard(page).locator('.sva-support-why')).toHaveCount(1);
+    await expect(why.locator('summary')).toHaveText('Why 4 cannot run');
+    expect(await why.evaluate((node) => node.open)).toBe(false);
+    await expect(why.locator('li')).toHaveText(
+      [
+        'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+        'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+        'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+        'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
+      ],
+      { useInnerText: false }
+    );
+    await expect(supportCard(page).locator('.sva-support-key span')).toHaveText([
+      'not started',
+      'cannot run: missing data'
+    ]);
+    expect((await marks()).map(([, state]) => state)).toEqual([
+      'todo',
+      'todo',
+      'todo',
+      'todo',
+      'todo',
+      'todo',
+      'todo',
+      'cannot',
+      'cannot',
+      'cannot',
+      'cannot',
+      'todo'
+    ]);
     await expect(rawTags(page)).toHaveCount(9);
     await both('rbqm-study');
 
-    // The study the app opens with: three of eight, with the reasons in the open.
+    // The study the app opens with: three of twelve, with the reasons in the open.
     await page.locator('.sva-side select.sva-study').selectOption('pilot');
     await expect(page.locator('.sva-loaded-name')).toHaveCount(4);
-    await expect(supportSay(page)).toHaveText('This data supports 3 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 3 of 12 metrics.');
     expect(await why.evaluate((node) => node.open)).toBe(true);
-    await expect(why.locator('summary')).toHaveText('Why 5 cannot run');
+    await expect(why.locator('summary')).toHaveText('Why 9 cannot run');
     expect(await saidOnCard(page)).toEqual(
       pilotExpected.answer.status.map((entry) => [entry.id, entry.state === 'ran', entry.message])
     );
@@ -4798,7 +4856,7 @@ test.describe('demo app: the RBQM tab', () => {
     expect(await page.evaluate(() => window.__rbqmSteps)).toEqual([]);
     // After a run the card's marks are the row's.
     await rbqmStart(page).click();
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 3 of 8 metrics on the Pilot study/);
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 3 of 12 metrics on the Pilot study/);
     await item(page, 'data').click();
     expect((await marks()).map(([, state]) => state)).toEqual(
       pilotExpected.answer.status.map((entry) => (entry.state === 'ran' ? 'ran' : 'cannot'))
@@ -4829,14 +4887,14 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(step(page, 'open')).toHaveAttribute('data-state', 'current');
     await expect(step(page, 'open')).toHaveAttribute('aria-current', 'step');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '4 of 8 metrics supported · 0 of 18 charts ready'
+      '4 of 12 metrics supported · 0 of 18 charts ready'
     );
     await expect(step(page, 'open').locator('button')).toHaveText(['Open RBQM']);
     await expect(sideAction(page, 'open-chart')).toHaveCount(0);
     await sideAction(page, 'open-view').click();
     await expect(rbqmStatus(page)).toHaveText(RBQM_NEED);
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded files support 4 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 4 of 12 metrics. Change the data on the Overview tab.'
     );
     // The whole RBQM study leads there too, on the page as it is served with its demo studies.
     await page.goto('/tests/e2e/fixtures/basic-app.html?rbqm=recorded');
@@ -4846,14 +4904,14 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-loaded-name')).toHaveCount(9);
     await expect(step(page, 'open').locator('.sva-step-title')).toHaveText('Open the RBQM tab');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '8 of 8 metrics supported · 0 of 18 charts ready'
+      '8 of 12 metrics supported · 0 of 18 charts ready'
     );
     // A study whose charts are ready: the step is the charts', and the metrics are counted beside them.
     await page.locator('.sva-side select.sva-study').selectOption('pilot');
     await expect(page.locator('.sva-loaded-name')).toHaveCount(4);
     await expect(step(page, 'open').locator('.sva-step-title')).toHaveText('Open a chart');
     await expect(stepStatus(page, 'open')).toHaveText(
-      '18 of 18 charts ready · 3 of 8 RBQM metrics'
+      '18 of 18 charts ready · 3 of 12 RBQM metrics'
     );
     await expect(step(page, 'open').locator('button')).toHaveText(['Open first chart']);
     expect(errors).toEqual([]);
@@ -4880,7 +4938,7 @@ test.describe('demo app: the RBQM tab', () => {
       [OWN_SUBJ, OWN_AE, OWN_PD].map((file) => [file.split('/').pop(), readFileSync(file, 'utf8')])
     );
     await page.dispatchEvent('.sva-drop', 'drop', { dataTransfer: dropped });
-    await expect(supportSay(page)).toHaveText('This data supports 4 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 4 of 12 metrics.');
     const before = await saidOnCard(page);
     // The three are kept as they are: none is placed in a standard domain or mapped.
     expect(
@@ -4894,7 +4952,7 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-rbqm-table table.group-overview')).toBeVisible({
       timeout: 360000
     });
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 4 of 8 metrics on the 3 loaded files/);
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 4 of 12 metrics on the 3 loaded files/);
 
     // What R returned to the tab is what desktop R returned for the same three files.
     const three = tabExpected.partial['three-files'];
@@ -4949,7 +5007,7 @@ test.describe('demo app: the RBQM tab', () => {
     expect(errors).toEqual([]);
   });
 
-  test('APP-RBQM-046: on the app as it opens, with the study the other charts use and nothing else loaded, the RBQM tab says R will run on that study’s subject-level and adverse events files and which three of the eight metrics it supports; Start R draws the overview with a row for each of 17 sites and a column for each of the three metrics, every cell R’s own row, and the scatter plot and bar chart of each; each other metric says which file it needs; nothing scrolls sideways at 390 pixels; and the RBQM study, chosen afterwards, still runs all eight (#253)', async ({
+  test('APP-RBQM-046: on the app as it opens, with the study the other charts use and nothing else loaded, the RBQM tab says R will run on that study’s subject-level and adverse events files and which three of the twelve metrics it supports; Start R draws the overview with a row for each of 17 sites and a column for each of the three metrics, every cell R’s own row, and the scatter plot and bar chart of each; each other metric says which file it needs; nothing scrolls sideways at 390 pixels; and the RBQM study, chosen afterwards, still runs the eight its files support (#253)', async ({
     page
   }) => {
     test.setTimeout(MANY_CHARTS);
@@ -4960,12 +5018,12 @@ test.describe('demo app: the RBQM tab', () => {
     // Nothing is chosen or loaded: the Overview tab's card says what the study the
     // page opens with supports (#281), and which raw tables R makes from which file.
     await item(page, 'data').click();
-    await expect(supportSay(page)).toHaveText('This data supports 3 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 3 of 12 metrics.');
     await expect(supportCard(page).locator('.sva-support-lines li')).toHaveText([
       'adsl.csv, the Subject-level file, gives Raw_SITE, Raw_STUDCOMP, Raw_STUDY and Raw_SUBJ.',
       'adae.csv, the Adverse events file, gives Raw_AE.'
     ]);
-    // The study runs as it is, so why the other five cannot is said in the open, in R's words.
+    // The study runs as it is, so why the other nine cannot is said in the open, in R's words.
     const { answer } = pilotExpected;
     expect(
       await supportCard(page)
@@ -4979,10 +5037,10 @@ test.describe('demo app: the RBQM tab', () => {
     await supportCard(page).locator('[data-action="open-view"]').click();
     await expect(rbqmStatus(page)).toHaveText(PILOT_NEED);
     await expect(page.locator('.sva-rbqm-supports')).toHaveText(
-      'The loaded study supports 3 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded study supports 3 of 12 metrics. Change the data on the Overview tab.'
     );
     await expect(rbqmStart(page)).toBeEnabled();
-    // The row says the same before R: three metrics to run, five the study cannot support.
+    // The row says the same before R: three metrics to run, nine the study cannot support.
     expect(
       await rbqmItems(page).evaluateAll((items) => items.slice(1).map((node) => node.dataset.state))
     ).toEqual(
@@ -4993,12 +5051,12 @@ test.describe('demo app: the RBQM tab', () => {
     await rbqmStart(page).click();
     await expect(page.locator('.sva-rbqm-table table.group-overview')).toBeVisible();
     await expect(rbqmStatus(page)).toHaveText(
-      /^R ran 3 of 8 metrics on the Pilot study in [\d.]+ seconds?\. The other 5 need data it does not have: change the data on the Overview tab\. Run details$/
+      /^R ran 3 of 12 metrics on the Pilot study in [\d.]+ seconds?\. The other 9 need data it does not have: change the data on the Overview tab\. Run details$/
     );
     await expect(page.locator('.sva-rbqm-headrow .sva-rbqm-count')).toHaveText(
       '17 sites, 12 shown here'
     );
-    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('3 of 8');
+    await expect(rbqmTab(page).locator('.sva-tab-count')).toHaveText('3 of 12');
     expect(
       await rbqmItems(page).evaluateAll((items) => items.slice(1).map((node) => node.dataset.state))
     ).toEqual(
@@ -5058,7 +5116,7 @@ test.describe('demo app: the RBQM tab', () => {
     // says what R was handed and which metrics did not run, in R's words.
     const details = await runDetails(page);
     expect(details.text).toEqual([
-      'It ran 3 of 8 metrics on the Pilot study. About 55 MB was downloaded, once; the study’s data stays here.'
+      'It ran 3 of 12 metrics on the Pilot study. About 55 MB was downloaded, once; the study’s data stays here.'
     ]);
     expect(details.sections['Did not run']).toEqual(
       answer.status.filter((entry) => entry.state !== 'ran').map((entry) => entry.message)
@@ -5114,7 +5172,7 @@ test.describe('demo app: the RBQM tab', () => {
     expect(table.inner).toBeLessThanOrEqual(table.box);
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
 
-    // The RBQM study still runs all eight, on its own raw files; and the pilot
+    // The RBQM study still runs the eight its files support; and the pilot
     // study, chosen again, runs its three.
     await page.setViewportSize({ width: 1280, height: 900 });
     await item(page, 'data').click();
@@ -5123,7 +5181,7 @@ test.describe('demo app: the RBQM tab', () => {
     await rbqmTab(page).click();
     await rbqmOverview(page).click();
     await expect(rbqmStatus(page)).toHaveText(
-      /^R ran 8 of 8 metrics on the 9 loaded files in [\d.]+ seconds?\. To use other files, change the data on the Overview tab\. Run details$/
+      /^R ran 8 of 12 metrics on the 9 loaded files in [\d.]+ seconds?\. The other 4 need data it does not have: change the data on the Overview tab\. Run details$/
     );
     await expect(page.locator('.sva-rbqm-table tbody tr')).toHaveCount(150);
     await item(page, 'data').click();
@@ -5131,7 +5189,7 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-loaded-name')).toHaveCount(4);
     await rbqmTab(page).click();
     await rbqmOverview(page).click();
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 3 of 8 metrics on the Pilot study in /);
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 3 of 12 metrics on the Pilot study in /);
     await expect(page.locator('.sva-rbqm-table tbody tr')).toHaveCount(17);
     expect(errors).toEqual([]);
   });
@@ -5153,7 +5211,7 @@ test.describe('demo app: the RBQM tab', () => {
     // The files are chosen on the Overview tab, where every file comes in (#282).
     watch.chosen = true;
     await chooseOnDataTab(page, [OWN_SUBJ, OWN_AE, OWN_NOTES]);
-    await expect(supportSay(page)).toHaveText('This data supports 2 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 2 of 12 metrics.');
     await expect(page.locator('.sva-loaded-name')).toHaveCount(3);
     const two = tabExpected.partial['two-files'];
     const before = await saidOnCard(page);
@@ -5162,7 +5220,7 @@ test.describe('demo app: the RBQM tab', () => {
     await expect(page.locator('.sva-rbqm-table table.group-overview')).toBeVisible({
       timeout: 360000
     });
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 2 of 8 metrics on the 2 loaded files/);
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 2 of 12 metrics on the 2 loaded files/);
     // What R said of each metric is what the tab said before R was started,
     // and what desktop R said of the same two files.
     const said = await page.evaluate(() => {
@@ -5195,7 +5253,7 @@ test.describe('demo app: the RBQM tab', () => {
     // its card names the column, and R is up, so on the tab it is run at once
     // and R names the column too.
     await chooseOnDataTab(page, [withoutAColumn(testInfo)]);
-    await expect(supportSay(page)).toHaveText('This data supports 0 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 0 of 12 metrics.');
     expect((await saidOnCard(page))[0]).toEqual([
       'kri0001',
       false,
@@ -5203,7 +5261,7 @@ test.describe('demo app: the RBQM tab', () => {
     ]);
     await rbqmTab(page).click();
     await rbqmOverview(page).click();
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 0 of 8 metrics on the 2 loaded files/, {
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 0 of 12 metrics on the 2 loaded files/, {
       timeout: 120000
     });
     await expect(page.locator('.sva-rbqm-overview .sva-problem')).toHaveText(
@@ -5276,7 +5334,7 @@ test.describe('demo app: the RBQM tab', () => {
     watch.chosen = true;
     // What the study supports is said on the Overview tab's card, before R (#281).
     await item(page, 'data').click();
-    await expect(supportSay(page)).toHaveText('This data supports 3 of 8 metrics.');
+    await expect(supportSay(page)).toHaveText('This data supports 3 of 12 metrics.');
     const before = await saidOnCard(page);
     await rbqmTab(page).click();
     await expect(rbqmStatus(page)).toHaveText(PILOT_NEED);
@@ -5285,7 +5343,7 @@ test.describe('demo app: the RBQM tab', () => {
       timeout: 360000
     });
     await expect(rbqmStatus(page)).toHaveText(
-      /^R ran 3 of 8 metrics on the Pilot study in [\d.]+ seconds?\. The other 5 need data it does not have: change the data on the Overview tab\. Run details$/
+      /^R ran 3 of 12 metrics on the Pilot study in [\d.]+ seconds?\. The other 9 need data it does not have: change the data on the Overview tab\. Run details$/
     );
     // What R was handed, as Run details says it: the study's two files.
     const details = await runDetails(page);
@@ -5352,7 +5410,7 @@ test.describe('demo app: the RBQM tab', () => {
     await page.evaluate(`${APP}.setColumn('subject', 'SITEID', null)`);
     await rbqmTab(page).click();
     await rbqmOverview(page).click();
-    await expect(rbqmStatus(page)).toHaveText(/^R ran 0 of 8 metrics on the Pilot study in /, {
+    await expect(rbqmStatus(page)).toHaveText(/^R ran 0 of 12 metrics on the Pilot study in /, {
       timeout: 120000
     });
     const unmapped = await page.evaluate(() => {
@@ -5406,7 +5464,7 @@ test.describe('demo app: the RBQM tab', () => {
   // Starts real R, so it runs in the check's real-R job (CONTRIBUTING.md, "How the
   // check is laid out"). Prettier would re-indent the whole test to fit the tag.
   // prettier-ignore
-  test('APP-RBQM-021: rbqm tab in real R: on the RBQM study, pressing Start R starts R in the browser, says what it is doing meanwhile, and draws the overview, the scatter plot and the bar chart; every number in the overview table is R’s: each cell prints the score, metric, numerator and denominator of the Results row R returned for that site and metric, the enrolment is the Groups table’s, and the red and amber counts are R’s flags counted; R’s rows are desktop R’s to eight decimal places; each of the eight metrics draws; what the tab says R downloads is what was downloaded (#235)', { tag: '@real-r' }, async ({
+  test('APP-RBQM-021: rbqm tab in real R: on the RBQM study, pressing Start R starts R in the browser, says what it is doing meanwhile, and draws the overview, the scatter plot and the bar chart; every number in the overview table is R’s: each cell prints the score, metric, numerator and denominator of the Results row R returned for that site and metric, the enrolment is the Groups table’s, and the red and amber counts are R’s flags counted; R’s rows are desktop R’s to eight decimal places; each of the eight metrics that ran draws; what the tab says R downloads is what was downloaded (#235)', { tag: '@real-r' }, async ({
     page,
     context
   }, testInfo) => {
@@ -5444,7 +5502,7 @@ test.describe('demo app: the RBQM tab', () => {
     const firstResult = (Date.now() - pressed) / 1000;
     // One line above the table; the rest is one click away, in Run details.
     await expect(rbqmStatus(page)).toHaveText(
-      /^R ran 8 of 8 metrics on the 9 loaded files in [\d.]+ seconds?\. To use other files, change the data on the Overview tab\. Run details$/
+      /^R ran 8 of 12 metrics on the 9 loaded files in [\d.]+ seconds?\. The other 4 need data it does not have: change the data on the Overview tab\. Run details$/
     );
     await expect(rbqmChip(page)).toHaveText('R ready▾');
     await expect(rbqmItems(page).locator('.sva-ico-ran')).toHaveCount(8);
@@ -5460,10 +5518,15 @@ test.describe('demo app: the RBQM tab', () => {
     const details = await runDetails(page);
     expect(details.heading).toBe('R is running in this browser');
     expect(details.text).toEqual([
-      'It ran 8 of 8 metrics on the 9 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
+      'It ran 8 of 12 metrics on the 9 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
     ]);
     expect(details.sections.Steps.at(-1)).toMatch(/^\d+ seconds from the press to the charts\.$/);
-    expect(details.sections['Did not run']).toEqual(['Nothing: all 8 ran.']);
+    expect(details.sections['Did not run']).toEqual([
+      'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+      'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+      'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+      'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
+    ]);
     const versions = details.sections.Versions;
     expect(versions[0]).toMatch(/^R: 4\.\d+\.\d+, on webR \d+\.\d+\.\d+$/);
     expect(versions[1]).toMatch(
@@ -5479,7 +5542,20 @@ test.describe('demo app: the RBQM tab', () => {
     // What R returned to the tab.
     const answer = await page.evaluate(() => window.__rbqmView.state().result.answer);
     expect(answer.warnings).toEqual([]);
-    expect(answer.status.map((metric) => metric.state)).toEqual(Array(8).fill('ran'));
+    expect(answer.status.map((metric) => [metric.id, metric.state])).toEqual([
+      ['kri0001', 'ran'],
+      ['kri0002', 'ran'],
+      ['kri0003', 'ran'],
+      ['kri0004', 'ran'],
+      ['kri0005', 'ran'],
+      ['kri0006', 'ran'],
+      ['kri0007', 'ran'],
+      ['kri0008', 'no file'],
+      ['kri0009', 'no file'],
+      ['kri0010', 'no file'],
+      ['kri0011', 'no file'],
+      ['kri0012', 'ran']
+    ]);
     const key = (row) => `${row.MetricID} ${row.GroupID}`;
     const results = new Map(answer.Results.map((row) => [key(row), row]));
     // R's rows on the tab are desktop R's, to eight decimal places.
@@ -5554,7 +5630,8 @@ test.describe('demo app: the RBQM tab', () => {
     expect(cellsChecked).toBe(answer.Results.length);
     expect(cellsChecked).toBe(1186);
 
-    // The scatter plot and the bar chart of each of the eight metrics in turn.
+    // The scatter plot and the bar chart of each of the eight metrics that ran, in turn.
+    expect(answer.Metrics).toHaveLength(8);
     for (const metric of answer.Metrics) {
       await rbqmChoice(page, metric.ID).click();
       await expect(page.locator('.sva-rbqm-metric-name')).toHaveText(metric.Metric);

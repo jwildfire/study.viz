@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {
   RBQM_GATE,
   RBQM_METRICS,
+  RBQM_METRICS_ON_DEMO,
   RBQM_PILOT,
   RBQM_TAB,
   RESULT_KEYS,
@@ -36,8 +37,22 @@ const pipeline = read(RBQM_TAB.pipeline).toString('utf8');
 const scenario = (id) => RBQM_TAB.scenarios.find((item) => item.id === id);
 
 describe('the RBQM tab’s run, as R is given it (#234)', () => {
-  it('APP-RBQM-013: the tab’s run is the gate’s with every metric workflow there is: the same R function, packages and workflow folders, no metric named, and the raw files from a folder of the study’s own; the eight metrics in scope are the eight copied workflows (#234)', () => {
+  it('APP-RBQM-013: the tab’s run is the gate’s with every metric workflow there is: the same R function, packages and workflow folders, no metric named, and the raw files from a folder of the study’s own; the twelve metrics in scope are the twelve copied workflows, and eight of them are the ones the demo study has files for (#234)', () => {
     expect(RBQM_METRICS).toEqual([
+      'kri0001',
+      'kri0002',
+      'kri0003',
+      'kri0004',
+      'kri0005',
+      'kri0006',
+      'kri0007',
+      'kri0008',
+      'kri0009',
+      'kri0010',
+      'kri0011',
+      'kri0012'
+    ]);
+    expect(RBQM_METRICS_ON_DEMO).toEqual([
       'kri0001',
       'kri0002',
       'kri0003',
@@ -186,12 +201,12 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
   it('APP-RBQM-015: desktop R’s answers are derived from the pipeline’s R, the copied workflows and the demo study’s nine raw files as they are now, by checksum of every one (#234)', () => {
     // Rerun `node scripts/rbqm-reference.mjs` when this fails.
     expect(expected.derived_from).toEqual(tabDerivedFrom(read));
-    expect(expected.derived_from).toHaveLength(1 + 5 + 10 + 9 + 4 + 9);
+    expect(expected.derived_from).toHaveLength(1 + 5 + 13 + 13 + 4 + 9);
     expect(expected.metrics).toEqual(RBQM_METRICS);
     expect(expected.snapshot_date).toBe(RBQM_TAB.snapshotDate);
   });
 
-  it('APP-RBQM-015: on the whole study all eight metrics ran: 1,186 Results rows, a row for each of 148 sites for seven metrics and 150 for the screen failure rate, each with its site, numerator, denominator, metric, score and flag, beside the Bounds, Groups and Metrics tables, with nothing warned of (#234)', () => {
+  it('APP-RBQM-015: on the whole study the eight metrics whose files it has ran: 1,186 Results rows, a row for each of 148 sites for seven metrics and 150 for the screen failure rate, each with its site, numerator, denominator, metric, score and flag, beside the Bounds, Groups and Metrics tables, with nothing warned of; each of the other four metrics says which raw file it needs (#234)', () => {
     const {
       Results,
       Bounds,
@@ -241,18 +256,62 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
     expect(new Set(Groups.map((row) => row.GroupLevel))).toEqual(
       new Set(['Study', 'Site', 'Country'])
     );
-    expect(status).toEqual(
-      Metrics.map((row) => ({
-        id: row.ID,
-        metric: row.Metric,
-        abbreviation: row.Abbreviation,
-        state: 'ran',
-        files: [],
+    const ranLine = (row) => ({
+      id: row.ID,
+      metric: row.Metric,
+      abbreviation: row.Abbreviation,
+      state: 'ran',
+      files: [],
+      columns: [],
+      unmapped: [],
+      message: ''
+    });
+    // The study has no queries, data entry or data changes, so the four metrics
+    // that need them say so, in their place among the twelve.
+    expect(status).toEqual([
+      ...Metrics.slice(0, 7).map(ranLine),
+      {
+        id: 'kri0008',
+        metric: 'Query Rate',
+        abbreviation: 'QRY',
+        state: 'no file',
+        files: ['Raw_QUERY.csv', 'Raw_DATACHG.csv'],
         columns: [],
         unmapped: [],
-        message: ''
-      }))
-    );
+        message: 'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.'
+      },
+      {
+        id: 'kri0009',
+        metric: 'Delayed Query Resolution Rate',
+        abbreviation: 'OQRY',
+        state: 'no file',
+        files: ['Raw_QUERY.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0010',
+        metric: 'Delayed Data Entry Rate',
+        abbreviation: 'ODAT',
+        state: 'no file',
+        files: ['Raw_DATAENT.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0011',
+        metric: 'Data Change Rate',
+        abbreviation: 'CDAT',
+        state: 'no file',
+        files: ['Raw_DATACHG.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
+      },
+      ranLine(Metrics[7])
+    ]);
     expect(groups).toEqual({ state: 'ran', files: [], columns: [], unmapped: [], message: '' });
     // Each metric's thresholds as numbers, in the order its workflow writes them.
     expect(thresholds).toEqual(
@@ -261,16 +320,16 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
     expect(thresholds.Analysis_kri0001).toEqual([-2, -1, 2, 3]);
     expect(thresholds.Analysis_kri0012).toEqual([-3, -2, 2, 3]);
     expect(notes).toEqual([]);
-    expect(ran.metrics).toEqual(RBQM_METRICS);
+    expect(ran.metrics).toEqual(RBQM_METRICS_ON_DEMO);
     expect(ran.mappings).toHaveLength(10);
     expect(warnings).toEqual([]);
     const pins = readPins(path.join(root, 'site/vendor/r-wasm')).packages;
     for (const pin of pins) expect(versions[pin.package], pin.package).toBe(pin.version);
   });
 
-  it('APP-RBQM-016: with the labs file left out seven metrics ran and the lab metric says it needs the labs file; with the seriousness column taken out of the adverse events file six ran and the two adverse event metrics name the column and the file; every metric that ran gave the rows it gives on the whole study (#234)', () => {
+  it('APP-RBQM-016: with the labs file left out seven metrics ran and the lab metric says it needs the labs file; with the seriousness column taken out of the adverse events file six ran and the two adverse event metrics name the column and the file; in both the four metrics the study has no files for say which they need; every metric that ran gave the rows it gives on the whole study (#234)', () => {
     const noLabs = expected.partial['no-labs'];
-    expect(noLabs.ran.metrics).toEqual(RBQM_METRICS.filter((id) => id !== 'kri0005'));
+    expect(noLabs.ran.metrics).toEqual(RBQM_METRICS_ON_DEMO.filter((id) => id !== 'kri0005'));
     expect(noLabs.status.filter((line) => line.state !== 'ran')).toEqual([
       {
         id: 'kri0005',
@@ -281,6 +340,46 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
         columns: [],
         unmapped: [],
         message: 'Grade 3+ Lab Abnormality Rate needs Raw_LB.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0008',
+        metric: 'Query Rate',
+        abbreviation: 'QRY',
+        state: 'no file',
+        files: ['Raw_QUERY.csv', 'Raw_DATACHG.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.'
+      },
+      {
+        id: 'kri0009',
+        metric: 'Delayed Query Resolution Rate',
+        abbreviation: 'OQRY',
+        state: 'no file',
+        files: ['Raw_QUERY.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0010',
+        metric: 'Delayed Data Entry Rate',
+        abbreviation: 'ODAT',
+        state: 'no file',
+        files: ['Raw_DATAENT.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0011',
+        metric: 'Data Change Rate',
+        abbreviation: 'CDAT',
+        state: 'no file',
+        files: ['Raw_DATACHG.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
       }
     ]);
     expect(noLabs.rows.Results).toBe(1186 - 148);
@@ -289,7 +388,7 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
 
     const noColumn = expected.partial['no-column'];
     expect(noColumn.ran.metrics).toEqual(
-      RBQM_METRICS.filter((id) => !['kri0001', 'kri0002'].includes(id))
+      RBQM_METRICS_ON_DEMO.filter((id) => !['kri0001', 'kri0002'].includes(id))
     );
     expect(noColumn.status.filter((line) => line.state !== 'ran')).toEqual([
       {
@@ -312,6 +411,46 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
         unmapped: [],
         message:
           'Serious Adverse Event Rate needs the column aeser, which Raw_AE.csv does not have.'
+      },
+      {
+        id: 'kri0008',
+        metric: 'Query Rate',
+        abbreviation: 'QRY',
+        state: 'no file',
+        files: ['Raw_QUERY.csv', 'Raw_DATACHG.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.'
+      },
+      {
+        id: 'kri0009',
+        metric: 'Delayed Query Resolution Rate',
+        abbreviation: 'OQRY',
+        state: 'no file',
+        files: ['Raw_QUERY.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0010',
+        metric: 'Delayed Data Entry Rate',
+        abbreviation: 'ODAT',
+        state: 'no file',
+        files: ['Raw_DATAENT.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0011',
+        metric: 'Data Change Rate',
+        abbreviation: 'CDAT',
+        state: 'no file',
+        files: ['Raw_DATACHG.csv'],
+        columns: [],
+        unmapped: [],
+        message: 'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
       }
     ]);
     expect(noColumn.rows.Results).toBe(1186 - 2 * 148);
@@ -335,6 +474,10 @@ describe('desktop R’s answers for the RBQM tab (#234)', () => {
       ['kri0005', 'no file', ['Raw_LB.csv']],
       ['kri0006', 'no file', ['Raw_STUDCOMP.csv']],
       ['kri0007', 'no file', ['Raw_SDRGCOMP.csv']],
+      ['kri0008', 'no file', ['Raw_QUERY.csv', 'Raw_DATACHG.csv']],
+      ['kri0009', 'no file', ['Raw_QUERY.csv']],
+      ['kri0010', 'no file', ['Raw_DATAENT.csv']],
+      ['kri0011', 'no file', ['Raw_DATACHG.csv']],
       ['kri0012', 'no file', ['Raw_ENROLL.csv']]
     ]);
     expect(two.groups).toEqual({
@@ -361,7 +504,7 @@ describe('desktop R’s answer for the pilot study, the one the other charts use
 
   it('APP-RBQM-044: desktop R’s answer for the pilot study is derived from the pipeline’s R, every workflow and the study’s two files as they are now, by checksum; R made the five raw tables from the two files and ran the adverse event, serious adverse event and study discontinuation metrics, a row for each of 17 sites, with nothing warned (#253)', () => {
     expect(pilot.derived_from, 'rerun scripts/rbqm-reference.mjs').toEqual(pilotDerivedFrom(read));
-    expect(pilot.derived_from).toHaveLength(1 + 5 + 10 + 9 + 4 + 2);
+    expect(pilot.derived_from).toHaveLength(1 + 5 + 13 + 13 + 4 + 2);
     expect(pilot.snapshot_date).toBe(RBQM_TAB.snapshotDate);
     expect(answer.ran).toEqual({
       standard: ['Raw_AE', 'Raw_SITE', 'Raw_STUDCOMP', 'Raw_STUDY', 'Raw_SUBJ'],
@@ -468,6 +611,10 @@ describe('desktop R on a study it once stopped on, or said nothing of (#258)', (
       ['kri0005', 'no file'],
       ['kri0006', 'stopped'],
       ['kri0007', 'no file'],
+      ['kri0008', 'no file'],
+      ['kri0009', 'no file'],
+      ['kri0010', 'no file'],
+      ['kri0011', 'no file'],
       ['kri0012', 'no file']
     ]);
     for (const line of all.status.filter((entry) => entry.state === 'stopped')) {

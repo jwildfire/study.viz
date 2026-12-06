@@ -65,6 +65,18 @@
    "sha256": "70e4d86db8b9821d36059f5cb4d0035d389645e3a9821b7c323dd8138deacee6"
   },
   {
+   "file": "site/vendor/gsm.mapping/workflow/1_mappings/QUERY.yaml",
+   "sha256": "32491e1ed7cd6611d3622b1e4983116f9259b5b14b923aa91c4d8cee2ec7dcd3"
+  },
+  {
+   "file": "site/vendor/gsm.mapping/workflow/1_mappings/DATAENT.yaml",
+   "sha256": "66f956a566bc2ada4915ee7ca1b7f2e9231808295d9213dc83ba1492d8d14103"
+  },
+  {
+   "file": "site/vendor/gsm.mapping/workflow/1_mappings/DATACHG.yaml",
+   "sha256": "530d0d0df90b30b8a04637d0dbe6b8c7b9a909f76ea62d67016f5cd403323a25"
+  },
+  {
    "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0001.yaml",
    "sha256": "a25e831f1c81283e8c0d54922dcdb2beb4a019e1bdb469dbc730f71368a1a33d"
   },
@@ -91,6 +103,22 @@
   {
    "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0007.yaml",
    "sha256": "db9c3218b41556941d77bfb6023654bfbf50ddb81f5c52446cdc37b8ac2eedca"
+  },
+  {
+   "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0008.yaml",
+   "sha256": "56f384ed740b49b357a899de84821821cdf976fb3fff9dfe23ddbf3a224b302d"
+  },
+  {
+   "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0009.yaml",
+   "sha256": "b08eda9c62e4978456f6cb91088452ba2663e8e3c7d535ead011c7269962fb98"
+  },
+  {
+   "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0010.yaml",
+   "sha256": "3e7caa20449a1af6a7542ab70fb95efd1e557a588f184e69be9c2d97249e7f49"
+  },
+  {
+   "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0011.yaml",
+   "sha256": "342c718a4e458327d0eff5741e3615fcabeae4781003688878f109bf1eb432c2"
   },
   {
    "file": "site/vendor/gsm.kri/workflow/2_metrics/kri0012.yaml",
@@ -343,6 +371,37 @@
     ]
    },
    {
+    "table": "Raw_DATACHG",
+    "file": "Raw_DATACHG.csv",
+    "columns": [
+     "studyid",
+     "subject_nsv",
+     "n_changes",
+     "visit_date"
+    ]
+   },
+   {
+    "table": "Raw_DATAENT",
+    "file": "Raw_DATAENT.csv",
+    "columns": [
+     "studyid",
+     "subject_nsv",
+     "data_entry_lag",
+     "visit_date"
+    ]
+   },
+   {
+    "table": "Raw_QUERY",
+    "file": "Raw_QUERY.csv",
+    "columns": [
+     "studyid",
+     "subject_nsv",
+     "querystatus",
+     "queryage",
+     "created"
+    ]
+   },
+   {
     "table": "Raw_SITE",
     "file": "Raw_SITE.csv",
     "columns": [
@@ -499,6 +558,73 @@
        "sex",
        "race",
        "mincreated_dts"
+      ]
+     }
+    ]
+   },
+   {
+    "output": "Mapped_DATACHG",
+    "needs": [
+     {
+      "table": "Raw_DATACHG",
+      "columns": [
+       "studyid",
+       "subject_nsv",
+       "n_changes",
+       "visit_date"
+      ]
+     },
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "studyid",
+       "subjid",
+       "subject_nsv"
+      ]
+     }
+    ]
+   },
+   {
+    "output": "Mapped_DATAENT",
+    "needs": [
+     {
+      "table": "Raw_DATAENT",
+      "columns": [
+       "studyid",
+       "subject_nsv",
+       "data_entry_lag",
+       "visit_date"
+      ]
+     },
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "studyid",
+       "subjid",
+       "subject_nsv"
+      ]
+     }
+    ]
+   },
+   {
+    "output": "Mapped_QUERY",
+    "needs": [
+     {
+      "table": "Raw_QUERY",
+      "columns": [
+       "studyid",
+       "subject_nsv",
+       "querystatus",
+       "queryage",
+       "created"
+      ]
+     },
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "studyid",
+       "subjid",
+       "subject_nsv"
       ]
      }
     ]
@@ -727,6 +853,97 @@
        "subjid",
        "sdrgyn",
        "phase"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kri0008",
+    "metric": "Query Rate",
+    "abbreviation": "QRY",
+    "needs": [
+     {
+      "table": "Mapped_QUERY",
+      "columns": [
+       "subjid",
+       "querystatus"
+      ]
+     },
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "subjid",
+       "invid"
+      ]
+     },
+     {
+      "table": "Mapped_DATACHG",
+      "columns": [
+       "subjid"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kri0009",
+    "metric": "Delayed Query Resolution Rate",
+    "abbreviation": "OQRY",
+    "needs": [
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "subjid",
+       "invid"
+      ]
+     },
+     {
+      "table": "Mapped_QUERY",
+      "columns": [
+       "subjid",
+       "querystatus",
+       "queryage"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kri0010",
+    "metric": "Delayed Data Entry Rate",
+    "abbreviation": "ODAT",
+    "needs": [
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "subjid",
+       "invid"
+      ]
+     },
+     {
+      "table": "Mapped_DATAENT",
+      "columns": [
+       "subjid",
+       "data_entry_lag"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kri0011",
+    "metric": "Data Change Rate",
+    "abbreviation": "CDAT",
+    "needs": [
+     {
+      "table": "Mapped_SUBJ",
+      "columns": [
+       "subjid",
+       "invid"
+      ]
+     },
+     {
+      "table": "Mapped_DATACHG",
+      "columns": [
+       "subjid",
+       "n_changes"
       ]
      }
     ]

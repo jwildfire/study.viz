@@ -155,9 +155,22 @@ export const RESULT_KEYS = ['GroupID', 'GroupLevel', 'MetricID', 'SnapshotDate',
 
 // ---- The tab's run: every metric in scope, on the whole study (#234) ----
 
-/** The eight site-level metrics in scope (obot.roadmap#374), by workflow ID. */
-export const RBQM_METRICS = [1, 2, 3, 4, 5, 6, 7, 12].map(
+/**
+ * The twelve site-level metrics in scope, by workflow ID: the eight of
+ * obot.roadmap#374 and the four data quality metrics (query rate, delayed
+ * query resolution, delayed data entry, data change rate), kri0008 to kri0011.
+ */
+export const RBQM_METRICS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
   (number) => `kri${String(number).padStart(4, '0')}`
+);
+
+/**
+ * The eight of them the demo study's nine raw files support. The other four
+ * read the query, data entry and data change tables, which the demo study
+ * does not carry.
+ */
+export const RBQM_METRICS_ON_DEMO = RBQM_METRICS.filter(
+  (id) => !['kri0008', 'kri0009', 'kri0010', 'kri0011'].includes(id)
 );
 
 /**

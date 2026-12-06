@@ -51,10 +51,12 @@ describe('what each workflow needs, as R reads it from the specs', () => {
   it('APP-RBQM-032: the needs the tab is built with are desktop R’s reading of the workflows as they are now: the pipeline’s R and every copied workflow, by checksum (#236)', () => {
     expect(derivedFrom, 'rerun scripts/rbqm-reference.mjs').toEqual(needsDerivedFrom(read));
     expect(needs.raw.map((entry) => entry.file)).toEqual(
-      'AE ENROLL LB PD SDRGCOMP STUDCOMP SUBJ SITE STUDY'.split(' ').map((d) => `Raw_${d}.csv`)
+      'AE ENROLL LB PD SDRGCOMP STUDCOMP SUBJ DATACHG DATAENT QUERY SITE STUDY'
+        .split(' ')
+        .map((d) => `Raw_${d}.csv`)
     );
     expect(needs.metrics.map((metric) => metric.id)).toEqual(RBQM_TAB.metrics);
-    expect(needs.mappings).toHaveLength(10);
+    expect(needs.mappings).toHaveLength(13);
     // A metric's needs are tables the mapping workflows make, each with columns named.
     expect(needs.metrics[0]).toEqual({
       id: 'kri0001',
@@ -359,7 +361,7 @@ describe('the loaded study’s standard domains, as gsm’s raw tables', () => {
     expect(standardCsv(odd)).toBe('A,B\n"x, y","said ""no"""\n,"two\nlines"\n');
   });
 
-  it('APP-RBQM-043: before R is started the tab says what the loaded study supports in the words R then says: for the pilot study three of the eight metrics and the Groups table, and of each other metric the file it needs, word for word what desktop R said after running; with the site not mapped, every sentence names the column and the reader’s file, as desktop R’s do (#253)', () => {
+  it('APP-RBQM-043: before R is started the tab says what the loaded study supports in the words R then says: for the pilot study three of the twelve metrics and the Groups table, and of each other metric the file it needs, word for word what desktop R said after running; with the site not mapped, every sentence names the column and the reader’s file, as desktop R’s do (#253)', () => {
     const { files, mappings } = study(RBQM_PILOT.files);
     const standard = standardStudy(files, mappings, needs);
     const support = supportOf(new Map(), needs, standard);
