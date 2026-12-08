@@ -538,7 +538,7 @@ other eight of the twelve site metrics run.
 The demo app's study chip offers six ready-made simulated studies, and Build
 a study offers five example protocols. Both come with
 [study.builder](https://github.com/jwildfire/study.builder) and are copied with
-it into `site/vendor/study.builder/` from its v0.8.0 release (commit 9d3bcfc).
+it into `site/vendor/study.builder/` from its v0.8.1 release (commit f42e0e9).
 None is made or changed here, and `SOURCE.json` beside the copy records the
 commit and each file's checksum:
 
@@ -699,7 +699,7 @@ lines; safety.viz's own copy carries none in the file (#263).
 | [workr](https://github.com/Gilead-Public/workr)                            | 1.1.0   | MIT + file LICENSE                                              | Built for R in the browser                                                  |
 | [gsm.kri](https://github.com/Gilead-Public/gsm.kri)                        | 1.7.0   | Apache License (>= 2)                                           | Twelve metric workflows and an R file, copied; the package is not installed |
 | [gsm.viz](https://github.com/Gilead-Public/gsm.viz)                        | 2.4.1   | Apache-2.0, by its `LICENSE` file; its `package.json` names ISC | Its built bundle, copied                                                    |
-| [study.builder](https://github.com/jwildfire/study.builder)                | 0.8.0   | Apache-2.0                                                      | Its two built bundles and the files its R reads, copied, for Build a study  |
+| [study.builder](https://github.com/jwildfire/study.builder)                | 0.8.1   | Apache-2.0                                                      | Its two built bundles and the files its R reads, copied, for Build a study  |
 | A modified copy of [gsm.datasim](https://github.com/jwildfire/gsm.datasim) | 2.1.0   | Apache License (>= 2)                                           | Its R source, copied inside the copy of study.builder                       |
 
 - The versions and tags are in `site/vendor/r-wasm/pins.json` and in the

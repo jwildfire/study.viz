@@ -1,17 +1,17 @@
 {
   "bundle": "study.builder bundle and the files its R reads",
   "repository": "https://github.com/jwildfire/study.builder",
-  "ref": "v0.8.0",
-  "commit": "9d3bcfcb21c8d7dff2e4004b16575d3e4a8e2ece",
-  "version": "0.8.0",
+  "ref": "v0.8.1",
+  "commit": "f42e0e90e82ad84f97bb9dea1c40a565516115df",
+  "version": "0.8.1",
   "license": "Apache-2.0",
-  "tag": "v0.8.0",
+  "tag": "v0.8.1",
   "merged_to_dev": false,
   "files": [
     {
       "file": "study.builder.js",
       "source": "dist/study.builder.js",
-      "sha256": "851d6ccbd7ec07cc8e16cada6d8f8ae352c94b1a2ac4718562d406b661496819",
+      "sha256": "dc0de476dad4fa5bda34ea5f769c1232471d59a53f8296efca45c92c817854ad",
       "bytes": 176442
     },
     {
@@ -557,14 +557,14 @@
     {
       "file": "workflows/sdtm/LB.yaml",
       "source": "workflows/sdtm/LB.yaml",
-      "sha256": "46439f616969e8e022aefa6521d5ad214c61c333d3226f6e9228def6487b0970",
-      "bytes": 3526
+      "sha256": "209f86ccdbc33bc5309ab8c62f4a8036db21ac296a00cb51b712892fa33a9567",
+      "bytes": 3756
     },
     {
       "file": "workflows/sdtm/Sdtm.R",
       "source": "workflows/sdtm/Sdtm.R",
-      "sha256": "a51118316f8aca5a2b4901159b0b182717b7bb84b069eed20d493a6989d9e681",
-      "bytes": 16917
+      "sha256": "5edb664016684660bce0f1fe47bcb7f2670fc12bc63d6e659c71829c1b4eda4e",
+      "bytes": 18847
     },
     {
       "file": "workflows/admiral/ADSL.yaml",
