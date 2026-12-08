@@ -225,7 +225,7 @@ export const STUDY_BUILDER = {
   directory: 'site/vendor/study.builder',
   // The release the copy is made from. While it names a release candidate,
   // move it to the release when that is out, and copy again.
-  tag: 'v0.8.0',
+  tag: 'v0.8.1',
   global: 'StudyBuilder',
   files: [
     { file: 'study.builder.js', source: 'dist/study.builder.js' },
