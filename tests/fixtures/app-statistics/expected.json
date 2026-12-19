@@ -52,7 +52,7 @@
   },
   {
    "file": "src/app/page.js",
-   "sha256": "fd77723f5f15d776867ff85c1d93db14e367be8b6bde262a984d2fd72913c1f0"
+   "sha256": "11c02c2cc67702ba1cb6f5e6858768cb42e5852596606002cda6b0f8cd93f8ef"
   },
   {
    "file": "site/vendor/bio.viz/bio.viz.js",
@@ -63,7 +63,7 @@
    "sha256": "8c4d5b2f83a1fe6f8024d381f017fef149217c8c52f705822af68d2a61b82670"
   }
  ],
- "r": "4.3.3",
+ "r": "4.6.2",
  "statistics": "site/vendor/gsm.bio/statistics.R",
  "answers": [
   {
@@ -132,9 +132,9 @@
       "upper": null,
       "level": null,
       "method": "One-way analysis of variance",
-      "statistic": 0.666056521847723,
-      "p_unadjusted": 0.51473153204417,
-      "p_value": 0.51473153204417,
+      "statistic": 0.666056521847729,
+      "p_unadjusted": 0.514731532044167,
+      "p_value": 0.514731532044167,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -180,9 +180,9 @@
       "upper": null,
       "level": null,
       "method": "One-way analysis of variance",
-      "statistic": 5.46104741502294,
-      "p_unadjusted": 0.00489337447349664,
-      "p_value": 0.00489337447349664,
+      "statistic": 5.46104741502295,
+      "p_unadjusted": 0.00489337447349662,
+      "p_value": 0.00489337447349662,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -205,8 +205,8 @@
       "level": null,
       "method": "One-way analysis of variance",
       "statistic": 3.36789418692642,
-      "p_unadjusted": 0.0366354154920035,
-      "p_value": 0.0366354154920035,
+      "p_unadjusted": 0.0366354154920036,
+      "p_value": 0.0366354154920036,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -277,8 +277,8 @@
       "level": null,
       "method": "One-way analysis of variance",
       "statistic": 1.79943488304654,
-      "p_unadjusted": 0.169518763884345,
-      "p_value": 0.169518763884345,
+      "p_unadjusted": 0.169518763884344,
+      "p_value": 0.169518763884344,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -301,8 +301,8 @@
       "level": null,
       "method": "One-way analysis of variance",
       "statistic": 3.07141162620848,
-      "p_unadjusted": 0.0502454148562088,
-      "p_value": 0.0502454148562088,
+      "p_unadjusted": 0.0502454148562087,
+      "p_value": 0.0502454148562087,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -324,9 +324,9 @@
       "upper": null,
       "level": null,
       "method": "One-way analysis of variance",
-      "statistic": 0.664253682324271,
-      "p_unadjusted": 0.516786440878532,
-      "p_value": 0.516786440878532,
+      "statistic": 0.664253682324273,
+      "p_unadjusted": 0.51678644087853,
+      "p_value": 0.51678644087853,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -348,9 +348,9 @@
       "upper": null,
       "level": null,
       "method": "One-way analysis of variance",
-      "statistic": 1.39895426329416,
-      "p_unadjusted": 0.252000744694633,
-      "p_value": 0.252000744694633,
+      "statistic": 1.39895426329417,
+      "p_unadjusted": 0.252000744694632,
+      "p_value": 0.252000744694632,
       "adjustment": "none",
       "adjusted_over": 10,
       "status": "ok",
@@ -404,7 +404,7 @@
     "statistic": [
      {
       "name": "F",
-      "value": 5.46104741502294
+      "value": 5.46104741502295
      },
      {
       "name": "num df",
@@ -415,7 +415,7 @@
       "value": 204
      }
     ],
-    "p_value": 0.00489337447349664,
+    "p_value": 0.00489337447349662,
     "adjustment": "none",
     "counts": {
      "Placebo": 75,
