@@ -45,6 +45,10 @@ test.describe('the built site', () => {
       'href',
       'https://github.com/jwildfire/study.viz'
     );
+    // The header ends with a GitHub icon that opens the same repository (#68).
+    const repo = page.locator('.sva-header').getByRole('link', { name: 'GitHub repository' });
+    await expect(repo).toBeVisible();
+    await expect(repo).toHaveAttribute('href', 'https://github.com/jwildfire/study.viz');
     const download = page.locator('.sva-links a[data-link="download"]');
     await expect(download).toHaveAttribute('href', './study.viz-app.html');
     const response = await page.request.get('/_site/study.viz-app.html');

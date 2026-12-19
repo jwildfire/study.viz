@@ -30,6 +30,33 @@ describe('the wordmark and the browser tab’s title', () => {
     document.title = 'study.viz demo';
   });
 
+  it('APP-PAGE-050: the header ends with a GitHub icon, a link named "GitHub repository" to the page’s own repository, last in the bar after the status label; a page that gives no repository address has no icon, and the footer’s "Source on GitHub" link is as it was (#68)', () => {
+    const github = 'https://github.com/jwildfire/study.viz';
+    mountApp(root, { charts, manifest, links: { ...DEFAULT_LINKS } });
+    const bar = root.querySelector('.sva-bar');
+    const repo = bar.lastElementChild;
+    expect(repo.matches('a.sva-repo')).toBe(true);
+    expect(repo.getAttribute('href')).toBe(github);
+    expect(repo.getAttribute('href')).toBe(DEFAULT_LINKS.github);
+    expect(repo.getAttribute('aria-label')).toBe('GitHub repository');
+    expect(repo.title).toBe('GitHub repository');
+    expect(repo.hasAttribute('target')).toBe(false);
+    expect(repo.querySelector('svg.sva-ico-github[aria-hidden="true"]')).not.toBeNull();
+    expect(repo.previousElementSibling.className).toBe('sva-appstatus');
+    // One icon, and the footer's link keeps its own hook and address.
+    expect(root.querySelectorAll('.sva-repo')).toHaveLength(1);
+    expect(root.querySelector('a[data-link="github"]').getAttribute('href')).toBe(github);
+    expect(root.querySelector('a[data-link="github"]')).not.toBe(repo);
+
+    // No address, no icon, and no footer link either.
+    document.body.innerHTML = '<div id="app"></div>';
+    root = document.querySelector('#app');
+    mountApp(root, { charts, manifest, links: { github: '' } });
+    expect(root.querySelector('.sva-repo')).toBeNull();
+    expect(root.querySelector('.sva-bar').lastElementChild.className).toBe('sva-appstatus');
+    expect(root.querySelector('a[data-link="github"]')).toBeNull();
+  });
+
   it('APP-PAGE-037: the wordmark reads study.viz, with the mark and the words "Demo app" beside it, and is not a link to the charts’ docs: it is a link only where the page gives the app’s own home, and the docs link is in the footer, named as safety.viz’s (#270)', () => {
     // A page that gives the docs' address and no home: plain words in the header.
     const app = mountApp(root, { charts, manifest, links: { docs: '../index.html' } });

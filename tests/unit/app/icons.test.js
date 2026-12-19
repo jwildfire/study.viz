@@ -19,7 +19,9 @@ describe('the marks of the RBQM tab', () => {
       'flag-none',
       // A note's two marks (#321).
       'info',
-      'warning'
+      'warning',
+      // The header's link to the repository (#68).
+      'github'
     ]);
     for (const name of ICONS) {
       const mark = icon(name);
