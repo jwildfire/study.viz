@@ -150,7 +150,9 @@ export async function buildDemoAppDir(outDir, { links, site = '../' } = {}) {
       charts: chartsCarried(),
       links,
       chartLinks: chartLinks({ site }),
-      tiers: chartTiers()
+      tiers: chartTiers(),
+      // The link-share tags (#70): the page is the published site's root page.
+      share: { path: '' }
     })
   );
   return { dir: outDir, page };

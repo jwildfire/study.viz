@@ -18,6 +18,7 @@ the section here when the release-candidate pull request (dev -> main) merges an
 
 ## Also in this release
 
+- **A link to the site shows a picture.** Pasted in a chat or a post, a link to the demo app shows the study.viz mark beside one of its charts, with the site's name and a sentence on what it is. `npm run share-image` makes the picture again. [#70](https://github.com/jwildfire/study.viz/issues/70)
 - **A GitHub icon at the right end of the header opens the repository.** It is on every page the app's header is on. [#68](https://github.com/jwildfire/study.viz/issues/68)
 - **The copy of study.builder is v0.8.1.** Its labels read Enrollment and Randomization. Ten of its ready-made studies were built again in v0.7.2, so each of those study files has a new checksum while its key is unchanged. With v0.8.1, a lab result in the SDTM layer of a study built from settings is dated by its visit. [#61](https://github.com/jwildfire/study.viz/issues/61), [#66](https://github.com/jwildfire/study.viz/issues/66)
 - **The copy carries study.builder's index of gsm workflows.** A test holds this app's own copies of gsm's workflows to it. [#61](https://github.com/jwildfire/study.viz/issues/61)

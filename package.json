@@ -9,6 +9,7 @@
     "build:app": "node scripts/build-app.mjs",
     "demo": "node scripts/demo.mjs",
     "site": "node scripts/site.mjs",
+    "share-image": "node scripts/share-image.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "demo-path": "node scripts/site.mjs && playwright test -c playwright.demo-path.config.js",
