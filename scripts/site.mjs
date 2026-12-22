@@ -14,12 +14,21 @@
 // network. It fails on a broken internal link, so a bad site can never publish
 // (the same check gates CI).
 
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync
+} from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSiteLinks } from './site-lib.mjs';
 import { tierProblems } from './tiers.mjs';
 import { LOCAL_LINKS, LOCAL_SITE, buildDemoAppDir } from './demo-app.mjs';
+import { SHARE_IMAGE_FILE } from './share-tags.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -41,9 +50,10 @@ export function siteProblems(siteDir) {
 }
 
 /**
- * Write the site into a directory: the demo app, as the root of the site. It
- * has no docs site beside it, so its links to the docs, the Domains page and
- * each chart's own pages are the published safety.viz site's.
+ * Write the site into a directory: the demo app, as the root of the site, and
+ * the link-share picture beside it (#70). It has no docs site beside it, so
+ * its links to the docs, the Domains page and each chart's own pages are the
+ * published safety.viz site's.
  * @param {string} siteDir The directory to write into; emptied first.
  * @returns {Promise<string>} The directory.
  * @throws {Error} When the configuration names a rung it may not, before a page is written.
@@ -57,6 +67,9 @@ export async function writeSite(siteDir) {
   rmSync(siteDir, { recursive: true, force: true });
   mkdirSync(siteDir, { recursive: true });
   await buildDemoAppDir(siteDir, { links: LOCAL_LINKS, site: LOCAL_SITE });
+  // The link-share picture (#70), at the site's root, where every page's tags
+  // give its address. It is made by `npm run share-image` and committed.
+  copyFileSync(path.join(rootDir, 'site', SHARE_IMAGE_FILE), path.join(siteDir, SHARE_IMAGE_FILE));
   return siteDir;
 }
 

@@ -31,6 +31,7 @@ import {
 } from './app-libraries.mjs';
 import { RBQM_TAB } from './rbqm-lib.mjs';
 import { chartsVersion } from './safety-viz-lib.mjs';
+import { shareTags } from './share-tags.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -56,9 +57,19 @@ const inlineScript = (script) =>
  * @param {Array<{name: string, global: string, script: string}>} [options.libraries] Further libraries: name, the global their bundle defines, and the bundle.
  * @param {Object<string, {guide?: string, evidence?: string}>} [options.chartLinks] Each chart's own pages (#246), handed to the app for the footnote under each chart: addresses a reader may follow, which the file asks nothing of.
  * @param {Object<string, {tier: string, note?: string}>} [options.tiers] Each chart's and each tab's rung of the status ladder (#272), as scripts/app-libraries.mjs::chartTiers gives them, handed to the app.
+ * @param {?{path: string}} [options.share] The file's path under the published site (#70): given one, the file carries the link-share tags (scripts/share-tags.mjs), which a chat reads and the file itself asks nothing of. Given none, it carries none.
  * @returns {string} The HTML document.
  */
-export function renderAppHtml({ script, libraries = [], chartLinks = {}, tiers = {} }) {
+export function renderAppHtml({
+  script,
+  libraries = [],
+  chartLinks = {},
+  tiers = {},
+  share = null
+}) {
+  const title = 'study.viz demo';
+  const description =
+    'The study.viz demo app in one file: load a study, map its columns and review it in the safety and biomarker charts. It runs in this browser with no network; nothing is sent anywhere.';
   const inline = inlineScript(script);
   const others = libraries
     .map((library) => `<script>${inlineScript(library.script)}</script>\n`)
@@ -83,9 +94,9 @@ export function renderAppHtml({ script, libraries = [], chartLinks = {}, tiers =
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The study.viz demo app in one file: load a study, map its columns and review it in the safety and biomarker charts. It runs in this browser with no network; nothing is sent anywhere.">
-<title>study.viz demo</title>
-<style>body{margin:0;background:#fafaf8}</style>
+<meta name="description" content="${description}">
+<title>${title}</title>
+${share ? `${shareTags({ path: share.path, title, description })}\n` : ''}<style>body{margin:0;background:#fafaf8}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -146,7 +157,8 @@ export async function buildApp(outDir) {
       script: outputFiles[0].text,
       libraries,
       chartLinks: chartLinksFor(),
-      tiers: chartTiers()
+      tiers: chartTiers(),
+      share: { path: APP_HTML }
     })
   );
 

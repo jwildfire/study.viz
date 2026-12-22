@@ -13,6 +13,7 @@ import {
   rbqmTabExpression
 } from './app-libraries.mjs';
 import { builderSourceExpression, portfolioOptionsExpression } from './builder-lib.mjs';
+import { shareTags } from './share-tags.mjs';
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -97,7 +98,7 @@ export const DEMO_APP_SITE_LINKS = Object.freeze({
 });
 
 /** The directory beside the app's page that its font files are served from. */
-const DEMO_APP_FONT_DIR = 'fonts';
+export const DEMO_APP_FONT_DIR = 'fonts';
 
 /**
  * Copy the demo app's font files beside it, each family's licence with them.
@@ -141,6 +142,7 @@ export function publishDemoAppFonts(rootDir, demoDir) {
  * @param {Object<string, {guide?: string, evidence?: string}>} [options.chartLinks] Each chart's own pages (#246), as scripts/app-libraries.mjs::chartLinks gives them: handed to the app for the footnote under each chart. Given none, the app is told of none.
  * @param {Object<string, {tier: string, note?: string}>} [options.tiers] Each chart's and each tab's rung of the status ladder (#272), as scripts/app-libraries.mjs::chartTiers gives them: handed to the app. Given none, the app is told of none.
  * @param {{docs?: ?string, domains?: ?string}} [options.links] Where the app's links to the docs site and the Domains page lead: by default into the site the page is part of. One given no address is left out, and the app's own default, the published site, stands (#214): the page `npm run demo` serves has no site beside it.
+ * @param {?{path: string}} [options.share] The page's path under the published site, as '' for its root page (#70): given one, the page carries the link-share tags (scripts/share-tags.mjs), with its title and the first sentence of its description. Given none, it carries none.
  * @returns {string} The complete HTML document.
  */
 export function renderDemoAppPage({
@@ -151,8 +153,12 @@ export function renderDemoAppPage({
   charts = 'thirteen clinical safety charts',
   links = {},
   chartLinks = {},
-  tiers = {}
+  tiers = {},
+  share = null
 }) {
+  const title = 'study.viz demo';
+  const lead = `The study.viz demo app: load a study, check how its columns map, and review it in ${charts}.`;
+  const description = `${lead} ${libraries.length ? HOSTED_DESCRIPTION : 'It runs in your browser; nothing is uploaded.'}`;
   const siteLinks = { ...DEMO_APP_SITE_LINKS, ...links };
   const js = (value) => `'${String(value).replace(/[\\']/g, '\\$&')}'`;
   const fontUrl = (font) => `./${DEMO_APP_FONT_DIR}/${font.file}`;
@@ -169,9 +175,9 @@ export function renderDemoAppPage({
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The study.viz demo app: load a study, check how its columns map, and review it in ${escapeHtml(charts)}. ${libraries.length ? HOSTED_DESCRIPTION : 'It runs in your browser; nothing is uploaded.'}">
-<title>study.viz demo</title>
-<link rel="icon" href="${LOGO_HREF}">
+<meta name="description" content="${escapeHtml(description)}">
+<title>${title}</title>
+${share ? `${shareTags({ path: share.path, title, description: lead })}\n` : ''}<link rel="icon" href="${LOGO_HREF}">
 ${preloads}
 <style>
 ${faces}
