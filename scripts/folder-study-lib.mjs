@@ -290,7 +290,7 @@ export function phaseOf(built) {
  * format: one study per study folder, its path relative to the index's own
  * folder, its run published with the dates its index lists. `built_from` names
  * the commit the copy of study.builder records, never a path on this machine,
- * and is never dirty: the copy is checked against its record.
+ * and is never dirty: CI's `study-builder:check` holds the copy to its record.
  * @param {Array<{study: Object, index: Object, phase: string}>} studies Each of `FOLDER_STUDIES`, the index the converter writes for it, and its phase.
  * @param {{commit: string, portfolioDir: string}} options The recorded commit, and the folder the index is written in, relative to the repository like each study's `source`.
  * @returns {{index: Object, bytes: Buffer}} The index and its bytes.
@@ -341,13 +341,48 @@ export function recordedCommit(file) {
 }
 
 /**
+ * Refuse a symbolic link at the portfolio index's path, as `filesUnder` does
+ * in a study folder: the index is a plain file, or nothing yet.
+ * @param {string} file The index's path.
+ * @returns {void}
+ * @throws {Error} When the path is a symbolic link.
+ */
+function refuseLinkedPortfolio(file) {
+  let stat;
+  try {
+    stat = lstatSync(file);
+  } catch {
+    return;
+  }
+  if (stat.isSymbolicLink()) {
+    throw new Error(
+      `${path.basename(file)} is a symbolic link; the portfolio index is a plain file.`
+    );
+  }
+}
+
+/**
+ * Write the portfolio index's bytes, refusing a symbolic link at its path.
+ * @param {string} file The index's path.
+ * @param {Buffer} bytes What the converter writes.
+ * @returns {void}
+ * @throws {Error} When the path is a symbolic link.
+ */
+export function writePortfolio(file, bytes) {
+  refuseLinkedPortfolio(file);
+  writeFileSync(file, bytes);
+}
+
+/**
  * How the portfolio index on disk differs from the bytes the converter writes,
  * in a few words; null when it is those bytes.
  * @param {string} file The index on disk.
  * @param {Buffer} bytes What the converter writes.
  * @returns {?string} "is missing." or "differs from what the converter writes.", or null.
+ * @throws {Error} When the path is a symbolic link.
  */
 export function portfolioDrift(file, bytes) {
+  refuseLinkedPortfolio(file);
   let held;
   try {
     held = readFileSync(file);

@@ -1,6 +1,14 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +24,8 @@ import {
   portfolioDrift,
   readBuilt,
   recordedCommit,
-  writeFolder
+  writeFolder,
+  writePortfolio
 } from '../../../scripts/folder-study-lib.mjs';
 import { FOLDERS, indexProblems } from '../../../src/app/folder-study.js';
 import { FOLDER_PORTFOLIO, FOLDER_STUDIES } from '../../../src/app/studies.js';
@@ -346,5 +355,24 @@ describe('the bundled portfolio index', () => {
     expect(read.studies.map((study) => [study.id, study.base, study.published])).toEqual([
       [fixture.id, `${fixture.source}/`, true]
     ]);
+    expect(existsSync(path.join(root, read.studies[0].base, 'index.json'))).toBe(true);
+  });
+
+  it('APP-STUDY-019: refuses a symbolic link at the portfolio index’s path, when it writes and when it checks', () => {
+    const out = scratch();
+    const { bytes } = convertPortfolio(listed(), { commit, portfolioDir });
+    const target = path.join(out, 'target.json');
+    writeFileSync(target, bytes);
+    const file = path.join(out, 'portfolio.json');
+    symlinkSync(target, file);
+    const said = 'portfolio.json is a symbolic link; the portfolio index is a plain file.';
+    expect(() => portfolioDrift(file, bytes)).toThrow(said);
+    expect(() => writePortfolio(file, Buffer.from('changed'))).toThrow(said);
+    // The file the link points at is left as it was.
+    expect(readFileSync(target).equals(bytes)).toBe(true);
+    // A plain file, or none yet, is written.
+    const plain = path.join(out, 'plain.json');
+    writePortfolio(plain, bytes);
+    expect(portfolioDrift(plain, bytes)).toBeNull();
   });
 });

@@ -17,7 +17,6 @@
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { writeFileSync } from 'node:fs';
 import {
   convertPortfolio,
   convertStudy,
@@ -26,7 +25,8 @@ import {
   portfolioDrift,
   readBuilt,
   recordedCommit,
-  writeFolder
+  writeFolder,
+  writePortfolio
 } from './folder-study-lib.mjs';
 import { FOLDER_PORTFOLIO, FOLDER_STUDIES } from '../src/app/studies.js';
 
@@ -123,7 +123,13 @@ if (!option('--in')) {
   }
   const count = portfolio.index.studies.length;
   if (checking) {
-    const drift = portfolioDrift(file, portfolio.bytes);
+    let drift;
+    try {
+      drift = portfolioDrift(file, portfolio.bytes);
+    } catch (error) {
+      console.error(`✗ ${shown}: ${error.message}`);
+      process.exit(2);
+    }
     if (drift) {
       drifted = true;
       console.error(`✗ ${shown} ${drift}`);
@@ -134,7 +140,12 @@ if (!option('--in')) {
       );
     }
   } else {
-    writeFileSync(file, portfolio.bytes);
+    try {
+      writePortfolio(file, portfolio.bytes);
+    } catch (error) {
+      console.error(`✗ ${shown}: ${error.message}`);
+      process.exit(2);
+    }
     console.log(
       `Wrote ${shown}: the portfolio index of ${count} ${count === 1 ? 'study' : 'studies'}.`
     );
