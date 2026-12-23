@@ -22,17 +22,47 @@ export const PORTFOLIO_FORMAT = 'study.portfolio/portfolio/1';
 export const PORTFOLIO_FILE = 'portfolio.json';
 
 /**
- * How much a portfolio index may hold for the reader to read it. Provisional,
- * like the index: both are checked before anything else is read from it.
+ * How many studies a portfolio index may list for the reader to read it.
+ * Provisional, like the index. Checked once the index is parsed (its count is
+ * not known before), and before any study in it is looked at.
  */
 export const MAX_PORTFOLIO_STUDIES = 200;
-/** The most bytes the index itself may be. */
+/** The most bytes the index itself may be: checked before it is parsed. */
 export const MAX_PORTFOLIO_BYTES = 1024 * 1024;
 
 const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-const isText = (value) => typeof value === 'string' && value.length > 0;
+// Text of only spaces is no text.
+const isText = (value) => typeof value === 'string' && value.trim().length > 0;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const COMMIT = /^[0-9a-f]{40}$/;
+
+/** The most characters of the index's own text an error sentence quotes. */
+export const MAX_QUOTED = 80;
+
+/**
+ * Text from the index, as an error sentence quotes it: cut to `MAX_QUOTED`
+ * characters, ending in an ellipsis, so a huge id or format cannot fill the view.
+ * @param {*} value The text.
+ * @returns {string} The text, clipped.
+ */
+export function clip(value) {
+  const text = String(value);
+  return text.length > MAX_QUOTED ? `${text.slice(0, MAX_QUOTED - 1)}…` : text;
+}
+
+/**
+ * Whether a date written YYYY-MM-DD is a real day: 2024-02-29 is, 2024-02-31 is not.
+ * @param {*} value The date.
+ * @returns {boolean} Whether it is one.
+ */
+export function isRealDay(value) {
+  if (typeof value !== 'string' || !DATE.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
 
 /**
  * Make a portfolio index, in the shape this module knows, with its fields in
@@ -64,7 +94,8 @@ export function makePortfolio({ id, title, description, builtFrom, studies }) {
 }
 
 /** What is wrong with one study's `run`, as sentences. A missing one is no problem. */
-function runProblems(name, run) {
+function runProblems(id, run) {
+  const name = clip(id);
   if (run === undefined) return [];
   if (!isRecord(run)) return [`the study ${name} gives a run that is not an object.`];
   const problems = [];
@@ -77,13 +108,15 @@ function runProblems(name, run) {
   }
   let before = '';
   for (const date of run.snapshots) {
-    if (typeof date !== 'string' || !DATE.test(date)) {
-      problems.push(`the study ${name} lists a snapshot with no date written YYYY-MM-DD.`);
+    if (!isRealDay(date)) {
+      problems.push(
+        `the study ${name} lists a snapshot that is not a real day written YYYY-MM-DD.`
+      );
       return problems;
     }
     if (date <= before) {
       problems.push(
-        `the study ${name} does not list its snapshots oldest first, one to a date (${date}).`
+        `the study ${name} does not list its snapshots oldest first, one to a date (${clip(date)}).`
       );
       return problems;
     }
@@ -107,7 +140,7 @@ export function portfolioProblems(index) {
   }
   if (index.format !== PORTFOLIO_FORMAT) {
     return [
-      `it names the format "${String(index.format)}"; this reader knows "${PORTFOLIO_FORMAT}".`
+      `it names the format "${clip(index.format)}"; this reader knows "${PORTFOLIO_FORMAT}".`
     ];
   }
   const problems = [];
@@ -138,14 +171,14 @@ export function portfolioProblems(index) {
       problems.push('a study it lists has no id.');
       continue;
     }
-    const name = study.id;
-    if (seen.has(name)) problems.push(`the study id ${name} is listed twice.`);
-    seen.add(name);
+    const name = clip(study.id);
+    if (seen.has(study.id)) problems.push(`the study id ${name} is listed twice.`);
+    seen.add(study.id);
     if (!isText(study.title)) problems.push(`the study ${name} has no title.`);
     if (!isText(study.origin)) problems.push(`the study ${name} gives no origin.`);
     if (!isText(study.phase)) problems.push(`the study ${name} gives no phase.`);
     if (typeof study.path !== 'string') problems.push(`the study ${name} gives no path.`);
-    problems.push(...runProblems(name, study.run));
+    problems.push(...runProblems(study.id, study.run));
   }
   return problems;
 }
@@ -158,7 +191,7 @@ export function portfolioProblems(index) {
  */
 export function studyPathProblem(path) {
   const why = plainPathProblem(path);
-  return why ? `its folder's path (${String(path)}) is refused: ${why}.` : null;
+  return why ? `its folder's path (${clip(path)}) is refused: ${why}.` : null;
 }
 
 /**
@@ -203,9 +236,11 @@ export async function readPortfolio(address, { fetch: read = globalThis.fetch } 
   let response;
   try {
     response = await read(address);
-  } catch (error) {
+  } catch {
+    // The browser's own words for a failed fetch ("Failed to fetch") say
+    // nothing to a reader; a fetch that throws is the network not answering.
     throw new Error(
-      `The portfolio index (${address}) could not be read: ${error && error.message ? error.message : error}`
+      `The portfolio index (${address}) could not be read: the network did not answer.`
     );
   }
   if (!response || !response.ok) {

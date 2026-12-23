@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import {
   MAX_PORTFOLIO_BYTES,
   MAX_PORTFOLIO_STUDIES,
+  MAX_QUOTED,
   PORTFOLIO_FORMAT,
+  clip,
+  isRealDay,
   makePortfolio,
   portfolioOverLimits,
   portfolioProblems,
@@ -11,6 +14,7 @@ import {
 } from '../../../src/app/portfolio-index.js';
 import {
   PORTFOLIO_ADDRESS,
+  isRelativeAddress,
   plainPathProblem,
   portfolioAddressProblem
 } from '../../../src/app/portfolio-config.js';
@@ -139,10 +143,12 @@ describe('the portfolio index reader', () => {
     await expect(
       readPortfolio('p/portfolio.json', {
         fetch: async () => {
-          throw new Error('Failed to fetch');
+          throw new TypeError('Failed to fetch');
         }
       })
-    ).rejects.toThrow('The portfolio index (p/portfolio.json) could not be read: Failed to fetch');
+    ).rejects.toThrow(
+      'The portfolio index (p/portfolio.json) could not be read: the network did not answer.'
+    );
     await expect(
       readPortfolio('p/portfolio.json', { fetch: async () => ({ ok: true, status: 200 }) })
     ).rejects.toThrow(
@@ -208,13 +214,68 @@ describe('the portfolio index reader', () => {
       'the study demo-301 gives no list of snapshot dates.'
     ]);
     expect(shaped((index) => (index.studies[0].run.snapshots = ['30 June 2024']))).toEqual([
-      'the study demo-301 lists a snapshot with no date written YYYY-MM-DD.'
+      'the study demo-301 lists a snapshot that is not a real day written YYYY-MM-DD.'
+    ]);
+    // The pattern is not enough: the date must be a real day.
+    expect(shaped((index) => (index.studies[0].run.snapshots = ['2024-02-31']))).toEqual([
+      'the study demo-301 lists a snapshot that is not a real day written YYYY-MM-DD.'
+    ]);
+    expect(shaped((index) => (index.studies[0].run.snapshots = ['2024-13-01']))).toEqual([
+      'the study demo-301 lists a snapshot that is not a real day written YYYY-MM-DD.'
+    ]);
+    expect(shaped((index) => (index.studies[0].run.snapshots = ['2024-02-29']))).toEqual([]);
+    // Two snapshots on one date are refused.
+    expect(
+      shaped((index) => (index.studies[0].run.snapshots = ['2024-06-30', '2024-06-30']))
+    ).toEqual([
+      'the study demo-301 does not list its snapshots oldest first, one to a date (2024-06-30).'
+    ]);
+    // A title or an id of only spaces is no title or id.
+    expect(shaped((index) => (index.title = '   '))).toEqual(['it gives no title.']);
+    expect(shaped((index) => (index.id = ' \t '))).toEqual(['it gives no id.']);
+    expect(shaped((index) => (index.studies[0].title = '  '))).toEqual([
+      'the study demo-301 has no title.'
+    ]);
+    expect(shaped((index) => (index.studies[0].id = '   '))).toEqual([
+      'a study it lists has no id.'
     ]);
     expect(
       shaped((index) => (index.studies[0].run.snapshots = ['2024-12-31', '2024-06-30']))
     ).toEqual([
       'the study demo-301 does not list its snapshots oldest first, one to a date (2024-06-30).'
     ]);
+  });
+
+  it(`APP-STUDY-018: clips the index’s own text in an error sentence to ${MAX_QUOTED} characters`, async () => {
+    const huge = 'x'.repeat(5000);
+    const clipped = `${'x'.repeat(MAX_QUOTED - 1)}…`;
+    expect(clip(huge)).toBe(clipped);
+    expect(clip('short')).toBe('short');
+    expect(clip('y'.repeat(MAX_QUOTED))).toBe('y'.repeat(MAX_QUOTED));
+    expect(await refusal({ ...good(), format: huge })).toBe(
+      `p/portfolio.json is not a portfolio index this reader knows: it names the format "${clipped}"; this reader knows "${PORTFOLIO_FORMAT}".`
+    );
+    const index = good();
+    index.studies[0].id = huge;
+    delete index.studies[0].title;
+    expect(portfolioProblems(index)).toEqual([`the study ${clipped} has no title.`]);
+    index.studies[0].title = 'T';
+    index.studies.push({ ...index.studies[0] });
+    expect(portfolioProblems(index)).toEqual([`the study id ${clipped} is listed twice.`]);
+    expect(studyPathProblem(`../${huge}`)).toBe(
+      `its folder's path (../${'x'.repeat(MAX_QUOTED - 4)}…) is refused: it holds "..".`
+    );
+  });
+
+  it('APP-STUDY-018: holds a snapshot date to a real day', () => {
+    expect(isRealDay('2024-02-29')).toBe(true);
+    expect(isRealDay('2023-02-29')).toBe(false);
+    expect(isRealDay('2024-02-31')).toBe(false);
+    expect(isRealDay('2024-04-31')).toBe(false);
+    expect(isRealDay('2024-00-10')).toBe(false);
+    expect(isRealDay('2024-12-31')).toBe(true);
+    expect(isRealDay('2024-6-30')).toBe(false);
+    expect(isRealDay(20240630)).toBe(false);
   });
 
   it('APP-STUDY-018: lists a study whose path is not a plain relative path as a problem, and makes no address from it', async () => {
@@ -353,6 +414,13 @@ describe('the portfolio index’s address', () => {
     ]) {
       expect(portfolioAddressProblem(bad), String(bad)).toMatch(/^The portfolio index/);
     }
+  });
+
+  it('APP-STUDY-018: tells a relative address, read on the app’s own site, from one with a scheme', () => {
+    expect(isRelativeAddress(PORTFOLIO_ADDRESS)).toBe(true);
+    expect(isRelativeAddress('https://portfolio.example.org/portfolio.json')).toBe(false);
+    expect(isRelativeAddress('http://127.0.0.1:8080/portfolio.json')).toBe(false);
+    expect(isRelativeAddress(null)).toBe(false);
   });
 
   it('APP-STUDY-018: reads nothing from an address it refuses', async () => {

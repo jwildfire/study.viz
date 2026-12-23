@@ -15,6 +15,10 @@ export const PORTFOLIO_ADDRESS = 'studies/portfolio.json';
 /** The hosts an `http://` address may name: this machine only. */
 const LOOPBACK = new Set(['127.0.0.1', 'localhost']);
 
+/** Whether an address names no scheme: a path read on the app's own site. */
+export const isRelativeAddress = (address) =>
+  typeof address === 'string' && !/^[A-Za-z][A-Za-z0-9+.-]*:/.test(address);
+
 /** One segment of a relative path: a plain name, never `.`, `..` or hidden. */
 const SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
 
@@ -47,7 +51,7 @@ export function portfolioAddressProblem(address) {
   if (typeof address !== 'string' || !address.length) {
     return 'The portfolio index has no address.';
   }
-  if (!/^[A-Za-z][A-Za-z0-9+.-]*:/.test(address)) {
+  if (isRelativeAddress(address)) {
     const why = plainPathProblem(address);
     return why ? `The portfolio index's address (${address}) is refused: ${why}.` : null;
   }
