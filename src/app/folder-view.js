@@ -8,7 +8,7 @@
 // The page (page.js) lists these with the studies its sources list; nothing
 // here changes how any other study opens.
 
-import { readFolderStudy } from './folder-study.js';
+import { FOLDERS, readFolderStudy } from './folder-study.js';
 import { plural } from './dom.js';
 
 /** The kind a study read from a folder is listed as. */
@@ -77,9 +77,10 @@ export function folderStudies(studies, { fetch } = {}) {
     if (failed) problem = `${study.name} did not open. ${failed.message || failed}`;
     else {
       const named = folderNamed(study, read);
-      // Its raw tables are kept as gsm's raw files are; every table is in the viewer.
+      // Its raw tables (the 1_raw folder, if the index lists it) are kept as
+      // gsm's raw files are; every table is in the viewer.
       const raw = read.tables
-        .filter((table) => table.group === read.folders[0].label)
+        .filter((table) => table.group === FOLDERS[0].label)
         .map((table) => ({ name: table.file, text: table.text }));
       app.loadRaw(raw, { as: named });
       app.explore();
