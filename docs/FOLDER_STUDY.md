@@ -126,11 +126,58 @@ them:
   Crypto, where the page has it; where it has none (a page served over plain
   http from another machine), the study's Checksums line says the checksums were
   not checked.
-- The raw tables are what the charts read, as a gsm study's raw files are. The
-  other tables are shown in the tables viewer only. A study with no `1_raw`
-  folder still opens in the tables viewer, with nothing for the charts.
+- The raw tables are kept for the RBQM tab, as a gsm study's raw files are.
+- The `3_adam` tables are what the charts read (since v0.5.0), placed by one
+  fixed rule on their table ids, as [What the charts read](#what-the-charts-read)
+  says. The other tables are shown in the tables viewer only.
+- A study with no `1_raw` folder still opens in the tables viewer, with nothing
+  for RBQM's raw tables; one with no `3_adam` folder opens with nothing for the
+  charts (0 charts ready).
 - The app computes nothing from the tables: no statistics run in study.viz's
   JavaScript.
+
+## What the charts read
+
+A folder study's charts read its `3_adam` tables. Each is placed in a domain by
+its table id, and by nothing else:
+
+| Table id    | Domain                   |
+| ----------- | ------------------------ |
+| `ADaM_ADSL` | `subject` (participants) |
+| `ADaM_ADAE` | `ae` (adverse events)    |
+| `ADaM_ADLB` | `bds` (labs and vitals)  |
+| `ADaM_ADVS` | `bds` (labs and vitals)  |
+| `ADaM_ADEG` | `eg` (ECG)               |
+
+- Two tables for one domain are joined only when their header lines are
+  identical. The join is text: the first table's text, then the data lines of
+  the rest. Each table is parsed once, after the join. A table whose header
+  differs is left out, with why.
+- Any other table in `3_adam` is left out and named, with why, in the study's
+  facts ("Not charted") and in the data view.
+- No column is renamed and no value is computed. Each column is mapped by its
+  name, as for any file the reader loads, with the same known alternatives.
+- The study's facts and the data view say "Charts read: ...". Tables joined in
+  one file are written "with": `ADaM_ADLB with ADaM_ADVS`.
+- The files are marked "Placed by the folder" on the Files face. They are not
+  claimed by a tab or guessed from their columns.
+- The RBQM tab still reads the raw tables. A standard table is used there only
+  when its raw table is missing, which does not happen for the bundled study.
+- The bundled SIM-ALXN1840-WD-204 has 15 of 18 charts ready. The hepatic
+  explorer lacks ALT and Total bilirubin, the hepatic ALT waterfall lacks ALT,
+  and the nephrotoxicity explorer lacks Creatinine.
+- Its labs table names panels of tests, not single tests, has no units and one
+  reference range for every row. Its facts and the data view say so: the lab
+  charts show the layout, not lab results. A labs chart opens first on the
+  first panel the table names, the PK blood sampling panel.
+- Its charts are drawn as its tables say, with nothing filtered: it has one
+  arm; adverse events start before day 1 and there is no treatment-emergent
+  flag; the ECG baseline flag is blank in most rows; the vitals rows have no
+  reference range.
+- A study shaped as study.portfolio's, with only participants and adverse
+  events tables, has 1 of 18 charts ready (the adverse events explorer). The
+  timelines lack Severity (no `AETOXGR` alternative is known), and the
+  time-to-event explorer lacks End-of-study day.
 
 ## The portfolio index
 
@@ -267,8 +314,10 @@ Each of these was a judgment call, open to change with the contract:
   tables.
 - study.builder's ADaM tables are already named `ADaM_<NAME>`, so they have no
   `source_id`. In the fixture only the three renamed operations tables have one.
-- Only the raw tables are what the charts read, so no safety chart is drawn from
-  the folder study's ADaM tables.
+- Until v0.5.0 only the raw tables were what the charts read, and no safety
+  chart was drawn from the folder study's ADaM tables. Since v0.5.0 the charts
+  read the `3_adam` tables, placed by the rule in
+  [What the charts read](#what-the-charts-read).
 - In the portfolio index, one study with a bad `run` (snapshot dates out of
   order, or a date that is not a real YYYY-MM-DD day) refuses the whole index,
   while a bad `path` only marks that study as one that cannot be opened.

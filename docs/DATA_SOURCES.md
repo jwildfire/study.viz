@@ -664,6 +664,13 @@ SIM-ALXN1840-WD-204, at `site/studies/SIM-ALXN1840-WD-204/`. It is laid out as
   The protocol is for Wilson's disease, but the study's settings say Oncology:
   the simulator offers three therapeutic areas, and none of them is Wilson's
   disease.
+- Its charts read its five `3_adam` tables, placed by the rule
+  [docs/FOLDER_STUDY.md](FOLDER_STUDY.md#what-the-charts-read) gives: 15 of 18
+  charts are ready. Its raw tables are what the RBQM tab reads.
+- Its labs table (`ADaM_ADLB`) names panels of tests (for example a PK blood
+  sampling panel), not single tests. It has no units, and one reference range
+  (10 to 50) for every row. The lab charts therefore show the layout, not lab
+  results, and the page says so in the study's facts and the data view.
 
 It is not among the eleven datasets above.
 
