@@ -16,635 +16,248 @@
           "tables": [
             {
               "id": "Raw_STUDY",
-              "source_id": "Raw_STUDY",
               "file": "Raw_STUDY.csv",
               "label": "Raw_STUDY",
               "rows": 1,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "nickname",
-                  "type": "character"
-                },
-                {
-                  "name": "protocol_title",
-                  "type": "character"
-                },
-                {
-                  "name": "status",
-                  "type": "character"
-                },
-                {
-                  "name": "num_plan_site",
-                  "type": "integer"
-                },
-                {
-                  "name": "num_plan_subj",
-                  "type": "integer"
-                },
-                {
-                  "name": "act_fpfv",
-                  "type": "Date"
-                },
-                {
-                  "name": "est_fpfv",
-                  "type": "Date"
-                },
-                {
-                  "name": "est_lplv",
-                  "type": "Date"
-                },
-                {
-                  "name": "est_lpfv",
-                  "type": "Date"
-                },
-                {
-                  "name": "db_lock_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "therapeutic_area",
-                  "type": "character"
-                },
-                {
-                  "name": "protocol_indication",
-                  "type": "character"
-                },
-                {
-                  "name": "phase",
-                  "type": "character"
-                },
-                {
-                  "name": "product",
-                  "type": "character"
-                }
+                "studyid",
+                "nickname",
+                "protocol_title",
+                "status",
+                "num_plan_site",
+                "num_plan_subj",
+                "act_fpfv",
+                "est_fpfv",
+                "est_lplv",
+                "est_lpfv",
+                "db_lock_dt",
+                "therapeutic_area",
+                "protocol_indication",
+                "phase",
+                "product"
               ],
               "bytes": 368,
               "sha256": "a6e8151d7bee6686681a19ae47eadccc1ea65ec7d51b0f30a4bb8f086e4204a0"
             },
             {
               "id": "Raw_SITE",
-              "source_id": "Raw_SITE",
               "file": "Raw_SITE.csv",
               "label": "Raw_SITE",
               "rows": 2,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                },
-                {
-                  "name": "InvestigatorFirstName",
-                  "type": "character"
-                },
-                {
-                  "name": "InvestigatorLastName",
-                  "type": "character"
-                },
-                {
-                  "name": "site_status",
-                  "type": "character"
-                },
-                {
-                  "name": "site_active_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "City",
-                  "type": "character"
-                },
-                {
-                  "name": "State",
-                  "type": "character"
-                },
-                {
-                  "name": "Country",
-                  "type": "character"
-                }
+                "studyid",
+                "invid",
+                "InvestigatorFirstName",
+                "InvestigatorLastName",
+                "site_status",
+                "site_active_dt",
+                "City",
+                "State",
+                "Country"
               ],
               "bytes": 306,
               "sha256": "b399425be85e1a6d80290e3ed1678a6e94cf46f9b094820eb9f940d7ff2f6701"
             },
             {
               "id": "Raw_SUBJ",
-              "source_id": "Raw_SUBJ",
               "file": "Raw_SUBJ.csv",
               "label": "Raw_SUBJ",
               "rows": 20,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "agerep",
-                  "type": "integer"
-                },
-                {
-                  "name": "sex",
-                  "type": "character"
-                },
-                {
-                  "name": "race",
-                  "type": "character"
-                },
-                {
-                  "name": "mincreated_dts",
-                  "type": "POSIXct"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                },
-                {
-                  "name": "country",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "subject_nsv",
-                  "type": "character"
-                },
-                {
-                  "name": "enrollyn",
-                  "type": "character"
-                },
-                {
-                  "name": "enrolldt",
-                  "type": "Date"
-                },
-                {
-                  "name": "timeonstudy",
-                  "type": "integer"
-                },
-                {
-                  "name": "firstparticipantdate",
-                  "type": "Date"
-                },
-                {
-                  "name": "firstdosedate",
-                  "type": "Date"
-                },
-                {
-                  "name": "timeontreatment",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_enrollment_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "drv_ip_dosed",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_ip_first_dose_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "drv_enrl_first_dose_days",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_days_lapsed_since_enrl",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_ip_nonstarter_status",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_kit_assigned",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_treatment_discontinuation_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "drv_premature_discontinuation_reason",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_days_lapsed_enrl_discontinuation",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_drg_completion",
-                  "type": "character"
-                },
-                {
-                  "name": "arm",
-                  "type": "character"
-                }
+                "studyid",
+                "agerep",
+                "sex",
+                "race",
+                "mincreated_dts",
+                "invid",
+                "country",
+                "subjid",
+                "subject_nsv",
+                "enrollyn",
+                "enrolldt",
+                "timeonstudy",
+                "firstparticipantdate",
+                "firstdosedate",
+                "timeontreatment",
+                "drv_enrollment_dt",
+                "drv_ip_dosed",
+                "drv_ip_first_dose_dt",
+                "drv_enrl_first_dose_days",
+                "drv_days_lapsed_since_enrl",
+                "drv_ip_nonstarter_status",
+                "drv_kit_assigned",
+                "drv_treatment_discontinuation_dt",
+                "drv_premature_discontinuation_reason",
+                "drv_days_lapsed_enrl_discontinuation",
+                "drv_drg_completion",
+                "arm"
               ],
               "bytes": 3670,
               "sha256": "f557c7d1a5bf4d889b9f8e5c6ad5ab1085362278ff370a82fedd50b1ac30237b"
             },
             {
               "id": "Raw_ENROLL",
-              "source_id": "Raw_ENROLL",
               "file": "Raw_ENROLL.csv",
               "label": "Raw_ENROLL",
               "rows": 20,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "enroll_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                },
-                {
-                  "name": "country",
-                  "type": "character"
-                },
-                {
-                  "name": "enrollyn",
-                  "type": "character"
-                },
-                {
-                  "name": "subjectid",
-                  "type": "character"
-                }
+                "studyid",
+                "enroll_dt",
+                "subjid",
+                "invid",
+                "country",
+                "enrollyn",
+                "subjectid"
               ],
               "bytes": 1560,
               "sha256": "5669c5348803209e9374bcdda1912b43987547b17e24eb72b67320d09f94200f"
             },
             {
               "id": "Raw_VISIT",
-              "source_id": "Raw_VISIT",
               "file": "Raw_VISIT.csv",
               "label": "Raw_VISIT",
               "rows": 487,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "visit_dt",
-                  "type": "character"
-                },
-                {
-                  "name": "visit",
-                  "type": "character"
-                },
-                {
-                  "name": "instancename",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                }
+                "studyid",
+                "visit_dt",
+                "visit",
+                "instancename",
+                "subjid",
+                "invid"
               ],
               "bytes": 36086,
               "sha256": "4e082294fda694417ada3cc6ce0ac1f93af183b44fcc5a3692d6327f3d6f24f3"
             },
             {
               "id": "Raw_AE",
-              "source_id": "Raw_AE",
               "file": "Raw_AE.csv",
               "label": "Raw_AE",
               "rows": 60,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "aeser",
-                  "type": "character"
-                },
-                {
-                  "name": "mdrpt_nsv",
-                  "type": "character"
-                },
-                {
-                  "name": "mdrsoc_nsv",
-                  "type": "character"
-                },
-                {
-                  "name": "aetoxgr",
-                  "type": "integer"
-                },
-                {
-                  "name": "aeongo",
-                  "type": "character"
-                },
-                {
-                  "name": "aerel",
-                  "type": "character"
-                },
-                {
-                  "name": "mincreated_dts",
-                  "type": "POSIXct"
-                },
-                {
-                  "name": "aest_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "aeen_dt",
-                  "type": "Date"
-                }
+                "studyid",
+                "subjid",
+                "aeser",
+                "mdrpt_nsv",
+                "mdrsoc_nsv",
+                "aetoxgr",
+                "aeongo",
+                "aerel",
+                "mincreated_dts",
+                "aest_dt",
+                "aeen_dt"
               ],
               "bytes": 7940,
               "sha256": "b1c096763a269fd89b435061329d6930f27eaf9088e1761f0e3b296702693055"
             },
             {
               "id": "Raw_LB",
-              "source_id": "Raw_LB",
               "file": "Raw_LB.csv",
               "label": "Raw_LB",
               "rows": 473,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "toxgrg_nsv",
-                  "type": "character"
-                },
-                {
-                  "name": "lb_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "battrnam",
-                  "type": "character"
-                },
-                {
-                  "name": "lbtstnam",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "visnam",
-                  "type": "character"
-                },
-                {
-                  "name": "lbresn",
-                  "type": "numeric"
-                },
-                {
-                  "name": "lbresu",
-                  "type": "character"
-                },
-                {
-                  "name": "lbnrlo",
-                  "type": "numeric"
-                },
-                {
-                  "name": "lbnrhi",
-                  "type": "numeric"
-                }
+                "studyid",
+                "toxgrg_nsv",
+                "lb_dt",
+                "battrnam",
+                "lbtstnam",
+                "subjid",
+                "visnam",
+                "lbresn",
+                "lbresu",
+                "lbnrlo",
+                "lbnrhi"
               ],
               "bytes": 74121,
               "sha256": "4d100846385289e4db7bbb77774852d9d5638ca9182b3d4b330917740474b262"
             },
             {
               "id": "Raw_VS",
-              "source_id": "Raw_VS",
               "file": "Raw_VS.csv",
               "label": "Raw_VS",
               "rows": 96,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "vs_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "vsperf_std",
-                  "type": "character"
-                },
-                {
-                  "name": "weight",
-                  "type": "numeric"
-                },
-                {
-                  "name": "height",
-                  "type": "numeric"
-                },
-                {
-                  "name": "sysbp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "diabp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "pulse",
-                  "type": "numeric"
-                },
-                {
-                  "name": "temp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "resp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "bsa",
-                  "type": "numeric"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "visit",
-                  "type": "character"
-                }
+                "studyid",
+                "vs_dt",
+                "vsperf_std",
+                "weight",
+                "height",
+                "sysbp",
+                "diabp",
+                "pulse",
+                "temp",
+                "resp",
+                "bsa",
+                "subjid",
+                "visit"
               ],
               "bytes": 8444,
               "sha256": "7b38ab4e7146f83d50cf4f96af5a5147795a2a07af4f3cd4055ae9989518c0c3"
             },
             {
               "id": "Raw_EG",
-              "source_id": "Raw_EG",
               "file": "Raw_EG.csv",
               "label": "Raw_EG",
               "rows": 1461,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "visnam",
-                  "type": "character"
-                },
-                {
-                  "name": "eg_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "egtstnam",
-                  "type": "character"
-                },
-                {
-                  "name": "egresn",
-                  "type": "numeric"
-                },
-                {
-                  "name": "egresu",
-                  "type": "character"
-                }
+                "studyid",
+                "subjid",
+                "visnam",
+                "eg_dt",
+                "egtstnam",
+                "egresn",
+                "egresu"
               ],
               "bytes": 130659,
               "sha256": "311fe7fcd26dfa838acc6784a653b4f25ca07616ccc13b1c4e366603c13405f3"
             },
             {
               "id": "Raw_PD",
-              "source_id": "Raw_PD",
               "file": "Raw_PD.csv",
               "label": "Raw_PD",
               "rows": 60,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "deemedimportant",
-                  "type": "character"
-                },
-                {
-                  "name": "dvdecod",
-                  "type": "character"
-                },
-                {
-                  "name": "dvterm",
-                  "type": "character"
-                },
-                {
-                  "name": "dvdtm",
-                  "type": "POSIXct"
-                }
+                "studyid",
+                "subjid",
+                "deemedimportant",
+                "dvdecod",
+                "dvterm",
+                "dvdtm"
               ],
               "bytes": 6068,
               "sha256": "d5ed23327f7611a9360f28bb785d1b205efb27c115f3f6a97b733d04f6602c07"
             },
             {
               "id": "Raw_STUDCOMP",
-              "source_id": "Raw_STUDCOMP",
               "file": "Raw_STUDCOMP.csv",
               "label": "Raw_STUDCOMP",
               "rows": 2,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "compyn",
-                  "type": "character"
-                },
-                {
-                  "name": "compreas",
-                  "type": "character"
-                },
-                {
-                  "name": "mincreated_dts",
-                  "type": "POSIXct"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                }
+                "studyid",
+                "compyn",
+                "compreas",
+                "mincreated_dts",
+                "subjid",
+                "invid"
               ],
               "bytes": 177,
               "sha256": "bc864a45c0ebdeca1535126eee85e9c65d4e352bd8a4d46696641acab01b3577"
             },
             {
               "id": "Raw_SDRGCOMP",
-              "source_id": "Raw_SDRGCOMP",
               "file": "Raw_SDRGCOMP.csv",
               "label": "Raw_SDRGCOMP",
               "rows": 2,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "sdrgyn",
-                  "type": "character"
-                },
-                {
-                  "name": "phase",
-                  "type": "Date"
-                },
-                {
-                  "name": "mincreated_dts",
-                  "type": "POSIXct"
-                }
+                "studyid",
+                "subjid",
+                "sdrgyn",
+                "phase",
+                "mincreated_dts"
               ],
               "bytes": 167,
               "sha256": "5d1e464e9a3bfff8a8203f04543141ca269fd062e66a7067fe0b4a2252adcf03"
             }
           ]
-        },
-        {
-          "id": "sdtm",
-          "path": "2_standard/2_1_sdtm",
-          "label": "2.1 SDTM",
-          "tables": []
         },
         {
           "id": "operations",
@@ -653,305 +266,125 @@
           "tables": [
             {
               "id": "Mapped_SUBJ",
-              "source_id": "Mapped_SUBJ",
               "file": "Mapped_SUBJ.csv",
               "label": "Subject Data Mapping",
               "rows": 12,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "agerep",
-                  "type": "integer"
-                },
-                {
-                  "name": "sex",
-                  "type": "character"
-                },
-                {
-                  "name": "race",
-                  "type": "character"
-                },
-                {
-                  "name": "mincreated_dts",
-                  "type": "POSIXct"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                },
-                {
-                  "name": "country",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "subject_nsv",
-                  "type": "character"
-                },
-                {
-                  "name": "enrollyn",
-                  "type": "character"
-                },
-                {
-                  "name": "enrolldt",
-                  "type": "Date"
-                },
-                {
-                  "name": "timeonstudy",
-                  "type": "integer"
-                },
-                {
-                  "name": "firstparticipantdate",
-                  "type": "Date"
-                },
-                {
-                  "name": "firstdosedate",
-                  "type": "Date"
-                },
-                {
-                  "name": "timeontreatment",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_enrollment_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "drv_ip_dosed",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_ip_first_dose_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "drv_enrl_first_dose_days",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_days_lapsed_since_enrl",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_ip_nonstarter_status",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_kit_assigned",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_treatment_discontinuation_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "drv_premature_discontinuation_reason",
-                  "type": "character"
-                },
-                {
-                  "name": "drv_days_lapsed_enrl_discontinuation",
-                  "type": "integer"
-                },
-                {
-                  "name": "drv_drg_completion",
-                  "type": "character"
-                },
-                {
-                  "name": "arm",
-                  "type": "character"
-                }
+                "studyid",
+                "agerep",
+                "sex",
+                "race",
+                "mincreated_dts",
+                "invid",
+                "country",
+                "subjid",
+                "subject_nsv",
+                "enrollyn",
+                "enrolldt",
+                "timeonstudy",
+                "firstparticipantdate",
+                "firstdosedate",
+                "timeontreatment",
+                "drv_enrollment_dt",
+                "drv_ip_dosed",
+                "drv_ip_first_dose_dt",
+                "drv_enrl_first_dose_days",
+                "drv_days_lapsed_since_enrl",
+                "drv_ip_nonstarter_status",
+                "drv_kit_assigned",
+                "drv_treatment_discontinuation_dt",
+                "drv_premature_discontinuation_reason",
+                "drv_days_lapsed_enrl_discontinuation",
+                "drv_drg_completion",
+                "arm"
               ],
               "bytes": 2796,
               "sha256": "cee4bd0ceee38891a061f44279e7d0f3481e77e74744044e991ca92823bc869a"
             },
             {
               "id": "Mapped_VISIT",
-              "source_id": "Mapped_VISIT",
               "file": "Mapped_VISIT.csv",
               "label": "Visit Data Mapping",
               "rows": 487,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "visit_dt",
-                  "type": "character"
-                },
-                {
-                  "name": "visit",
-                  "type": "character"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                }
+                "studyid",
+                "subjid",
+                "visit_dt",
+                "visit",
+                "invid"
               ],
               "bytes": 31285,
               "sha256": "f42bafe3b5fdfb632b24d88201d2c1acaa3941ba0777de0dd550ede909c1a1c1"
             },
             {
               "id": "Mapped_VS",
-              "source_id": "Mapped_VS",
               "file": "Mapped_VS.csv",
               "label": "Vital Signs Data Mapping",
               "rows": 96,
               "columns": [
-                {
-                  "name": "studyid",
-                  "type": "character"
-                },
-                {
-                  "name": "vs_dt",
-                  "type": "Date"
-                },
-                {
-                  "name": "vsperf_std",
-                  "type": "character"
-                },
-                {
-                  "name": "weight",
-                  "type": "numeric"
-                },
-                {
-                  "name": "height",
-                  "type": "numeric"
-                },
-                {
-                  "name": "sysbp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "diabp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "pulse",
-                  "type": "numeric"
-                },
-                {
-                  "name": "temp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "resp",
-                  "type": "numeric"
-                },
-                {
-                  "name": "bsa",
-                  "type": "numeric"
-                },
-                {
-                  "name": "subjid",
-                  "type": "character"
-                },
-                {
-                  "name": "visit",
-                  "type": "character"
-                },
-                {
-                  "name": "invid",
-                  "type": "character"
-                },
-                {
-                  "name": "country",
-                  "type": "character"
-                }
+                "studyid",
+                "vs_dt",
+                "vsperf_std",
+                "weight",
+                "height",
+                "sysbp",
+                "diabp",
+                "pulse",
+                "temp",
+                "resp",
+                "bsa",
+                "subjid",
+                "visit",
+                "invid",
+                "country"
               ],
               "bytes": 9738,
               "sha256": "030d9201a9f312ea126c709700037a256f5b3cd529d1cff59a1e9059a47df86e"
             },
             {
               "id": "Operations_COUNTRY",
-              "source_id": "Mapped_COUNTRY",
               "file": "Operations_COUNTRY.csv",
               "label": "Country Data Mapping",
               "rows": 4,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "Param",
-                  "type": "character"
-                },
-                {
-                  "name": "Value",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                }
+                "GroupID",
+                "Param",
+                "Value",
+                "GroupLevel"
               ],
               "bytes": 183,
-              "sha256": "f525035caddedeba993927259812f1c2b21f3c2fa1de8eb6bea54cde803a7620"
+              "sha256": "f525035caddedeba993927259812f1c2b21f3c2fa1de8eb6bea54cde803a7620",
+              "source_id": "Mapped_COUNTRY"
             },
             {
               "id": "Operations_SITE",
-              "source_id": "Mapped_SITE",
               "file": "Operations_SITE.csv",
               "label": "SITE Data Mapping",
               "rows": 22,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "Param",
-                  "type": "character"
-                },
-                {
-                  "name": "Value",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                }
+                "GroupID",
+                "Param",
+                "Value",
+                "GroupLevel"
               ],
               "bytes": 933,
-              "sha256": "2c6c69803c9faeb75cddea52ef13873dd4446e6cb15f00f1a7f71726f7fcd883"
+              "sha256": "2c6c69803c9faeb75cddea52ef13873dd4446e6cb15f00f1a7f71726f7fcd883",
+              "source_id": "Mapped_SITE"
             },
             {
               "id": "Operations_STUDY",
-              "source_id": "Mapped_STUDY",
               "file": "Operations_STUDY.csv",
               "label": "STUDY Data Mapping",
               "rows": 23,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "Param",
-                  "type": "character"
-                },
-                {
-                  "name": "Value",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                }
+                "GroupID",
+                "Param",
+                "Value",
+                "GroupLevel"
               ],
               "bytes": 1330,
-              "sha256": "382dc100a9a6455d2235337f5cda7402e49764218f75dd294ba3ecffb3fff8ad"
+              "sha256": "382dc100a9a6455d2235337f5cda7402e49764218f75dd294ba3ecffb3fff8ad",
+              "source_id": "Mapped_STUDY"
             }
           ]
         },
@@ -962,271 +395,104 @@
           "tables": [
             {
               "id": "ADaM_ADSL",
-              "source_id": "ADaM_ADSL",
               "file": "ADaM_ADSL.csv",
               "label": "Subject-level analysis table",
               "rows": 12,
               "columns": [
-                {
-                  "name": "USUBJID",
-                  "type": "character"
-                },
-                {
-                  "name": "ARM",
-                  "type": "character"
-                },
-                {
-                  "name": "SITEID",
-                  "type": "character"
-                },
-                {
-                  "name": "SEX",
-                  "type": "character"
-                },
-                {
-                  "name": "RACE",
-                  "type": "character"
-                },
-                {
-                  "name": "EOSDY",
-                  "type": "integer"
-                },
-                {
-                  "name": "TRTSDT",
-                  "type": "Date"
-                }
+                "USUBJID",
+                "ARM",
+                "SITEID",
+                "SEX",
+                "RACE",
+                "EOSDY",
+                "TRTSDT"
               ],
               "bytes": 744,
               "sha256": "7a4ab5e4a68689fa4b5bf363b99bb95308b135241ec30e499574c02f04f0a4c8"
             },
             {
               "id": "ADaM_ADAE",
-              "source_id": "ADaM_ADAE",
               "file": "ADaM_ADAE.csv",
               "label": "Adverse events analysis table",
               "rows": 42,
               "columns": [
-                {
-                  "name": "USUBJID",
-                  "type": "character"
-                },
-                {
-                  "name": "ARM",
-                  "type": "character"
-                },
-                {
-                  "name": "AESEQ",
-                  "type": "integer"
-                },
-                {
-                  "name": "AEBODSYS",
-                  "type": "character"
-                },
-                {
-                  "name": "AEDECOD",
-                  "type": "character"
-                },
-                {
-                  "name": "AETERM",
-                  "type": "character"
-                },
-                {
-                  "name": "AESEV",
-                  "type": "character"
-                },
-                {
-                  "name": "AESER",
-                  "type": "character"
-                },
-                {
-                  "name": "ASTDY",
-                  "type": "integer"
-                },
-                {
-                  "name": "AENDY",
-                  "type": "integer"
-                }
+                "USUBJID",
+                "ARM",
+                "AESEQ",
+                "AEBODSYS",
+                "AEDECOD",
+                "AETERM",
+                "AESEV",
+                "AESER",
+                "ASTDY",
+                "AENDY"
               ],
               "bytes": 4612,
               "sha256": "5a56f684887151e82f39e06656740be11b913052c403bb51fc10a1ddba6774a7"
             },
             {
               "id": "ADaM_ADEG",
-              "source_id": "ADaM_ADEG",
               "file": "ADaM_ADEG.csv",
               "label": "ECG analysis table",
               "rows": 1221,
               "columns": [
-                {
-                  "name": "USUBJID",
-                  "type": "character"
-                },
-                {
-                  "name": "ARM",
-                  "type": "character"
-                },
-                {
-                  "name": "VISIT",
-                  "type": "character"
-                },
-                {
-                  "name": "VISITNUM",
-                  "type": "integer"
-                },
-                {
-                  "name": "TEST",
-                  "type": "character"
-                },
-                {
-                  "name": "STRESU",
-                  "type": "character"
-                },
-                {
-                  "name": "STRESN",
-                  "type": "numeric"
-                },
-                {
-                  "name": "BASE",
-                  "type": "numeric"
-                },
-                {
-                  "name": "CHG",
-                  "type": "numeric"
-                },
-                {
-                  "name": "ABLFL",
-                  "type": "character"
-                },
-                {
-                  "name": "DY",
-                  "type": "integer"
-                }
+                "USUBJID",
+                "ARM",
+                "VISIT",
+                "VISITNUM",
+                "TEST",
+                "STRESU",
+                "STRESN",
+                "BASE",
+                "CHG",
+                "ABLFL",
+                "DY"
               ],
               "bytes": 81519,
               "sha256": "994e4a603ea5534ebf3192b3b47a728f291fa145f960456bdc4b9ec3142d4e0a"
             },
             {
               "id": "ADaM_ADLB",
-              "source_id": "ADaM_ADLB",
               "file": "ADaM_ADLB.csv",
               "label": "Lab results analysis table",
               "rows": 385,
               "columns": [
-                {
-                  "name": "USUBJID",
-                  "type": "character"
-                },
-                {
-                  "name": "ARM",
-                  "type": "character"
-                },
-                {
-                  "name": "SITEID",
-                  "type": "character"
-                },
-                {
-                  "name": "SEX",
-                  "type": "character"
-                },
-                {
-                  "name": "RACE",
-                  "type": "character"
-                },
-                {
-                  "name": "VISIT",
-                  "type": "character"
-                },
-                {
-                  "name": "VISITNUM",
-                  "type": "integer"
-                },
-                {
-                  "name": "TEST",
-                  "type": "character"
-                },
-                {
-                  "name": "STRESU",
-                  "type": "character"
-                },
-                {
-                  "name": "STRESN",
-                  "type": "numeric"
-                },
-                {
-                  "name": "STNRLO",
-                  "type": "numeric"
-                },
-                {
-                  "name": "STNRHI",
-                  "type": "numeric"
-                },
-                {
-                  "name": "DY",
-                  "type": "integer"
-                }
+                "USUBJID",
+                "ARM",
+                "SITEID",
+                "SEX",
+                "RACE",
+                "VISIT",
+                "VISITNUM",
+                "TEST",
+                "STRESU",
+                "STRESN",
+                "STNRLO",
+                "STNRHI",
+                "DY"
               ],
               "bytes": 45874,
               "sha256": "37845f87678343c65ff3df88ac84849d62e3ec34b0803bad7e8a0ace355608d4"
             },
             {
               "id": "ADaM_ADVS",
-              "source_id": "ADaM_ADVS",
               "file": "ADaM_ADVS.csv",
               "label": "Vital signs analysis table",
               "rows": 544,
               "columns": [
-                {
-                  "name": "USUBJID",
-                  "type": "character"
-                },
-                {
-                  "name": "ARM",
-                  "type": "character"
-                },
-                {
-                  "name": "SITEID",
-                  "type": "character"
-                },
-                {
-                  "name": "SEX",
-                  "type": "character"
-                },
-                {
-                  "name": "RACE",
-                  "type": "character"
-                },
-                {
-                  "name": "VISIT",
-                  "type": "character"
-                },
-                {
-                  "name": "VISITNUM",
-                  "type": "integer"
-                },
-                {
-                  "name": "TEST",
-                  "type": "character"
-                },
-                {
-                  "name": "STRESU",
-                  "type": "character"
-                },
-                {
-                  "name": "STRESN",
-                  "type": "numeric"
-                },
-                {
-                  "name": "STNRLO",
-                  "type": "numeric"
-                },
-                {
-                  "name": "STNRHI",
-                  "type": "numeric"
-                },
-                {
-                  "name": "DY",
-                  "type": "integer"
-                }
+                "USUBJID",
+                "ARM",
+                "SITEID",
+                "SEX",
+                "RACE",
+                "VISIT",
+                "VISITNUM",
+                "TEST",
+                "STRESU",
+                "STRESN",
+                "STNRLO",
+                "STNRHI",
+                "DY"
               ],
               "bytes": 47946,
               "sha256": "d824a59b04e8fc0cfd756ea8e4dee3668221a16c2463e9b6fe5d9668081b6742"
@@ -1240,82 +506,35 @@
           "tables": [
             {
               "id": "Analysis_AESummary",
-              "source_id": "Analysis_AESummary",
               "file": "Analysis_AESummary.csv",
               "label": "Adverse events by body system and term",
               "rows": 27,
               "columns": [
-                {
-                  "name": "AEBODSYS",
-                  "type": "character"
-                },
-                {
-                  "name": "AEDECOD",
-                  "type": "character"
-                },
-                {
-                  "name": "EVENTS",
-                  "type": "integer"
-                },
-                {
-                  "name": "SERIOUS",
-                  "type": "integer"
-                },
-                {
-                  "name": "PARTICIPANTS",
-                  "type": "integer"
-                },
-                {
-                  "name": "BIGN",
-                  "type": "integer"
-                },
-                {
-                  "name": "PERCENT",
-                  "type": "numeric"
-                }
+                "AEBODSYS",
+                "AEDECOD",
+                "EVENTS",
+                "SERIOUS",
+                "PARTICIPANTS",
+                "BIGN",
+                "PERCENT"
               ],
               "bytes": 1884,
               "sha256": "2fbc77987472b72879ca7609bd397be2373a9a0417397b4acd0ce2e8aa2beb23"
             },
             {
               "id": "Analysis_AESummaryByArm",
-              "source_id": "Analysis_AESummaryByArm",
               "file": "Analysis_AESummaryByArm.csv",
               "label": "Adverse events by arm, body system and term",
               "rows": 27,
               "columns": [
-                {
-                  "name": "ARM",
-                  "type": "character"
-                },
-                {
-                  "name": "AEBODSYS",
-                  "type": "character"
-                },
-                {
-                  "name": "AEDECOD",
-                  "type": "character"
-                },
-                {
-                  "name": "EVENTS",
-                  "type": "integer"
-                },
-                {
-                  "name": "SERIOUS",
-                  "type": "integer"
-                },
-                {
-                  "name": "PARTICIPANTS",
-                  "type": "integer"
-                },
-                {
-                  "name": "BIGN",
-                  "type": "integer"
-                },
-                {
-                  "name": "PERCENT",
-                  "type": "numeric"
-                }
+                "ARM",
+                "AEBODSYS",
+                "AEDECOD",
+                "EVENTS",
+                "SERIOUS",
+                "PARTICIPANTS",
+                "BIGN",
+                "PERCENT"
               ],
               "bytes": 2214,
               "sha256": "372f5a31ab8e9baf0b4ebfd9767420f334c8aa87e4cf7a7c3493916104fd3a88"
@@ -1329,592 +548,264 @@
           "tables": [
             {
               "id": "Analysis_kri0001_Summary",
-              "source_id": "Analysis_kri0001_Summary",
               "file": "Analysis_kri0001_Summary.csv",
               "label": "Adverse Event Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 198,
               "sha256": "bb9038ed592fbdff1efe4a6e9af19fed7cd85ee801c1108354da9af66bed49c4"
             },
             {
               "id": "Analysis_kri0001_Input",
-              "source_id": "Analysis_kri0001_Input",
               "file": "Analysis_kri0001_Input.csv",
               "label": "Adverse Event Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 628,
               "sha256": "ccc4c39f7f28a167d10aa44982699b5e9fcab639d7978e55b3b233ac9c772b84"
             },
             {
               "id": "Analysis_kri0002_Summary",
-              "source_id": "Analysis_kri0002_Summary",
               "file": "Analysis_kri0002_Summary.csv",
               "label": "Serious Adverse Event Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 197,
               "sha256": "6a605e00f8ba36f4e0cf2d33201d8253a50d5cbd73edd7b31ab1cb42a1efc369"
             },
             {
               "id": "Analysis_kri0002_Input",
-              "source_id": "Analysis_kri0002_Input",
               "file": "Analysis_kri0002_Input.csv",
               "label": "Serious Adverse Event Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 528,
               "sha256": "d4fb27ac13bcb49307fb1b756878f0773174deeae2a3c38d4db87e48ecdd1aa2"
             },
             {
               "id": "Analysis_kri0003_Summary",
-              "source_id": "Analysis_kri0003_Summary",
               "file": "Analysis_kri0003_Summary.csv",
               "label": "Non-Important Protocol Deviation Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 198,
               "sha256": "1a17ee877fb495a0373a82341d0fde15c2fed0a9ca7e918d0708cfd345bd2794"
             },
             {
               "id": "Analysis_kri0003_Input",
-              "source_id": "Analysis_kri0003_Input",
               "file": "Analysis_kri0003_Input.csv",
               "label": "Non-Important Protocol Deviation Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 587,
               "sha256": "9229ce93b45434cae0f99950098f729470676e49275f6883cb2c8e86b76f220a"
             },
             {
               "id": "Analysis_kri0004_Summary",
-              "source_id": "Analysis_kri0004_Summary",
               "file": "Analysis_kri0004_Summary.csv",
               "label": "Important Protocol Deviation Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 199,
               "sha256": "e8f3506b83f99b00bf7adcfb55c0d240a7012ae7a9fcb935185335eb20148c7e"
             },
             {
               "id": "Analysis_kri0004_Input",
-              "source_id": "Analysis_kri0004_Input",
               "file": "Analysis_kri0004_Input.csv",
               "label": "Important Protocol Deviation Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 611,
               "sha256": "80a5fc54ca79b23bb8d93703cabd3ad6564a8dd17c943c2d44d09a409264204c"
             },
             {
               "id": "Analysis_kri0005_Summary",
-              "source_id": "Analysis_kri0005_Summary",
               "file": "Analysis_kri0005_Summary.csv",
               "label": "Grade 3+ Lab Abnormality Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 161,
               "sha256": "05216d74c6137e8d7609bb0902cb2e78e16d3e0eda0b8c3c3f223c92d6b2601e"
             },
             {
               "id": "Analysis_kri0005_Input",
-              "source_id": "Analysis_kri0005_Input",
               "file": "Analysis_kri0005_Input.csv",
               "label": "Grade 3+ Lab Abnormality Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 520,
               "sha256": "279f07bde9aed207200e6aa203406a3a9f4bf1589c5a275b2b469228eb610e2b"
             },
             {
               "id": "Analysis_kri0006_Summary",
-              "source_id": "Analysis_kri0006_Summary",
               "file": "Analysis_kri0006_Summary.csv",
               "label": "Study Discontinuation Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 124,
               "sha256": "f4b1b9d069a863b94d7400c6b1520daa7c792a8d5e830101806ae9bde10c8960"
             },
             {
               "id": "Analysis_kri0006_Input",
-              "source_id": "Analysis_kri0006_Input",
               "file": "Analysis_kri0006_Input.csv",
               "label": "Study Discontinuation Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 460,
               "sha256": "d09902eccce292a741f94b907ba432443b70bd85fb4a03be4fcadb31fa4eb61c"
             },
             {
               "id": "Analysis_kri0007_Summary",
-              "source_id": "Analysis_kri0007_Summary",
               "file": "Analysis_kri0007_Summary.csv",
               "label": "Treatment Discontinuation Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 124,
               "sha256": "f4b1b9d069a863b94d7400c6b1520daa7c792a8d5e830101806ae9bde10c8960"
             },
             {
               "id": "Analysis_kri0007_Input",
-              "source_id": "Analysis_kri0007_Input",
               "file": "Analysis_kri0007_Input.csv",
               "label": "Treatment Discontinuation Rate: input",
               "rows": 12,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 460,
               "sha256": "d09902eccce292a741f94b907ba432443b70bd85fb4a03be4fcadb31fa4eb61c"
             },
             {
               "id": "Analysis_kri0012_Summary",
-              "source_id": "Analysis_kri0012_Summary",
               "file": "Analysis_kri0012_Summary.csv",
               "label": "Screen Failure Rate",
               "rows": 2,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag"
               ],
               "bytes": 193,
               "sha256": "934f33574436f23389f535aafc4c472e6e493c0c76c94fdc5e656d10ebc072fe"
             },
             {
               "id": "Analysis_kri0012_Input",
-              "source_id": "Analysis_kri0012_Input",
               "file": "Analysis_kri0012_Input.csv",
               "label": "Screen Failure Rate: input",
               "rows": 20,
               "columns": [
-                {
-                  "name": "SubjectID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                }
+                "SubjectID",
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric"
               ],
               "bytes": 775,
               "sha256": "1b63d5db174823d27516434edeef2b4bf52a60c93d85138bf133df8cf2416f7a"
@@ -1928,219 +819,86 @@
           "tables": [
             {
               "id": "Reporting_Groups",
-              "source_id": "Reporting_Groups",
               "file": "Reporting_Groups.csv",
               "label": "Reporting Groups Data",
               "rows": 49,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "Param",
-                  "type": "character"
-                },
-                {
-                  "name": "Value",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                }
+                "GroupID",
+                "Param",
+                "Value",
+                "GroupLevel"
               ],
               "bytes": 2368,
               "sha256": "d6c6f30c8af01bc641dab2c08b55097a18f36834acbb6f5e89c0c36cf37cd830"
             },
             {
               "id": "Reporting_Metrics",
-              "source_id": "Reporting_Metrics",
               "file": "Reporting_Metrics.csv",
               "label": "Reporting Metrics Data",
               "rows": 8,
               "columns": [
-                {
-                  "name": "Active",
-                  "type": "logical"
-                },
-                {
-                  "name": "Type",
-                  "type": "character"
-                },
-                {
-                  "name": "ID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Abbreviation",
-                  "type": "character"
-                },
-                {
-                  "name": "Metric",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "character"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "character"
-                },
-                {
-                  "name": "Model",
-                  "type": "character"
-                },
-                {
-                  "name": "Score",
-                  "type": "character"
-                },
-                {
-                  "name": "AnalysisType",
-                  "type": "character"
-                },
-                {
-                  "name": "Threshold",
-                  "type": "character"
-                },
-                {
-                  "name": "Flag",
-                  "type": "character"
-                },
-                {
-                  "name": "RiskScoreWeight",
-                  "type": "character"
-                },
-                {
-                  "name": "AccrualThreshold",
-                  "type": "integer"
-                },
-                {
-                  "name": "AccrualMetric",
-                  "type": "character"
-                },
-                {
-                  "name": "GenerateRiskSignal",
-                  "type": "logical"
-                },
-                {
-                  "name": "Priority",
-                  "type": "numeric"
-                },
-                {
-                  "name": "MetricID",
-                  "type": "character"
-                }
+                "Active",
+                "Type",
+                "ID",
+                "GroupLevel",
+                "Abbreviation",
+                "Metric",
+                "Numerator",
+                "Denominator",
+                "Model",
+                "Score",
+                "AnalysisType",
+                "Threshold",
+                "Flag",
+                "RiskScoreWeight",
+                "AccrualThreshold",
+                "AccrualMetric",
+                "GenerateRiskSignal",
+                "Priority",
+                "MetricID"
               ],
               "bytes": 2156,
               "sha256": "87d277d676acb48151a5dee0f7050774d43ad00004ddcb7882fc7a0da0104423"
             },
             {
               "id": "Reporting_Results",
-              "source_id": "Reporting_Results",
               "file": "Reporting_Results.csv",
               "label": "Reporting Results Data",
               "rows": 16,
               "columns": [
-                {
-                  "name": "GroupID",
-                  "type": "character"
-                },
-                {
-                  "name": "GroupLevel",
-                  "type": "character"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Score",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Flag",
-                  "type": "numeric"
-                },
-                {
-                  "name": "MetricID",
-                  "type": "character"
-                },
-                {
-                  "name": "SnapshotDate",
-                  "type": "Date"
-                },
-                {
-                  "name": "StudyID",
-                  "type": "character"
-                }
+                "GroupID",
+                "GroupLevel",
+                "Numerator",
+                "Denominator",
+                "Metric",
+                "Score",
+                "Flag",
+                "MetricID",
+                "SnapshotDate",
+                "StudyID"
               ],
               "bytes": 1751,
               "sha256": "83dc4c27030aa253e78987e6e42ff053086fde6c26808b74d4af81466275cf0e"
             },
             {
               "id": "Reporting_Bounds",
-              "source_id": "Reporting_Bounds",
               "file": "Reporting_Bounds.csv",
               "label": "Generate reporting data model including site-, country- and study-level metadata (dfGroups), metric metadata (dfMetrics) and results data with added study-level columsn (dfSummary and dfBounds).",
               "rows": 6831,
               "columns": [
-                {
-                  "name": "Threshold",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Denominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "LogDenominator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Numerator",
-                  "type": "numeric"
-                },
-                {
-                  "name": "Metric",
-                  "type": "numeric"
-                },
-                {
-                  "name": "MetricID",
-                  "type": "character"
-                },
-                {
-                  "name": "StudyID",
-                  "type": "character"
-                },
-                {
-                  "name": "SnapshotDate",
-                  "type": "Date"
-                }
+                "Threshold",
+                "Denominator",
+                "LogDenominator",
+                "Numerator",
+                "Metric",
+                "MetricID",
+                "StudyID",
+                "SnapshotDate"
               ],
               "bytes": 774271,
               "sha256": "38c413448a3a0162d9a8b7f256b31ccca26a918bac48e004c2cdc4a0116277d2"
             }
           ]
-        },
-        {
-          "id": "displays",
-          "path": "5_displays",
-          "label": "5 Displays",
-          "tables": []
         }
       ]
     }
