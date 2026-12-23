@@ -7,8 +7,8 @@ viewer, grouped by folder in the order below.
 
 The layout and its index are provisional. They are the first draft of a contract
 between study.viz and the tools that write studies, and may change before
-study.viz v1.0.0. A later `portfolio.json` is meant to sit beside `studies/` and
-list the studies there; it is not part of this release.
+study.viz v1.0.0. A portfolio index, `studies/portfolio.json`, lists the
+studies there; see [The portfolio index](#the-portfolio-index).
 
 ## The layout
 
@@ -132,6 +132,71 @@ them:
 - The app computes nothing from the tables: no statistics run in study.viz's
   JavaScript.
 
+## The portfolio index
+
+The Studies view lists the folder studies a portfolio index lists, after the
+other studies. The index is `portfolio.json`, written by study.portfolio's build;
+its format, `study.portfolio/portfolio/1`, is study.portfolio's contract, and
+study.viz reads it as given:
+
+```json
+{
+  "format": "study.portfolio/portfolio/1",
+  "id": "sim-study",
+  "title": "Sim Study",
+  "description": "The simulated studies people can play in Sim Study.",
+  "built_from": { "commit": "…40 hex digits…", "dirty": true },
+  "studies": [
+    {
+      "id": "demo-301",
+      "title": "DEMO-301 — Safety Review",
+      "origin": "simulated",
+      "phase": "Phase 2",
+      "path": "studies/demo-301",
+      "run": { "published": true, "snapshots": ["2024-06-30", "2024-12-31"] }
+    }
+  ]
+}
+```
+
+- A study's folder is `<the index's folder>/<path>/`, and holds the
+  `index.json` described above.
+- `path` must be a relative path of plain names: letters, digits, dot, dash and
+  underscore, no `..`, no leading slash, no backslash, no scheme, no `?` or `#`.
+  A study whose path fails is listed with the reason, and never opened or
+  fetched from.
+- `run` may be missing, as in an older build: the study is listed as not
+  published, with no snapshot dates. A study whose data is not published is
+  listed with a sentence saying why it cannot be opened.
+- A reader passes over any field it does not know, at any level.
+- Before it reads the index, the reader holds it to limits, which are
+  provisional: the index at most 1 MiB, and at most 200 studies
+  (`MAX_PORTFOLIO_BYTES` and `MAX_PORTFOLIO_STUDIES` in
+  [`src/app/portfolio-index.js`](../src/app/portfolio-index.js)).
+- An index of the wrong shape, one over a limit, one that is not JSON or one that
+  cannot be fetched is refused with a sentence that names it. The Studies view
+  then lists the folder studies bundled with the page instead (today, the one
+  fixture study), with one line saying so and why. A failure never leaves the
+  view without them.
+- Every text from the index is shown as text, never as markup.
+
+### Where the app reads it from
+
+One module holds the address,
+[`src/app/portfolio-config.js`](../src/app/portfolio-config.js): today the
+bundled `studies/portfolio.json`, on the app's own site. An `https://` address is
+allowed there for when a public portfolio exists, and `http://` only for the
+reader's own machine. A study's folder is read from the index's own host and no
+other.
+
+### The bundled index
+
+`site/studies/portfolio.json` lists the fixture study. `node
+scripts/folder-study.mjs` writes it with the study folders, and `npm run
+folder-study:check` holds it to those bytes. Its `built_from` names the commit
+the copy of study.builder records in `site/vendor/study.builder/SOURCE.json`,
+never a path on any machine, and `dirty` is false.
+
 ## The fixture study and its converter
 
 `site/studies/SIM-ALXN1840-WD-204/` is a simulated study in this layout, served
@@ -140,8 +205,8 @@ by the site at `studies/SIM-ALXN1840-WD-204/`. It is made by
 that come with study.builder; see [DATA_SOURCES.md](DATA_SOURCES.md#a-study-from-a-folder).
 
 ```bash
-node scripts/folder-study.mjs                      # write the fixture again
-npm run folder-study:check                         # the fixture is what the script writes
+node scripts/folder-study.mjs                      # write the fixture and its portfolio index again
+npm run folder-study:check                         # both are what the script writes
 node scripts/folder-study.mjs --in <file.study.json.gz> --out <folder>   # convert another
 ```
 
@@ -193,3 +258,16 @@ Each of these was a judgment call, open to change with the contract:
   `source_id`. In the fixture only the three renamed operations tables have one.
 - Only the raw tables are what the charts read, so no safety chart is drawn from
   the folder study's ADaM tables.
+- The portfolio index's address cannot be changed from the page: there is no
+  query-string or hash override and no box to type one in. A link must not be
+  able to make the hosted app list someone else's studies. To read another index,
+  change `src/app/portfolio-config.js` and build again.
+- When the portfolio index cannot be read, the bundled studies are listed in its
+  place, with one line saying why. An index that lists no studies counts as one
+  that cannot be read, so the view is never left empty.
+- The bundled index's `phase` is study.builder's setting written out: `P2`
+  becomes "Phase 2". Its `snapshots` list only the latest snapshot's date, since
+  only that snapshot is written to the fixture. Its `id` and `title`
+  (`study-viz-bundled`, "study.viz bundled studies") were chosen here.
+- `origin` and `phase` must be text in every study, as `id` and `title` are; an
+  index without them is refused.
