@@ -801,7 +801,10 @@ export function renderDataPanel(container, app) {
         app,
         named && named.built
           ? { fromBuilt: named.built }
-          : loadedStudy(app, current ? current.name : 'Study', rolesOf),
+          : // A study read from a folder is shown as its folders hold it (folder-view.js).
+            named && named.folder
+            ? named.folder
+            : loadedStudy(app, current ? current.name : 'Study', rolesOf),
         {
           // A mapping row set in the viewer is the app's own mapping, set.
           onRole: (table, role, value) => {

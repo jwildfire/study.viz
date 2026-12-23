@@ -170,4 +170,36 @@ test.describe('the built site', () => {
     expect(bytes.subarray(1, 4).toString('latin1')).toBe('PNG');
     expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
   });
+
+  test('APP-STUDY-017: on the site’s root page the study read from a folder is listed on the Studies view marked Folder, and opened, the tables viewer shows its tables grouped by folder in the layout’s order, with no console errors and no failed request', async ({
+    page
+  }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    const failed = [];
+    page.on('response', (response) => {
+      if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+    });
+    await page.goto('/_site/#studies');
+    await page.evaluate('window.__safetyVizApp.ready');
+    const row = page.locator('.sva-studies-row[data-study="folder:SIM-ALXN1840-WD-204"]');
+    await expect(row.locator('.sva-kind')).toHaveText('Folder');
+    await row.getByRole('button', { name: 'Open SIM-ALXN1840-WD-204' }).click();
+    // It opens on the data view, in the tables viewer, grouped by folder.
+    const groups = page.locator('.sva-explore-body [data-group]');
+    await expect(groups).toHaveText([
+      /^1 Raw\s*12$/,
+      /^2\.2 Operations\s*6$/,
+      /^3 ADaM\s*5$/,
+      /^4\.1 ARD\s*2$/,
+      /^4\.2 Metrics\s*16$/,
+      /^4\.3 Results\s*4$/
+    ]);
+    await expect(page.locator('.sva-chip-name')).toHaveText('SIM-ALXN1840-WD-204');
+    expect(failed).toEqual([]);
+    expect(errors).toEqual([]);
+  });
 });

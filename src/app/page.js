@@ -53,6 +53,7 @@ import {
 } from './libraries.js';
 import { renderDataPanel } from './data-panel.js';
 import { DEMO_STUDIES, studyUrls } from './studies.js';
+import { folderStudies } from './folder-view.js';
 import {
   APP_STATUS_LINE,
   APP_STATUS_SIMULATED,
@@ -184,6 +185,7 @@ function sentenceFor(module, status, manifest) {
  * @param {string} [options.pitch] What the footer says the app does with a study; the page that mounts it says what is true there (#183).
  * @param {(url: string) => Promise<string>} [options.fetchText] Fetches the demo extracts' text; defaults to `fetch`, refusing an answer that is not a success.
  * @param {(container: Element, app: Object) => ?{refresh?: Function}} [options.dataView] Renders the data view; defaults to the data panel. It may return a `refresh`, which the page calls when a tab's state changes while the data view is open (#281).
+ * @param {Array<{id: string, name: string, about?: string, base: string}>} [options.folders] The studies read from a folder (folder-view.js), listed on the Studies view; each is opened in the tables viewer, which needs `viewer`.
  * @returns {{ready: Promise<void>, loadFiles: Function, loadRaw: Function, loadDemo: Function, reset: Function, select: Function, state: Object, destroy: Function}} The app handle.
  */
 export function mountApp(
@@ -210,7 +212,9 @@ export function mountApp(
     // The studies a reader has, as a chip in the header and a Studies view
     // (portfolio.js); and the viewer the data view explores a study with.
     portfolio: withPortfolio = false,
-    viewer = null
+    viewer = null,
+    // The studies read from a folder (folder-view.js): `[{ id, name, about, base }]`.
+    folders = []
   } = {}
 ) {
   const root = typeof target === 'string' ? document.querySelector(target) : target;
@@ -270,6 +274,8 @@ export function mountApp(
     }
     sources.push(source);
   }
+  const folderList =
+    Array.isArray(folders) && folders.length ? folderStudies(folders.filter(isRecord)) : null;
   const views = new Map();
   const viewLibrary = new Map(); // a view's id → the name of the library that brought it
   for (const { name, view } of handed.filter(bringsView)) {
@@ -1465,7 +1471,9 @@ export function mountApp(
       let busy = '';
       let problem = demoProblem;
       let namedListed = false;
-      for (const source of sources) {
+      // The studies read from a folder are listed after the sources' own.
+      const listers = folderList ? [...sources, { studies: folderList }] : sources;
+      for (const source of listers) {
         if (!isRecord(source.studies) || typeof source.studies.list !== 'function') continue;
         let said = null;
         try {

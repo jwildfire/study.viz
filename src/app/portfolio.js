@@ -17,7 +17,7 @@ import { snapshotDrawn } from './viewer-view.js';
 /** The Studies view's id, and its tab's. */
 export const STUDIES_VIEW_ID = 'studies';
 
-const KIND_CLASS = { Demo: 'demo', 'Your files': 'own', Simulated: 'sim' };
+const KIND_CLASS = { Demo: 'demo', 'Your files': 'own', Simulated: 'sim', Folder: 'folder' };
 
 function kindPill(kind) {
   const pill = el('span', `sva-kind sva-kind-${KIND_CLASS[kind] || 'demo'}`, kind);
