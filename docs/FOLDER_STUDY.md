@@ -169,12 +169,20 @@ study.viz reads it as given:
   published, with no snapshot dates. A study whose data is not published is
   listed with a sentence saying why it cannot be opened.
 - A reader passes over any field it does not know, at any level.
-- Before it reads the index, the reader holds it to limits, which are
-  provisional: the index at most 1 MiB, and at most 200 studies
+- The reader holds the index to two limits, which are provisional
   (`MAX_PORTFOLIO_BYTES` and `MAX_PORTFOLIO_STUDIES` in
-  [`src/app/portfolio-index.js`](../src/app/portfolio-index.js)).
+  [`src/app/portfolio-index.js`](../src/app/portfolio-index.js)). Its size, at
+  most 1 MiB, is checked before it is parsed. The number of studies it lists, at
+  most 200, is checked after it is parsed and before any study in it is looked
+  at.
+- A title or id of only spaces counts as missing. Every snapshot date must be a
+  real day written YYYY-MM-DD, and the dates must run from oldest to newest with
+  no date twice.
+- The reader waits at most 10 seconds for the index. One that arrives later is
+  passed over, and the bundled studies are listed instead, as below.
 - An index of the wrong shape, one over a limit, one that is not JSON or one that
-  cannot be fetched is refused with a sentence that names it. The Studies view
+  cannot be fetched is refused with a sentence that names it. Text quoted from
+  the index in that sentence is cut at 80 characters. The Studies view
   then lists the folder studies bundled with the page instead (today, the one
   fixture study), with one line saying so and why. A failure never leaves the
   view without them.
@@ -195,7 +203,10 @@ other.
 scripts/folder-study.mjs` writes it with the study folders, and `npm run
 folder-study:check` holds it to those bytes. Its `built_from` names the commit
 the copy of study.builder records in `site/vendor/study.builder/SOURCE.json`,
-never a path on any machine, and `dirty` is false.
+never a path on any machine. That is study.builder's commit, the source of the
+bundled study, not a commit of study.viz. `dirty` is false: the study was not
+built from changes left uncommitted. The script refuses to write the index, and
+the check refuses to read it, where `portfolio.json` is a symbolic link.
 
 ## The fixture study and its converter
 
@@ -258,6 +269,9 @@ Each of these was a judgment call, open to change with the contract:
   `source_id`. In the fixture only the three renamed operations tables have one.
 - Only the raw tables are what the charts read, so no safety chart is drawn from
   the folder study's ADaM tables.
+- In the portfolio index, one study with a bad `run` (snapshot dates out of
+  order, or a date that is not a real YYYY-MM-DD day) refuses the whole index,
+  while a bad `path` only marks that study as one that cannot be opened.
 - The portfolio index's address cannot be changed from the page: there is no
   query-string or hash override and no box to type one in. A link must not be
   able to make the hosted app list someone else's studies. To read another index,
