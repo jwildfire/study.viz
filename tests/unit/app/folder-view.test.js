@@ -277,6 +277,28 @@ describe('a study read from a folder', () => {
     expect(tags.map((one) => one.textContent)).toEqual(Array(4).fill('Placed by the folder'));
   });
 
+  it('APP-STUDY-022: a file the folder placed and the visitor then moves by hand to another domain no longer says the folder placed it', async () => {
+    vi.stubGlobal('fetch', repoFetch);
+    const mount = vi.fn((target) => target.append('the viewer'));
+    globalThis.StudyViewer = { mount };
+    mounted({ folders: FOLDERS, ...ALL_CHARTS });
+    app.select(STUDIES_VIEW_ID);
+    q(`[aria-label="Open ${fixture.name}"]`).click();
+    await until(() => mount.mock.calls.length > 0);
+    // The participants table, moved by hand to adverse events; the events table is set aside.
+    app.placeFileIn({ domain: 'subject' }, 'ae');
+    expect(app.state.files.ae.name).toBe('ADaM_ADSL.csv');
+    app.select('data');
+    q('[data-action="files"]').click();
+    const tagged = (domain) => q(`.sva-file[data-domain="${domain}"] .sva-by-folder`);
+    expect(q('.sva-file[data-domain="ae"]')).not.toBeNull();
+    expect(tagged('ae')).toBeNull();
+    // The files left where the rule put them still say so.
+    expect(tagged('bds')).not.toBeNull();
+    expect(tagged('eg')).not.toBeNull();
+    expect(document.querySelectorAll('.sva-file .sva-by-folder')).toHaveLength(2);
+  });
+
   it('APP-STUDY-021: a table of the 3_adam folder with no rule is named, with why, in the facts and the data view; a study with no note says none', async () => {
     const { files } = madeUpFolder('odd', 'ODD-1', [
       { folder: 'adam', id: 'ADaM_ADSL', label: 'Participants', text: 'USUBJID,ARM\nS1,A\n' },

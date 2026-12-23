@@ -182,8 +182,10 @@ function fileCard(domain, app, rows) {
     el('span', 'sva-file-name', file.name),
     domainPicker,
     el('span', 'sva-tag sva-found', `${candidate.matched} of ${candidate.of} columns found`),
-    // A study folder's table is placed by the folder's rule, not by its columns (folder-charts.js).
-    ...(placement.by === 'folder'
+    // A study folder's table is placed by the folder's rule, not by its columns
+    // (folder-charts.js): said only while it is in the domain the rule named, not
+    // once it is moved by hand or by a mapping file, which keep its placement.
+    ...(placement.by === 'folder' && placement.domain === domain
       ? [el('span', 'sva-tag sva-by-folder', 'Placed by the folder')]
       : []),
     el('span', 'sva-file-rows', rowCount(file.rows.length))

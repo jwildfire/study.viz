@@ -164,7 +164,8 @@ its table id, and by nothing else:
 - The study's facts and the data view say "Charts read: ...". Tables joined in
   one file are written "with": `ADaM_ADLB with ADaM_ADVS`.
 - The files are marked "Placed by the folder" on the Files face. They are not
-  claimed by a tab or guessed from their columns.
+  claimed by a tab or guessed from their columns. A file the visitor moves to
+  another domain, by hand or with a mapping file, loses the mark.
 - The RBQM tab still reads the raw tables. A standard table is used there only
   when its raw table is missing, which does not happen for the bundled study.
 - The bundled SIM-ALXN1840-WD-204 has 15 of 18 charts ready. The hepatic
