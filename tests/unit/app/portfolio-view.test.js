@@ -291,6 +291,56 @@ describe('the Studies view, listed from the portfolio index', () => {
     ).toBeNull();
   });
 
+  it('APP-STUDY-020: lists a study with no phase with no stray stop or space, and one marked published with no snapshot dates as one that cannot be opened, dimmed in the chip', async () => {
+    // In the bundled study's folder, so that it can be opened.
+    const { phase, ...noPhase } = study({
+      id: 'SIM-NO-PHASE',
+      title: 'No phase',
+      path: bundledIndex.studies[0].path
+    });
+    expect(phase).toBeDefined();
+    await listedBy(
+      siteWith({
+        ...bundledIndex,
+        studies: [
+          ...bundledIndex.studies,
+          noPhase,
+          study({ id: 'SIM-EMPTY', title: 'Empty', run: { published: true, snapshots: [] } })
+        ]
+      })
+    );
+    const list = app.portfolio().studies;
+    const bare = list.find((one) => one.id === 'folder:SIM-NO-PHASE');
+    expect(bare.about).toBe('Simulated: every row is synthetic. Snapshots 2020-01-31, 2020-02-29.');
+    expect(bare.open).toBeDefined();
+    const said =
+      'Listed in the portfolio, but it cannot be opened: it is marked published but lists no snapshot dates.';
+    const empty = list.find((one) => one.id === 'folder:SIM-EMPTY');
+    expect(empty.open).toBeUndefined();
+    expect(empty.unavailable).toBe(said);
+    const row = q('.sva-studies-row[data-study="folder:SIM-EMPTY"]');
+    expect(row.querySelector('[data-action="open"]')).toBeNull();
+    expect(row.querySelector('[data-action="unavailable"]').textContent).toBe(said);
+    expect(row.textContent).toContain('No snapshot dates listed.');
+    const noPhaseRow = q('.sva-studies-row[data-study="folder:SIM-NO-PHASE"]');
+    expect(noPhaseRow.querySelector('[aria-label="Open No phase"]')).not.toBeNull();
+    q('[data-action="study-chip"]').click();
+    const item = q('.sva-chip-item[data-study="folder:SIM-EMPTY"]');
+    expect(item.disabled).toBe(true);
+    expect(item.querySelector('.sva-chip-why').textContent).toBe(said);
+    expect(q('.sva-chip-item[data-study="folder:SIM-NO-PHASE"]').disabled).toBe(false);
+    // Opened, the chip's own line about it has no stray stop or space either.
+    globalThis.StudyViewer = { mount: vi.fn() };
+    noPhaseRow.querySelector('[aria-label="Open No phase"]').click();
+    await until(() => app.state.named && app.state.named.id === 'folder:SIM-NO-PHASE');
+    expect(app.portfolio().studies.find((one) => one.current).about).toBe(
+      'Simulated: every row is synthetic. Snapshots 2020-01-31, 2020-02-29.'
+    );
+    q('.sva-chip-info').click();
+    const about = q('.sva-chip-about').textContent;
+    expect(about).toBe('Simulated: every row is synthetic. Snapshots 2020-01-31, 2020-02-29.');
+  });
+
   it('APP-STUDY-020: styles a study that cannot be opened as one: no pointer, no hover highlight, dimmed; its long reason wraps', () => {
     expect(STYLES).toContain('.sva-chip-item:disabled{cursor:default;opacity:.6}');
     expect(STYLES).toContain('.sva-chip-item:disabled:hover{background:none}');

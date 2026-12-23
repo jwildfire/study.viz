@@ -215,6 +215,15 @@ study.viz reads it as given:
 - `run` may be missing, as in an older build: the study is listed as not
   published, with no snapshot dates. A study whose data is not published is
   listed with a sentence saying why it cannot be opened.
+- A study whose `run` says `published: true` but lists no snapshot dates is
+  listed too, and cannot be opened either: "it is marked published but lists no
+  snapshot dates". It has no Open button and is dimmed in the study chip's list.
+  The index is not refused for it.
+- A study may leave out `phase`; it is then listed with no phase. A `phase` that
+  is given must be text that is not empty: `null` or `""` refuses the index.
+- `built_from` may leave out both `commit` and `dirty` (an object with only a
+  note, say): it is then passed over. If either is given, both are held as
+  before: a commit of 40 hex digits and a true or false `dirty`.
 - A reader passes over any field it does not know, at any level.
 - The reader holds the index to two limits, which are provisional
   (`MAX_PORTFOLIO_BYTES` and `MAX_PORTFOLIO_STUDIES` in

@@ -10,7 +10,8 @@ import {
   portfolioOverLimits,
   portfolioProblems,
   readPortfolio,
-  studyPathProblem
+  studyPathProblem,
+  NO_SNAPSHOT_LISTED
 } from '../../../src/app/portfolio-index.js';
 import {
   PORTFOLIO_ADDRESS,
@@ -198,7 +199,14 @@ describe('the portfolio index reader', () => {
     expect(shaped((index) => (index.studies[0].origin = 7))).toEqual([
       'the study demo-301 gives no origin.'
     ]);
-    expect(shaped((index) => delete index.studies[0].phase)).toEqual([
+    // A phase may be left out (see below), but one that is given must be text.
+    expect(shaped((index) => (index.studies[0].phase = null))).toEqual([
+      'the study demo-301 gives no phase.'
+    ]);
+    expect(shaped((index) => (index.studies[0].phase = ''))).toEqual([
+      'the study demo-301 gives no phase.'
+    ]);
+    expect(shaped((index) => (index.studies[0].phase = 2))).toEqual([
       'the study demo-301 gives no phase.'
     ]);
     expect(shaped((index) => delete index.studies[0].path)).toEqual([
@@ -244,6 +252,73 @@ describe('the portfolio index reader', () => {
     ).toEqual([
       'the study demo-301 does not list its snapshots oldest first, one to a date (2024-06-30).'
     ]);
+  });
+
+  it('APP-STUDY-018: takes a study with no phase key, listed with no phase', async () => {
+    const index = good();
+    delete index.studies[0].phase;
+    expect(portfolioProblems(index)).toEqual([]);
+    const [study] = (await withIndex(index)).studies;
+    expect(study.phase).toBeNull();
+    expect(study.published).toBe(true);
+    expect(study.problem).toBe('');
+  });
+
+  it('APP-STUDY-018: passes over a built_from with neither a commit nor a dirty, and gives no builtFrom; with either, both are held as before', async () => {
+    for (const from of [{ note: 'built by hand' }, {}]) {
+      const index = { ...good(), built_from: from };
+      expect(portfolioProblems(index)).toEqual([]);
+      expect((await withIndex(index)).builtFrom).toBeNull();
+    }
+    const shaped = (from) => portfolioProblems({ ...good(), built_from: from });
+    const commit = '0123456789abcdef0123456789abcdef01234567';
+    expect(shaped({ commit, note: 'x' })).toEqual([
+      'its built_from does not say whether the build was dirty.'
+    ]);
+    expect(shaped({ dirty: false, note: 'x' })).toEqual([
+      'its built_from gives no commit of 40 hex digits.'
+    ]);
+    // An empty object is not a commit, nor a true or false.
+    expect(shaped({ commit: {}, dirty: false })).toEqual([
+      'its built_from gives no commit of 40 hex digits.'
+    ]);
+    expect(shaped({ commit, dirty: {} })).toEqual([
+      'its built_from does not say whether the build was dirty.'
+    ]);
+    // Not an object at all is refused, as before.
+    expect(shaped(null)).toEqual(['its built_from gives no commit of 40 hex digits.']);
+    expect(shaped([])).toEqual(['its built_from gives no commit of 40 hex digits.']);
+  });
+
+  it('APP-STUDY-018: lists a study marked published with no snapshot dates as one that cannot be opened, with why, and reads the index', async () => {
+    const index = good();
+    index.studies.push({
+      ...index.studies[0],
+      id: 'demo-302',
+      path: 'studies/demo-302',
+      run: { published: true, snapshots: [] }
+    });
+    expect(portfolioProblems(index)).toEqual([]);
+    const [first, empty] = (await withIndex(index)).studies;
+    expect(first).toMatchObject({ published: true, problem: '' });
+    expect(NO_SNAPSHOT_LISTED).toBe('it is marked published but lists no snapshot dates.');
+    expect(empty).toMatchObject({
+      id: 'demo-302',
+      base: 'p/studies/demo-302/',
+      published: false,
+      dates: [],
+      problem: NO_SNAPSHOT_LISTED
+    });
+    // A refused path is said first.
+    index.studies[1].path = '../away';
+    const [, refused] = (await withIndex(index)).studies;
+    expect(refused.problem).toBe(studyPathProblem('../away'));
+    expect(refused.base).toBeNull();
+    // Not published, with no dates: not openable, and no problem, as before.
+    index.studies[1].path = 'studies/demo-302';
+    index.studies[1].run.published = false;
+    const [, unpublished] = (await withIndex(index)).studies;
+    expect(unpublished).toMatchObject({ published: false, problem: '' });
   });
 
   it(`APP-STUDY-018: clips the index’s own text in an error sentence to ${MAX_QUOTED} characters`, async () => {

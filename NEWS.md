@@ -20,11 +20,12 @@ Open a folder study and see its charts drawn from its analysis tables, placed by
 ## Also in this release
 
 - **Files placed by the folder are marked on the Files face.** "Placed by the folder" shows on each, and a tab that takes files of its own does not claim them. [#81](https://github.com/jwildfire/study.viz/issues/81)
+- **The portfolio index takes three of study.portfolio's edge cases.** A study with no phase is listed without one. A `built_from` with neither a commit nor a dirty flag is passed over. A study marked published that lists no snapshot dates is listed as one that cannot be opened, with why, instead of being offered. Every other check on the index stands. [#81](https://github.com/jwildfire/study.viz/issues/81)
 - **A study shaped as study.portfolio's is tested.** A made-up study with only participants and adverse events tables, under study.portfolio's column names, has 1 of 18 charts ready, with no alias and no derived column added. [#81](https://github.com/jwildfire/study.viz/issues/81)
 
 ## Tests and provenance
 
-705 unit tests and 136 browser tests pass. The folder study is the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.4.0.
+709 unit tests and 136 browser tests pass. The folder study is the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.4.0.
 
 # study.viz v0.4.0
 
