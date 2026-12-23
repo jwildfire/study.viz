@@ -243,6 +243,67 @@ describe('a study read from a folder', () => {
     expect(app.state.notes).toEqual([]);
   });
 
+  it('APP-STUDY-021: its facts, and the data view above the tables viewer, say what the charts read and, for the bundled study, that the lab charts show the layout, not lab results; each placed file says the folder placed it', async () => {
+    vi.stubGlobal('fetch', repoFetch);
+    const mount = vi.fn((target) => target.append('the viewer'));
+    globalThis.StudyViewer = { mount };
+    mounted({ folders: FOLDERS, ...ALL_CHARTS });
+    app.select(STUDIES_VIEW_ID);
+    q(`[aria-label="Open ${fixture.name}"]`).click();
+    await until(() => mount.mock.calls.length > 0);
+    const current = app.portfolio().studies.find((one) => one.current);
+    expect(current.facts).toEqual([
+      ...FOUR_FACTS,
+      { label: 'Charts read', value: 'ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG' },
+      { label: 'About the charts', value: CAVEAT }
+    ]);
+    expect(app.state.named.charts).toEqual({
+      read: 'ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG',
+      left: [],
+      note: CAVEAT
+    });
+    expect(app.state.selected).toBe('data');
+    const said = [...document.querySelectorAll('.sva-folder-charts')];
+    expect(said.map((one) => [one.dataset.kind, one.textContent])).toEqual([
+      ['info', 'Charts read: ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG.'],
+      ['warning', CAVEAT]
+    ]);
+    expect(document.querySelector('.sva-explore-support summary').textContent).toBe(
+      '15 of 18 charts ready. What each tab says'
+    );
+    // The files one by one: each placed by the folder's rule, and said to be.
+    q('[data-action="files"]').click();
+    const tags = [...document.querySelectorAll('.sva-file .sva-by-folder')];
+    expect(tags.map((one) => one.textContent)).toEqual(Array(4).fill('Placed by the folder'));
+  });
+
+  it('APP-STUDY-021: a table of the 3_adam folder with no rule is named, with why, in the facts and the data view; a study with no note says none', async () => {
+    const { files } = madeUpFolder('odd', 'ODD-1', [
+      { folder: 'adam', id: 'ADaM_ADSL', label: 'Participants', text: 'USUBJID,ARM\nS1,A\n' },
+      { folder: 'adam', id: 'ADaM_ADQS', label: 'Questionnaires', text: 'USUBJID,PARAM\nS1,Q\n' }
+    ]);
+    vi.stubGlobal('fetch', filesFetch(files));
+    const mount = vi.fn((target) => target.append('the viewer'));
+    globalThis.StudyViewer = { mount };
+    mounted({ folders: [{ id: 'ODD-1', name: 'Odd', base: 'odd' }], ...ALL_CHARTS });
+    app.select(STUDIES_VIEW_ID);
+    q('[aria-label="Open Odd"]').click();
+    await until(() => mount.mock.calls.length > 0);
+    const why = 'no chart reads it; it is shown in the tables viewer only.';
+    expect(
+      app
+        .portfolio()
+        .studies.find((one) => one.current)
+        .facts.slice(4)
+    ).toEqual([
+      { label: 'Charts read', value: 'ADaM_ADSL' },
+      { label: 'Not charted', value: `ADaM_ADQS: ${why}` }
+    ]);
+    expect(
+      [...document.querySelectorAll('.sva-folder-charts')].map((one) => one.textContent)
+    ).toEqual(['Charts read: ADaM_ADSL.', `Not charted: ADaM_ADQS: ${why}`]);
+  });
+
   it('APP-STUDY-021: what RBQM reads is still the raw tables alone: the analysis tables handed to the charts add no standard table to it', async () => {
     vi.stubGlobal('fetch', repoFetch);
     globalThis.StudyViewer = { mount: vi.fn() };
