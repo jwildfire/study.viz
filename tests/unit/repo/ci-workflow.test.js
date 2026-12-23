@@ -34,6 +34,8 @@ const REQUIRED = [
   'npm run format:check',
   ...COPIES.map((copy) => `npm run ${copy}:check`),
   ...SOURCE_CHECKS,
+  // The folder study is made here, not copied: it has a check and no source check.
+  'npm run folder-study:check',
   'npm test',
   'npm run site',
   'npm run build:app',

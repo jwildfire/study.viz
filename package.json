@@ -30,6 +30,7 @@
     "rbqm-study:check-source": "node scripts/vendor-rbqm-study.mjs --check-source",
     "study-builder:check": "node scripts/vendor-study-builder.mjs --check",
     "study-builder:check-source": "node scripts/vendor-study-builder.mjs --check-source",
+    "folder-study:check": "node scripts/folder-study.mjs --check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

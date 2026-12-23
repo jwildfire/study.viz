@@ -82,3 +82,35 @@ export function studyUrls(study, base) {
   const from = study.base || `${base}${study.dir || ''}`;
   return study.files.map((file) => `${from}${file}`);
 }
+
+/**
+ * The studies the hosted page reads from a folder (docs/FOLDER_STUDY.md): each
+ * a study folder in the layout src/app/folder-study.js knows, made by
+ * scripts/folder-study.mjs from a study study.builder built. They are listed on
+ * the Studies view beside the demo studies, marked as read from a folder.
+ *
+ *   id      the study's id: its folder's name under studies/
+ *   name    its name on the Studies view
+ *   about   one sentence shown under its name
+ *   dir     the study folder under the demo base
+ *   source  where the repository keeps the folder, for the site build and the tests
+ *   from    the built study it is converted from
+ *   note    what its index says it came from
+ */
+export const FOLDER_STUDIES = [
+  {
+    id: 'SIM-ALXN1840-WD-204',
+    name: 'SIM-ALXN1840-WD-204',
+    about:
+      'Read from a folder of CSV files, one folder per layer, from raw data to results. ' +
+      'Simulated: every row is synthetic.',
+    dir: 'studies/SIM-ALXN1840-WD-204/',
+    source: 'site/studies/SIM-ALXN1840-WD-204',
+    from: 'site/vendor/study.builder/protocols/alexion-wilsons.study.json.gz',
+    note:
+      'Converted by scripts/folder-study.mjs from the copy of study.builder under ' +
+      'site/vendor/study.builder (protocols/alexion-wilsons.study.json.gz): its latest ' +
+      'snapshot only. Simulated on the schedule of the example protocol ALXN1840-WD-204; ' +
+      'every row is synthetic.'
+  }
+];

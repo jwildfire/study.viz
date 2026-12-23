@@ -128,6 +128,11 @@ jobs:
       - name: Copied study.builder equals its source tag
         run: npm run study-builder:check-source
 
+      # The study read from a folder (docs/FOLDER_STUDY.md) is made by a script
+      # from the copy of study.builder: the folder must be what it writes.
+      - name: The folder study is what its converter writes
+        run: npm run folder-study:check
+
       - name: Run unit tests
         run: npm test
 
