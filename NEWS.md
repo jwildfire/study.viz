@@ -6,7 +6,32 @@ functionality-first account of what a user can now do. The GitHub release publis
 the section here when the release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
-# study.viz v0.1.0 (Upcoming)
+# study.viz v0.2.0 (Upcoming)
+
+**See it move:** the [annotated v0.2.0 demo](https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.2.0-demo/) has captures and try-it steps, and lists what it did not check.
+
+Run all twelve of gsm's site metrics on a ready-made monitoring study in the RBQM tab. Build a study can add SDTM and ADaM tables made by pharmaverse tools, and adverse event rates on a simulated study now count every participant. Nothing here is qualified: every result is exploratory and should be confirmed.
+
+## What's new
+
+- **The RBQM tab lists the twelve site metrics gsm's guide documents.** The four new ones measure data quality: query rate, delayed query resolution rate, delayed data entry rate and data change rate. They need the query, data entry and data change tables, which the monitoring study has; on any other study each says which file it needs. [#62](https://github.com/jwildfire/study.viz/issues/62)
+- **Three more ready-made simulated studies.** PILOT-MONITORING carries the query, data entry and data change tables. OUTLIERS-P2 is a Phase 2 study of 200 participants at 25 sites where more sites stand out, and LARGE-P3 a Phase 3 study of 500 participants at 60 sites. [#56](https://github.com/jwildfire/study.viz/issues/56), [#61](https://github.com/jwildfire/study.viz/issues/61)
+- **Adverse event rates on a simulated study count everyone enrolled.** The Adverse Event Explorer and Adverse Event Timelines left out participants with no adverse event, so the explorer's rates were too high: on PILOT-PROTOCOL it showed 64 participants where 81 are enrolled. The demo studies are unchanged. [#60](https://github.com/jwildfire/study.viz/issues/60)
+- **SDTM and ADaM by pharmaverse, when you ask for them.** Build a study offers SDTM tables made by sdtm.oak and ADaM tables made from them by admiral, off unless you press one, and shows them in the study view. The charts still read the builder's own ADaM tables. The first build with them fetches about 10 MB more. [#61](https://github.com/jwildfire/study.viz/issues/61)
+
+## Also in this release
+
+- **A link to the site shows a picture.** Pasted in a chat or a post, a link to the demo app shows the study.viz mark beside one of its charts. [#70](https://github.com/jwildfire/study.viz/issues/70)
+- **A GitHub icon at the right end of the header opens the repository.** [#68](https://github.com/jwildfire/study.viz/issues/68)
+- **The copy of study.builder is v0.8.1.** Its labels read Enrollment and Randomization, ten ready-made studies were built again with their keys unchanged, SDTM lab results of a study built from settings are dated by visit, and it carries an index of gsm's workflows that a test holds the app's copies to. [#61](https://github.com/jwildfire/study.viz/issues/61), [#66](https://github.com/jwildfire/study.viz/issues/66)
+- **The charts are safety.viz v1.14.0's bundle, and the footer says so.** It is the same bytes as v1.13.0's, so no chart changes. [#55](https://github.com/jwildfire/study.viz/issues/55)
+- **The app's files are study.viz's own.** safety.viz no longer carries the app, so the record that held each file to safety.viz is retired with its checks, and `scripts/compare-demos.mjs` with it. [#38](https://github.com/jwildfire/study.viz/issues/38), [obot.roadmap#441](https://github.com/jwildfire/obot.roadmap/issues/441)
+
+## Tests and provenance
+
+614 unit tests and 132 browser tests pass. The chart bundle is safety.viz v1.14.0's released bundle. Beside it: bio.viz v0.3.0, gsm.bio v0.3.0's statistics, gsm.viz v2.4.1, the workflows of gsm.mapping v1.1.6, gsm.kri v1.7.0 and gsm.reporting v1.1.7, and study.builder v0.8.1, copied from its release tag, whose simulator is a modified copy of gsm.datasim 2.1.0. Release preparation: [#72](https://github.com/jwildfire/study.viz/issues/72).
+
+# study.viz v0.1.0
 
 **See it move:** the [annotated v0.1.0 demo](https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.1.0-demo/) has captures and try-it steps, and lists what it did not check.
 

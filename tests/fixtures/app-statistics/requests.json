@@ -44,7 +44,7 @@
   },
   {
    "file": "src/app/charts.js",
-   "sha256": "a1594cb551d3e622325af7b02e1d24f801938bb7dc4e8ae2478688066845548c"
+   "sha256": "d44dec5ab35c6c1d7e37dbcec849824c864e794fbf90665c7c23bfdb78a52061"
   },
   {
    "file": "src/app/libraries.js",
@@ -52,7 +52,7 @@
   },
   {
    "file": "src/app/page.js",
-   "sha256": "fd77723f5f15d776867ff85c1d93db14e367be8b6bde262a984d2fd72913c1f0"
+   "sha256": "11c02c2cc67702ba1cb6f5e6858768cb42e5852596606002cda6b0f8cd93f8ef"
   },
   {
    "file": "site/vendor/bio.viz/bio.viz.js",

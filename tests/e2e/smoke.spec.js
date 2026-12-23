@@ -45,6 +45,10 @@ test.describe('the built site', () => {
       'href',
       'https://github.com/jwildfire/study.viz'
     );
+    // The header ends with a GitHub icon that opens the same repository (#68).
+    const repo = page.locator('.sva-header').getByRole('link', { name: 'GitHub repository' });
+    await expect(repo).toBeVisible();
+    await expect(repo).toHaveAttribute('href', 'https://github.com/jwildfire/study.viz');
     const download = page.locator('.sva-links a[data-link="download"]');
     await expect(download).toHaveAttribute('href', './study.viz-app.html');
     const response = await page.request.get('/_site/study.viz-app.html');
@@ -134,5 +138,36 @@ test.describe('the built site', () => {
     await page.locator('.sva-item[data-view="data"]').click();
     await expect(view.locator('[data-view="tables"]')).toHaveAttribute('aria-selected', 'true');
     expect(errors).toEqual([]);
+  });
+
+  test('APP-PAGE-051, APP-PAGE-052: the built root page and the single file carry the link-share tags with the picture’s full address, and the picture is served from the site’s root as a 1,200 by 630 PNG (#70)', async ({
+    page
+  }) => {
+    const image = 'https://jwildfire.github.io/study.viz/share.png';
+    for (const [address, url] of [
+      ['/_site/', 'https://jwildfire.github.io/study.viz/'],
+      ['/_site/study.viz-app.html', 'https://jwildfire.github.io/study.viz/study.viz-app.html']
+    ]) {
+      await page.goto(address);
+      const meta = (key) =>
+        page
+          .locator(`head meta[property="${key}"], head meta[name="${key}"]`)
+          .getAttribute('content');
+      expect(await meta('og:type')).toBe('website');
+      expect(await meta('og:site_name')).toBe('study.viz');
+      expect(await meta('og:url')).toBe(url);
+      expect(await meta('og:image')).toBe(image);
+      expect(await meta('og:image:width')).toBe('1200');
+      expect(await meta('og:image:height')).toBe('630');
+      expect(await meta('twitter:card')).toBe('summary_large_image');
+      for (const key of ['description', 'og:title', 'og:description', 'og:image:alt']) {
+        expect((await meta(key)) || '').not.toBe('');
+      }
+    }
+    const response = await page.request.get('/_site/share.png');
+    expect(response.status()).toBe(200);
+    const bytes = await response.body();
+    expect(bytes.subarray(1, 4).toString('latin1')).toBe('PNG');
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
   });
 });

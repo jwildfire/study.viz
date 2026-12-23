@@ -7,13 +7,13 @@ libraries beside them. Files are read in the browser and never uploaded.
 
 It began as the demo app inside safety.viz. The app was copied out of safety.viz at one
 commit, with a record of that commit and a checksum for every file, so that safety.viz
-keeps the charts and study.viz keeps the app that hosts them. No chart's source is here:
+keeps the charts and study.viz keeps the app that hosts them. Since safety.viz v1.14.0
+the app lives only here, and its files are study.viz's own. No chart's source is here:
 the charts arrive as safety.viz's built bundle, copied byte for byte.
 
 The app is named study.viz from its first commit here: its header, its page titles, the
 files it writes and its GitHub link say study.viz. safety.viz is named where the chart
-library or its site is meant. Every line of the app that differs from safety.viz's is
-listed, with its reason, in `scripts/copied-lib.mjs`.
+library or its site is meant.
 
 ## Status
 

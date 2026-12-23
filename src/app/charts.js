@@ -205,10 +205,59 @@ export function chartSettings(module, mappings, manifest) {
 }
 
 /**
+ * safety.viz's charts that count their participants from the adverse event
+ * rows they are handed, and read a row with no event as a participant who had
+ * none (AE-DATA-001).
+ */
+const COUNTS_FROM_EVENTS = ['ae-explorer', 'ae-timelines'];
+
+/**
+ * The adverse event rows, with one blank row added for each participant of the
+ * subject-level file who has no row among them. An adverse events file made as
+ * ADaM is has a row per event and nothing for a participant without one, so a
+ * chart that counts participants from its rows would leave those out and put
+ * its rates too high.
+ *
+ * An added row carries the participant under the events' column name and the
+ * subject-level value of every other column the two files share by name (the
+ * arm, for one); every other column is blank. The loaded rows are not changed:
+ * when rows are added the chart is handed a new list. Nothing is added, and the
+ * file's own rows are handed over, when there is no subject-level file, when
+ * either file's participant column is unmapped, when the events file has no
+ * row, or when every participant already has one.
+ * @private
+ */
+function withEventFree(events, subject, mappings) {
+  const eventId = mapped(mappings, 'ae', 'USUBJID');
+  const populationId = subject && mapped(mappings, 'subject', 'USUBJID');
+  if (!eventId || !populationId || !events.rows.length) return events.rows;
+
+  const seen = new Set(events.rows.map((row) => row[eventId]));
+  const columns = Object.keys(events.rows[0]);
+  const shared = columns.filter(
+    (column) => column !== eventId && has(subject.rows[0] || {}, column)
+  );
+  const added = [];
+  for (const person of subject.rows) {
+    const id = person[populationId];
+    if (id == null || id === '' || seen.has(id)) continue;
+    seen.add(id);
+    const row = Object.fromEntries(columns.map((column) => [column, '']));
+    for (const column of shared) row[column] = person[column];
+    row[eventId] = id;
+    added.push(row);
+  }
+  return added.length ? events.rows.concat(added) : events.rows;
+}
+
+/**
  * The data to hand one chart's `init`. A chart whose entry names its tables
  * (manifest format 2, #181) takes an object of them, each the rows of its
  * domain's file as loaded; an optional table with no file is left out. Most
- * other charts take the rows of the one domain they read. safety.viz's
+ * other charts take the rows of the one domain they read. safety.viz's two
+ * charts that count their participants from the adverse event rows take those
+ * rows with a blank one added for each participant the subject-level file has
+ * and the events do not (see withEventFree). safety.viz's
  * time-to-event explorer takes two tables: the adverse
  * events without the all-blank placeholder rows that stand for event-free
  * participants, and the subject-level table as its population — with the
@@ -229,6 +278,9 @@ export function chartData(module, files, mappings, manifest) {
       if (files[table.domain]) tables[name] = files[table.domain].rows;
     }
     return tables;
+  }
+  if (isOwn(entry) && COUNTS_FROM_EVENTS.includes(module)) {
+    return withEventFree(files.ae, files.subject, mappings);
   }
   if (!isOwn(entry) || module !== 'time-to-event') return files[entry.domains[0]].rows;
 

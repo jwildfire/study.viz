@@ -194,12 +194,12 @@ describe('the RBQM tab: what it says', () => {
 
   it('APP-RBQM-020: once R has answered the tab says in one line how many metrics ran, on what and how long R took; the snapshot’s date is the reader’s own day (#235, #280)', () => {
     expect(outcomeSaid(whole, { files: 9, seconds: 4.6 })).toEqual({
-      ran: 'R ran 8 of 8 metrics on the 9 loaded files in 4.6 seconds.',
-      rest: 'To use other files, '
+      ran: 'R ran 8 of 12 metrics on the 9 loaded files in 4.6 seconds.',
+      rest: 'The other 4 need data it does not have: '
     });
     expect(outcomeSaid(answerFor('two-files'), { files: 2, seconds: 1 })).toEqual({
-      ran: 'R ran 2 of 8 metrics on the 2 loaded files in 1 second.',
-      rest: 'The other 6 need data it does not have: '
+      ran: 'R ran 2 of 12 metrics on the 2 loaded files in 1 second.',
+      rest: 'The other 10 need data it does not have: '
     });
     expect(isoDay(new Date(2026, 9, 7, 23, 59))).toBe('2026-10-07');
     expect(isoDay(new Date(2027, 0, 3, 0, 0))).toBe('2027-01-03');
@@ -278,12 +278,12 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
     expect(ranOnSaid(0, ['adsl.csv'], null)).toBe('the loaded study’s adsl.csv');
 
     expect(outcomeSaid(whole, { files: 9, seconds: 4.6 })).toEqual({
-      ran: 'R ran 8 of 8 metrics on the 9 loaded files in 4.6 seconds.',
-      rest: 'To use other files, '
+      ran: 'R ran 8 of 12 metrics on the 9 loaded files in 4.6 seconds.',
+      rest: 'The other 4 need data it does not have: '
     });
     expect(outcomeSaid(answerFor('no-labs'), { files: 8, seconds: 1 })).toEqual({
-      ran: 'R ran 7 of 8 metrics on the 8 loaded files in 1 second.',
-      rest: 'The other 1 needs data it does not have: '
+      ran: 'R ran 7 of 12 metrics on the 8 loaded files in 1 second.',
+      rest: 'The other 5 need data it does not have: '
     });
     expect(
       outcomeSaid(answerFor('two-files'), {
@@ -293,8 +293,8 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
         name: 'Pilot study'
       })
     ).toEqual({
-      ran: 'R ran 2 of 8 metrics on the Pilot study in 3.1 seconds.',
-      rest: 'The other 6 need data it does not have: '
+      ran: 'R ran 2 of 12 metrics on the Pilot study in 3.1 seconds.',
+      rest: 'The other 10 need data it does not have: '
     });
     // It is one line: the versions, the date and how long since the press are in Run details.
     const line = outcomeSaid(whole, {
@@ -323,7 +323,7 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
     const { versions } = whole;
     expect(runDetails(whole, run, RBQM_DOWNLOADS)).toEqual({
       text: [
-        'It ran 8 of 8 metrics on the 9 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
+        'It ran 8 of 12 metrics on the 9 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
       ],
       columns: [
         [
@@ -342,7 +342,15 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
         ],
         [
           { title: 'What R was handed', items: ['The 9 loaded gsm raw files, each as it is.'] },
-          { title: 'Did not run', items: ['Nothing: all 8 ran.'] }
+          {
+            title: 'Did not run',
+            items: [
+              'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+              'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+              'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+              'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
+            ]
+          }
         ],
         [
           {
@@ -373,7 +381,7 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
         RBQM_DOWNLOADS
       ).text
     ).toEqual([
-      'It ran 2 of 8 metrics on the Pilot study. About 55 MB was downloaded, once; the study’s data stays here.'
+      'It ran 2 of 12 metrics on the Pilot study. About 55 MB was downloaded, once; the study’s data stays here.'
     ]);
     expect(runDetails(whole, { ...run, sinceStart: 1 }, RBQM_DOWNLOADS).columns[0][0].text).toEqual(
       ['1 second from the press to the charts.']
@@ -399,7 +407,7 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
       RBQM_DOWNLOADS
     );
     expect(later.text).toEqual([
-      'It ran 2 of 8 metrics on the 2 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
+      'It ran 2 of 12 metrics on the 2 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
     ]);
     const [[steps], middle, [versions, warnings]] = later.columns;
     expect(steps).toEqual({
@@ -416,7 +424,7 @@ describe('the RBQM tab: the steps of a run and what is said of it', () => {
     expect(middle[1].items).toEqual(
       said.status.filter((line) => line.state !== 'ran').map((line) => line.message)
     );
-    expect(middle[1].items).toHaveLength(6);
+    expect(middle[1].items).toHaveLength(10);
     expect(said.notes).toHaveLength(1);
     expect(said.groups.state).not.toBe('ran');
     expect(middle[2].items).toEqual([
@@ -473,10 +481,27 @@ describe('the RBQM tab: what gsm.viz is handed', () => {
       'LB',
       'SDSC',
       'TDSC',
+      'QRY',
+      'OQRY',
+      'ODAT',
+      'CDAT',
       'SF'
     ]);
-    expect(metrics.every((metric) => metric.ran && metric.message === '')).toBe(true);
-    for (const metric of metrics) {
+    // The demo study has no queries, data entry or data changes: the four metrics
+    // that need them did not run, and R's tables hold no row of them.
+    expect(metrics.filter((metric) => !metric.ran).map((metric) => metric.id)).toEqual([
+      'kri0008',
+      'kri0009',
+      'kri0010',
+      'kri0011'
+    ]);
+    expect(metrics.filter((metric) => !metric.ran).every((metric) => metric.message !== '')).toBe(
+      true
+    );
+    const ran = metrics.filter((metric) => metric.ran);
+    expect(ran).toHaveLength(8);
+    expect(ran.every((metric) => metric.message === '')).toBe(true);
+    for (const metric of ran) {
       const row = whole.Metrics.find((candidate) => candidate.ID === metric.id);
       expect(metric.metricId).toBe(row.MetricID);
       expect(metric.name).toBe(row.Metric);
@@ -497,13 +522,49 @@ describe('the RBQM tab: what gsm.viz is handed', () => {
         abbreviation: 'LB',
         ran: false,
         message: 'Grade 3+ Lab Abnormality Rate needs Raw_LB.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0008',
+        metricId: null,
+        name: 'Query Rate',
+        abbreviation: 'QRY',
+        ran: false,
+        message: 'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.'
+      },
+      {
+        id: 'kri0009',
+        metricId: null,
+        name: 'Delayed Query Resolution Rate',
+        abbreviation: 'OQRY',
+        ran: false,
+        message: 'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0010',
+        metricId: null,
+        name: 'Delayed Data Entry Rate',
+        abbreviation: 'ODAT',
+        ran: false,
+        message: 'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.'
+      },
+      {
+        id: 'kri0011',
+        metricId: null,
+        name: 'Data Change Rate',
+        abbreviation: 'CDAT',
+        ran: false,
+        message: 'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
       }
     ]);
     expect(metrics.filter((metric) => metric.ran)).toHaveLength(7);
     const column = metricList(answerFor('no-column')).filter((metric) => !metric.ran);
     expect(column.map((metric) => metric.message)).toEqual([
       'Adverse Event Rate needs the column aeser, which Raw_AE.csv does not have.',
-      'Serious Adverse Event Rate needs the column aeser, which Raw_AE.csv does not have.'
+      'Serious Adverse Event Rate needs the column aeser, which Raw_AE.csv does not have.',
+      'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+      'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+      'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+      'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
     ]);
     expect(metricInputs(answerFor('no-labs'), 'Analysis_kri0005')).toBeNull();
     expect(metricList(null)).toEqual([]);
@@ -526,7 +587,10 @@ describe('the RBQM tab: what gsm.viz is handed', () => {
 
   it('APP-RBQM-020: a metric’s scatter plot and bar chart are handed its own Results rows, its row of the Metrics table, R’s Bounds rows for it and its thresholds as the numbers R parsed (#235)', () => {
     const before = JSON.stringify(whole);
-    for (const { metricId } of metricList(whole)) {
+    // Only a metric that ran has rows to draw; one that did not is APP-RBQM-022's.
+    const ran = metricList(whole).filter((metric) => metric.ran);
+    expect(ran).toHaveLength(8);
+    for (const { metricId } of ran) {
       const inputs = metricInputs(whole, metricId);
       expect(inputs.results).toEqual(whole.Results.filter((row) => row.MetricID === metricId));
       expect(inputs.results.length).toBeGreaterThan(100);

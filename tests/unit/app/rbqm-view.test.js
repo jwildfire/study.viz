@@ -130,7 +130,31 @@ function mount({
 }
 
 const RUN_OK = { rbqm_run: () => ({ status: 'ok', value: whole, form: 'browser' }) };
-const ABBREVIATIONS = ['AE', 'SAE', 'PD', 'IPD', 'LB', 'SDSC', 'TDSC', 'SF'];
+const ABBREVIATIONS = [
+  'AE',
+  'SAE',
+  'PD',
+  'IPD',
+  'LB',
+  'SDSC',
+  'TDSC',
+  'QRY',
+  'OQRY',
+  'ODAT',
+  'CDAT',
+  'SF'
+];
+// The four data quality metrics (kri0008 to kri0011) need queries, data entry and
+// data changes, which no demo study has: on the RBQM study they cannot run, and the
+// other eight are marked as the run has them.
+const withDataQuality = (state) => [...Array(7).fill(state), ...Array(4).fill('cannot'), state];
+// R's sentence for each of them, in the order of the metrics.
+const DATA_QUALITY_NEEDS = [
+  'Query Rate needs Raw_QUERY.csv and Raw_DATACHG.csv, which are not loaded.',
+  'Delayed Query Resolution Rate needs Raw_QUERY.csv, which is not loaded.',
+  'Delayed Data Entry Rate needs Raw_DATAENT.csv, which is not loaded.',
+  'Data Change Rate needs Raw_DATACHG.csv, which is not loaded.'
+];
 const NEED =
   'The site metrics cannot be worked out without R. Start R to run them: about 55 MB, ' +
   'downloaded once. The study’s data stays in this browser.';
@@ -349,7 +373,7 @@ describe('the RBQM tab on the page', () => {
     expect($('.sva-rbqm-status').textContent).toBe(NEED);
     expect($('.sva-rbqm-status').getAttribute('role')).toBe('status');
     expect($('.sva-rbqm-supports').textContent).toBe(
-      'The loaded files support 8 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 8 of 12 metrics. Change the data on the Overview tab.'
     );
     expect($('.sva-rbqm-placeholder').textContent).toBe(
       'Risk-based quality monitoring: gsm’s metrics for every site of the loaded study, worked out by R in this browser. The site overview and each metric’s two charts appear here, usually 20 to 45 seconds after Start R the first time.'
@@ -446,13 +470,13 @@ describe('the RBQM tab on the page', () => {
     await connection.letGo();
     expect(view.state().phase).toBe('done');
     expect($('.sva-rbqm-status').textContent).toBe(
-      'R ran 8 of 8 metrics on the 9 loaded files in 4.6 seconds. To use other files, change the data on the Overview tab. Run details'
+      'R ran 8 of 12 metrics on the 9 loaded files in 4.6 seconds. The other 4 need data it does not have: change the data on the Overview tab. Run details'
     );
     // How long it was from the press, and the snapshot's date, are in Run details.
     $('.sva-rbqm-details').click();
     expect(inPanel('Steps').text).toEqual(['12 seconds from the press to the charts.']);
     expect(inPanel('Versions').rows.at(-1)).toEqual(['Snapshot', '2026-10-07']);
-    expect(tabCount()).toBe('8 of 8');
+    expect(tabCount()).toBe('8 of 12');
     expect(control().dataset.phase).toBe('ready');
     expect(calls.map((call) => call.name)).toEqual(['groupOverview']);
   });
@@ -477,7 +501,7 @@ describe('the RBQM tab on the page', () => {
       expect($('.sva-rbqm-overview .sva-problem').textContent).toBe(
         'The charts are not drawn: ./gsm.viz.js did not load on this page.'
       );
-      expect($('.sva-rbqm-outcome').textContent).toMatch(/^R ran 8 of 8 metrics /);
+      expect($('.sva-rbqm-outcome').textContent).toMatch(/^R ran 8 of 12 metrics /);
       // Opened again, it asks again; this time the script loads and defines the charts.
       app.select('rbqm');
       expect(asked()).toHaveLength(3);
@@ -606,9 +630,9 @@ describe('the RBQM tab on the page', () => {
     });
     expect(overview.rest[2]).toEqual(whole.Groups);
     expect(overview.rest[3]).toEqual(whole.Metrics);
-    // The eight metrics, by abbreviation, each an item of the row; all ran.
+    // The twelve metrics, by abbreviation, each an item of the row; the eight the study has data for ran.
     expect(metricItems().map((node) => [node.textContent, node.dataset.state])).toEqual(
-      ABBREVIATIONS.map((name) => [name, 'ran'])
+      ABBREVIATIONS.map((name, index) => [name, withDataQuality('ran')[index]])
     );
     // A metric's page: its two charts.
     item('kri0001').click();
@@ -654,9 +678,9 @@ describe('the RBQM tab on the page', () => {
     app.select('rbqm');
     $('.sva-rbqm-start').click();
     for (let step = 0; step < 3; step += 1) await r.made[0].letGo();
-    expect(tabCount()).toBe('7 of 8');
+    expect(tabCount()).toBe('7 of 12');
     expect($('.sva-rbqm-status').textContent).toBe(
-      'R ran 7 of 8 metrics on the 8 loaded files in 0 seconds. The other 1 needs data it does not have: change the data on the Overview tab. Run details'
+      'R ran 7 of 12 metrics on the 8 loaded files in 0 seconds. The other 5 need data it does not have: change the data on the Overview tab. Run details'
     );
     const why = 'Grade 3+ Lab Abnormality Rate needs Raw_LB.csv, which is not loaded.';
     const lab = item('kri0005');
@@ -687,7 +711,7 @@ describe('the RBQM tab on the page', () => {
     expect($$('.sva-view canvas')).toHaveLength(0);
     // Nothing was drawn for it: the metric has no chart.
     expect(calls.slice(drawnBefore)).toEqual([]);
-    expect($$('.sva-view-item[data-state="cannot"]')).toHaveLength(1);
+    expect($$('.sva-view-item[data-state="cannot"]')).toHaveLength(5);
     expect($$('.sva-view-item[data-state="ran"]')).toHaveLength(7);
   });
 
@@ -737,7 +761,7 @@ describe('the RBQM tab on the page', () => {
     expect(panel()).toBeNull();
     expect(tabCount()).toBe('no R');
     // No metric is marked as running any more.
-    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(8).fill('todo'));
+    expect(metricItems().map((node) => node.dataset.state)).toEqual(withDataQuality('todo'));
     $('.sva-rbqm-start').click();
     expect(r.createConnection).toHaveBeenCalledTimes(2);
     for (let step = 0; step < 3; step += 1) await r.made[1].letGo();
@@ -843,9 +867,9 @@ describe('the RBQM tab on the page', () => {
     ]);
     expect(Object.keys(connection.runs.at(-1).request.files)).toHaveLength(8);
     expect(view.state().phase).toBe('done');
-    expect(tabCount()).toBe('7 of 8');
+    expect(tabCount()).toBe('7 of 12');
     expect($('.sva-rbqm-status').textContent).toMatch(
-      /^R ran 7 of 8 metrics on the 8 loaded files in /
+      /^R ran 7 of 12 metrics on the 8 loaded files in /
     );
   });
 
@@ -864,7 +888,7 @@ describe('the RBQM tab on the page', () => {
     $('.sva-rbqm-start').click();
     const [connection] = r.made;
     for (let step = 0; step < 3; step += 1) await connection.letGo();
-    expect(tabCount()).toBe('8 of 8');
+    expect(tabCount()).toBe('8 of 12');
     // Another study: what is loaded is cleared, and eight of the files loaded.
     app.reset();
     app.loadRaw(STUDY.filter((file) => file.name !== 'Raw_LB.csv'));
@@ -884,9 +908,9 @@ describe('the RBQM tab on the page', () => {
     ]);
     expect(Object.keys(connection.runs.at(-1).request.files)).toHaveLength(8);
     expect(connection.runs.at(-1).request.args.data).toBe('/rbqm/runs/2');
-    expect(tabCount()).toBe('7 of 8');
+    expect(tabCount()).toBe('7 of 12');
     expect($('.sva-rbqm-status').textContent).toMatch(
-      /^R ran 7 of 8 metrics on the 8 loaded files in /
+      /^R ran 7 of 12 metrics on the 8 loaded files in /
     );
     expect(item('kri0005').dataset.state).toBe('cannot');
     // A later run says how long it took, not how long since R was started.
@@ -931,10 +955,10 @@ describe('the RBQM tab on the page', () => {
     const problem = 'The charts are not drawn: this page serves no gsm.viz.';
     expect($('.sva-rbqm-overview .sva-problem').textContent).toBe(problem);
     expect($('.sva-rbqm-outcome').textContent).toMatch(
-      /^R ran 8 of 8 metrics on the 9 loaded files /
+      /^R ran 8 of 12 metrics on the 9 loaded files /
     );
     expect(metricItems().map((node) => [node.textContent, node.dataset.state])).toEqual(
-      ABBREVIATIONS.map((name) => [name, 'ran'])
+      ABBREVIATIONS.map((name, index) => [name, withDataQuality('ran')[index]])
     );
     expect($('.sva-rbqm-table')).toBeNull();
     expect($$('.sva-view canvas')).toHaveLength(0);
@@ -1035,12 +1059,22 @@ describe('the RBQM tab: a reader’s own raw files', () => {
     expect($('.sva-view input[type="file"]')).toBeNull();
     app.select('data');
     app.loadRaw(STUDY);
-    expect(card().say).toBe('This data supports 8 of 8 metrics.');
+    expect(card().say).toBe('This data supports 8 of 12 metrics.');
     expect(card().items).toEqual(
-      whole.status.map((line) => [line.id, 'todo', `${line.metric}: not started`])
+      whole.status.map((line) => [
+        line.id,
+        line.state === 'ran' ? 'todo' : 'cannot',
+        line.state === 'ran'
+          ? `${line.metric}: not started`
+          : `${line.metric}: cannot run: missing data. ${line.message}`
+      ])
     );
-    expect(card().key).toEqual(['not started']);
-    expect(card().why).toBeNull();
+    expect(card().key).toEqual(['not started', 'cannot run: missing data']);
+    expect(card().why).toEqual({
+      title: 'Why 4 cannot run',
+      open: false,
+      items: DATA_QUALITY_NEEDS
+    });
     expect(card().lines).toEqual([]);
     expect($$('.sva-file.sva-raw .sva-tag').map((tag) => [tag.textContent, tag.title])).toEqual(
       STUDY.map((file) => {
@@ -1087,7 +1121,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
       'Raw_LB.json is not a CSV file: the RBQM tab reads gsm’s raw files as CSV.',
       'deviations.json is not a CSV file: the RBQM tab reads gsm’s raw files as CSV.'
     ]);
-    expect(card().say).toBe('This data supports 2 of 8 metrics.');
+    expect(card().say).toBe('This data supports 2 of 12 metrics.');
     // Choosing files is the same reading: the button opens the browser's own chooser.
     const input = $('.sva-file-input');
     const opened = vi.spyOn(input, 'click').mockImplementation(() => {});
@@ -1101,7 +1135,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
       'Raw_AE.csv',
       'Raw_PD.csv'
     ]);
-    expect(card().say).toBe('This data supports 4 of 8 metrics.');
+    expect(card().say).toBe('This data supports 4 of 12 metrics.');
   });
 
   it('APP-RBQM-085: a simulated study’s raw files that no metric reads, its visits, vital signs and ECGs, are not called "not recognised": each card says the file is read by no metric, and why; they are kept, they are not handed to R, and what the files support is what it was without them (#427)', async () => {
@@ -1143,7 +1177,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
     expect(document.body.textContent).not.toContain('not recognised');
     expect(tags['Raw_AE.csv'][0]).toBe('gsm raw file: Raw_AE, by its name');
     // What the files support is what the nine support.
-    expect(before).toBe('This data supports 8 of 8 metrics.');
+    expect(before).toBe('This data supports 8 of 12 metrics.');
     expect(supports()).toBe(before);
     // R is handed the nine files of the raw domains the metrics read, and none of the three.
     app.select('rbqm');
@@ -1174,7 +1208,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
     ]);
     const said = partial['two-files'].status;
     const not = said.filter((line) => line.state !== 'ran');
-    expect(card().say).toBe('This data supports 2 of 8 metrics.');
+    expect(card().say).toBe('This data supports 2 of 12 metrics.');
     expect(card().items).toEqual(
       said.map((line) => [
         line.id,
@@ -1187,13 +1221,13 @@ describe('the RBQM tab: a reader’s own raw files', () => {
     expect(card().key).toEqual(['not started', 'cannot run: missing data']);
     // R's sentences, behind their title: the reader chose these files.
     expect(card().why).toEqual({
-      title: 'Why 6 cannot run',
+      title: 'Why 10 cannot run',
       open: false,
       items: [...not.map((line) => line.message), partial['two-files'].groups.message]
     });
     app.select('rbqm');
     expect($('.sva-rbqm-supports').textContent).toBe(
-      'The loaded files support 2 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 2 of 12 metrics. Change the data on the Overview tab.'
     );
     // The row says the same of each metric before R has run.
     expect(
@@ -1216,7 +1250,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
       '/rbqm/runs/1/Raw_AE.csv': events.text
     });
     expect($('.sva-rbqm-status').textContent).toMatch(
-      /^R ran 2 of 8 metrics on the 2 loaded files/
+      /^R ran 2 of 12 metrics on the 2 loaded files/
     );
     // R has answered: the metrics say what R said.
     expect(
@@ -1251,7 +1285,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
     expect($('.sva-rbqm-supports')).toBeNull();
     expect($('.sva-rbqm-start').disabled).toBe(true);
     app.select('data');
-    expect(card().say).toBe('This data supports 0 of 8 metrics.');
+    expect(card().say).toBe('This data supports 0 of 12 metrics.');
     expect(r.createConnection).not.toHaveBeenCalled();
   });
 
@@ -1272,7 +1306,7 @@ describe('the RBQM tab: a reader’s own raw files', () => {
     const tag = $('.sva-file.sva-raw[data-raw="Raw_AE.csv"] .sva-tag');
     expect(tag.textContent).toBe('gsm raw file: Raw_AE, by its name');
     expect(tag.title).toBe('Raw_AE.csv is Raw_AE, by its name. It lacks the column aeser.');
-    expect(card().say).toBe('This data supports 0 of 8 metrics.');
+    expect(card().say).toBe('This data supports 0 of 12 metrics.');
     expect(card().why.items[0]).toBe(
       'Adverse Event Rate needs the column aeser, which Raw_AE.csv does not have.'
     );
@@ -1323,7 +1357,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     const { app, r, $, $$ } = mount();
     app.loadFiles([...PILOT, LABS]);
     const status = pilot.answer.status;
-    expect(card().say).toBe('This data supports 3 of 8 metrics.');
+    expect(card().say).toBe('This data supports 3 of 12 metrics.');
     expect(card().lines).toEqual([
       'adsl.csv, the Subject-level file, gives Raw_SITE, Raw_STUDCOMP, Raw_STUDY and Raw_SUBJ.',
       'adae.csv, the Adverse events file, gives Raw_AE.'
@@ -1344,7 +1378,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     ).toEqual(RBQM_PILOT.metrics);
     // The study runs as it is, so the reasons are said in the open, in R's words.
     expect(card().why).toEqual({
-      title: 'Why 5 cannot run',
+      title: 'Why 9 cannot run',
       open: true,
       items: status.filter((line) => line.state !== 'ran').map((line) => line.message)
     });
@@ -1356,7 +1390,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     app.select('rbqm');
     expect($('.sva-rbqm-status').textContent).toBe(NEED);
     expect($('.sva-rbqm-supports').textContent).toBe(
-      'The loaded study supports 3 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded study supports 3 of 12 metrics. Change the data on the Overview tab.'
     );
     expect($('.sva-rbqm-start').disabled).toBe(false);
     expect(r.createConnection).not.toHaveBeenCalled();
@@ -1392,9 +1426,9 @@ describe('the RBQM tab: the study the other charts use', () => {
       labels: { Standard_subject: 'adsl.csv', Standard_ae: 'adae.csv' }
     });
     expect($('.sva-rbqm-status').textContent).toMatch(
-      /^R ran 3 of 8 metrics on the loaded study’s adsl\.csv and adae\.csv in /
+      /^R ran 3 of 12 metrics on the loaded study’s adsl\.csv and adae\.csv in /
     );
-    expect(tabCount()).toBe('3 of 8');
+    expect(tabCount()).toBe('3 of 12');
     expect(
       metricItems().map((node) => [node.dataset.item, node.dataset.state, node.title])
     ).toEqual(
@@ -1446,7 +1480,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     app.select('rbqm');
     // Before R: a demo study is a study, and a reader's own files are files.
     expect($('.sva-rbqm-supports').textContent).toBe(
-      'The loaded study supports 3 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded study supports 3 of 12 metrics. Change the data on the Overview tab.'
     );
     $('.sva-rbqm-start').click();
     const [connection] = r.made;
@@ -1454,7 +1488,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     const line = $('p.sva-rbqm-outcome.sva-rbqm-status');
     expect(line.getAttribute('role')).toBe('status');
     expect(line.textContent).toBe(
-      'R ran 3 of 8 metrics on the Pilot study in 2.5 seconds. The other 5 need data it does not have: change the data on the Overview tab. Run details'
+      'R ran 3 of 12 metrics on the Pilot study in 2.5 seconds. The other 9 need data it does not have: change the data on the Overview tab. Run details'
     );
     // The two things a reader can do about it are a link and a button in the line.
     expect([...line.querySelectorAll('button')].map((node) => [node.className, node.type])).toEqual(
@@ -1467,7 +1501,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     expect(line.textContent).not.toMatch(/gsm\.|snapshot|2026|webR/i);
     $('.sva-rbqm-details').click();
     expect(panel().querySelector(':scope > .sva-r-text').textContent).toBe(
-      'It ran 3 of 8 metrics on the Pilot study. About 55 MB was downloaded, once; the study’s data stays here.'
+      'It ran 3 of 12 metrics on the Pilot study. About 55 MB was downloaded, once; the study’s data stays here.'
     );
     expect(inPanel('Steps').steps.at(-1)).toEqual(['Ran the workflows', '2.5 s']);
   });
@@ -1480,7 +1514,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     $('.sva-rbqm-start').click();
     const [connection] = r.made;
     for (let step = 0; step < 3; step += 1) await connection.letGo();
-    expect(tabCount()).toBe('3 of 8');
+    expect(tabCount()).toBe('3 of 12');
     // The reader clears the site's row of the mapping table.
     app.select('data');
     app.setColumn('subject', 'SITEID', null);
@@ -1499,25 +1533,25 @@ describe('the RBQM tab: the study the other charts use', () => {
     expect(request.files['/rbqm/runs/2/Standard_subject.csv'].split('\n')[0]).toBe(
       'USUBJID,EOSSTT,EOSDY'
     );
-    expect(tabCount()).toBe('0 of 8');
+    expect(tabCount()).toBe('0 of 12');
     expect(item('kri0001').title).toBe(
       'Adverse Event Rate needs the column SITEID, which no column of adsl.csv is mapped to.'
     );
     expect(item('kri0001').getAttribute('aria-label')).toBe('Adverse Event Rate: did not run');
-    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(8).fill('cannot'));
+    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(12).fill('cannot'));
     // Mapped again, it is the study it was, and R runs it a third time.
     app.select('data');
     expect(card().lines[0]).toBe(
       'adsl.csv, the Subject-level file, gives Raw_STUDY. It has no column mapped to SITEID, ' +
         'so Raw_SITE, Raw_STUDCOMP and Raw_SUBJ are not made. Map it on the Overview tab.'
     );
-    expect(card().say).toBe('This data supports 0 of 8 metrics.');
+    expect(card().say).toBe('This data supports 0 of 12 metrics.');
     app.setColumn('subject', 'SITEID', 'SITEID');
     app.select('rbqm');
     await settle();
     await connection.letGo();
     expect(connection.runs).toHaveLength(5);
-    expect(tabCount()).toBe('3 of 8');
+    expect(tabCount()).toBe('3 of 12');
   });
 
   it('APP-RBQM-045: a study with no subject-level or adverse events file has nothing for R to run, and the tab says which files the metrics run on; gsm raw files loaded beside a study are used as they are, and the study’s files only for the raw tables that are not loaded, as the Overview tab’s card says (#253, #281)', () => {
@@ -1531,7 +1565,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     app.loadFiles(PILOT);
     app.loadRaw([STUDY.find((file) => file.name === 'Raw_AE.csv')]);
     // The raw file is used as it is, and only the subject-level file stands in for raw tables.
-    expect(card().say).toBe('This data supports 3 of 8 metrics.');
+    expect(card().say).toBe('This data supports 3 of 12 metrics.');
     expect(card().lines).toEqual([
       'adsl.csv, the Subject-level file, gives Raw_SITE, Raw_STUDCOMP, Raw_STUDY and Raw_SUBJ.'
     ]);
@@ -1543,7 +1577,7 @@ describe('the RBQM tab: the study the other charts use', () => {
     app.select('rbqm');
     expect($('.sva-rbqm-status').textContent).toBe(NEED);
     expect($('.sva-rbqm-supports').textContent).toBe(
-      'The loaded files support 3 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 3 of 12 metrics. Change the data on the Overview tab.'
     );
     expect($('.sva-rbqm-start').disabled).toBe(false);
   });
@@ -1574,7 +1608,7 @@ describe('what the review of the v1.10.0 release candidate found (#258)', () => 
       "R warned: 26 cases of NA's in GroupID, cases are removed in output."
     ]);
     // The metrics still ran, and say so.
-    expect(tabCount()).toBe('8 of 8');
+    expect(tabCount()).toBe('8 of 12');
     runAgain();
     await connection.letGo();
     openDetails();
@@ -1589,9 +1623,9 @@ describe('what the review of the v1.10.0 release candidate found (#258)', () => 
     $('.sva-rbqm-start').click();
     const [connection] = r.made;
     for (let step = 0; step < 3; step += 1) await connection.letGo();
-    expect(tabCount()).toBe('8 of 8');
+    expect(tabCount()).toBe('8 of 12');
     app.select('data');
-    expect(tabCount()).toBe('8 of 8');
+    expect(tabCount()).toBe('8 of 12');
     app.reset();
     expect(tabCount()).toBe('not run');
     app.select('rbqm');
@@ -1637,7 +1671,7 @@ describe('what the review of the v1.10.0 release candidate found (#258)', () => 
     await connection.letGo();
     expect(view.state().phase).toBe('done');
     expect($('.sva-rbqm-status').textContent).toMatch(
-      /^R ran 8 of 8 metrics on the 9 loaded files in /
+      /^R ran 8 of 12 metrics on the 9 loaded files in /
     );
     openDetails();
     expect(inPanel('Steps').steps).toEqual([['Ran the workflows', '0 s']]);
@@ -1807,7 +1841,7 @@ describe('what the review of the v1.10.0 release candidate found (#258)', () => 
     const runs = connection.runs.filter((run) => run.name === 'rbqm_run');
     expect(runs.map((run) => Object.keys(run.request.files).length)).toEqual([9, 8]);
     app.select('rbqm');
-    expect(tabCount()).toBe('7 of 8');
+    expect(tabCount()).toBe('7 of 12');
   });
 
   it('APP-RBQM-019: the control counts the seconds while R starts and runs, one count at a time, and stops when the run ends: the tab keeps no clock of its own, and nothing the press set going is left ticking (#258, #280)', async () => {
@@ -2199,10 +2233,12 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
         node.querySelector('svg').getAttribute('aria-hidden')
       ])
     ).toEqual(
-      names.map((name, index) =>
-        RBQM_TAB.metrics[index] === 'kri0005'
+      whole.status.map(({ id, metric: name, state, message }) =>
+        id === 'kri0005'
           ? ['cannot', `${name}: cannot run`, LAB_NEEDS, 'sva-ico sva-ico-cannot', 'true']
-          : ['todo', `${name}: not started`, name, 'sva-ico sva-ico-todo', 'true']
+          : state !== 'ran'
+            ? ['cannot', `${name}: cannot run`, message, 'sva-ico sva-ico-cannot', 'true']
+            : ['todo', `${name}: not started`, name, 'sva-ico sva-ico-todo', 'true']
       )
     );
     expect(metricItems().every((node) => !node.querySelector('.sva-hex'))).toBe(true);
@@ -2210,7 +2246,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
     // With nothing loaded no metric can run, and each says what it needs.
     app.reset();
     app.select('rbqm');
-    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(8).fill('cannot'));
+    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(12).fill('cannot'));
     expect(item('kri0001').title).toBe(
       'Adverse Event Rate needs Raw_AE.csv and Raw_SUBJ.csv, which are not loaded.'
     );
@@ -2223,18 +2259,18 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
 
   it('APP-RBQM-055: while R starts and runs every metric the loaded files support is marked running, and once R has answered each is marked ran or did not run from R’s own answer, in its mark and in its accessible name (#279)', async () => {
     fakeViz();
-    // The files support all eight; R then says one of them did not run.
+    // The files support eight of the twelve; R then says one of those did not run.
     const { app, r, view, $ } = mount({
       answers: { rbqm_run: () => ({ status: 'ok', value: noLabs }) }
     });
     app.loadRaw(STUDY);
     app.select('rbqm');
     const states = () => metricItems().map((node) => node.dataset.state);
-    expect(states()).toEqual(Array(8).fill('todo'));
+    expect(states()).toEqual(withDataQuality('todo'));
     $('.sva-rbqm-start').click();
     const [connection] = r.made;
     const running = () => {
-      expect(states()).toEqual(Array(8).fill('running'));
+      expect(states()).toEqual(withDataQuality('running'));
       expect(item('kri0001').getAttribute('aria-label')).toBe('Adverse Event Rate: running');
       expect(item('kri0001').querySelector('svg').getAttribute('class')).toBe(
         'sva-ico sva-ico-running'
@@ -2263,7 +2299,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
           : [line.id, 'cannot', `${line.metric}: did not run`, 'sva-ico sva-ico-cannot']
       )
     );
-    expect(states().filter((state) => state === 'cannot')).toHaveLength(1);
+    expect(states().filter((state) => state === 'cannot')).toHaveLength(5);
     expect(item('kri0005').title).toBe(LAB_NEEDS);
     expect(item('kri0001').title).toBe('Adverse Event Rate');
     // What the tab holds, for the tests: no metric is chosen in it any more.
@@ -2594,7 +2630,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
     expect(view.state().phase).toBe('done');
     expect($('.sva-rbqm-steps')).toBeNull();
     expect($('.sva-rbqm-table > table')).not.toBeNull();
-    expect(tabCount()).toBe('8 of 8');
+    expect(tabCount()).toBe('8 of 12');
   });
 
   it('APP-RBQM-063: once R has answered the control is a chip, R ready, and its panel opens under the row with Run details in three columns: the steps and what each cost, what R was handed and what did not run, and the versions and R’s warnings; Run again there runs the metrics on the same R, and the steps then say only the last ran again (#280)', async () => {
@@ -2633,7 +2669,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
       'R is running in this browser'
     );
     expect(panel().querySelector(':scope > .sva-r-text').textContent).toBe(
-      'It ran 7 of 8 metrics on the 8 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
+      'It ran 7 of 12 metrics on the 8 loaded files. About 55 MB was downloaded, once; the study’s data stays here.'
     );
     expect(
       $$('.sva-r-cols > .sva-r-col').map((column) =>
@@ -2656,7 +2692,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
     expect(inPanel('What R was handed').items).toEqual([
       'The 8 loaded gsm raw files, each as it is.'
     ]);
-    expect(inPanel('Did not run').items).toEqual([LAB_NEEDS]);
+    expect(inPanel('Did not run').items).toEqual([LAB_NEEDS, ...DATA_QUALITY_NEEDS]);
     expect(inPanel('Versions').rows.map(([term]) => term)).toEqual([
       'R',
       'gsm',
@@ -2667,7 +2703,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
     expect(inPanel('Warnings from R').items).toEqual(['None.']);
     // What the tab keeps of a run, for the control to say.
     expect(view.state().result).toMatchObject({ name: null, used: [], said: [], files: 8 });
-    expect(view.state().result.support.metrics).toHaveLength(8);
+    expect(view.state().result.support.metrics).toHaveLength(12);
 
     // Run again: the same R, one more run, and nothing started.
     const again = $$('.sva-r-panel .sva-r-actions .sva-action');
@@ -2690,12 +2726,12 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
       steps: [['Ran the workflows', '4.6 s']],
       text: [ONLY_LAST]
     });
-    // With every metric run, the panel says so in place of a reason.
+    // With the whole study, only the four metrics it has no data for are listed.
     app.loadRaw(STUDY);
     await settle();
     await connection.letGo();
     openDetails();
-    expect(inPanel('Did not run').items).toEqual(['Nothing: all 8 ran.']);
+    expect(inPanel('Did not run').items).toEqual(DATA_QUALITY_NEEDS);
     expect(inPanel('What R was handed').items).toEqual([
       'The 9 loaded gsm raw files, each as it is.'
     ]);
@@ -2745,7 +2781,7 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
 
   it('APP-RBQM-065: once R is ready, files loaded while the tab is open are run at once with no press: the last study’s table goes, the row, the tab and the control say the metrics are running, and the results and Run details that follow are the new study’s (#280)', async () => {
     const { app, r, view, connection, $ } = await started({ files: noLab, answers: byFiles });
-    expect(tabCount()).toBe('7 of 8');
+    expect(tabCount()).toBe('7 of 12');
     expect(item('kri0005').dataset.state).toBe('cannot');
     // The labs file is loaded while the tab is open.
     app.loadRaw([STUDY.find((file) => file.name === 'Raw_LB.csv')]);
@@ -2760,16 +2796,16 @@ describe('the RBQM tab: a row of its own, one page at a time', () => {
     expect(stepStates()).toEqual(at(5));
     expect(control().dataset.phase).toBe('starting');
     expect($('.sva-r-say').textContent).toBe('5 of 6 · Reading the study');
-    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(8).fill('running'));
+    expect(metricItems().map((node) => node.dataset.state)).toEqual(withDataQuality('running'));
     expect(tabCount()).toBe('running');
     await connection.letGo();
     expect(view.state().phase).toBe('done');
     const runs = connection.runs.filter((run) => run.name === 'rbqm_run');
     expect(runs.map((run) => Object.keys(run.request.files).length)).toEqual([8, 9]);
-    expect(tabCount()).toBe('8 of 8');
-    expect(metricItems().map((node) => node.dataset.state)).toEqual(Array(8).fill('ran'));
+    expect(tabCount()).toBe('8 of 12');
+    expect(metricItems().map((node) => node.dataset.state)).toEqual(withDataQuality('ran'));
     expect($('.sva-rbqm-status').textContent).toMatch(
-      /^R ran 8 of 8 metrics on the 9 loaded files /
+      /^R ran 8 of 12 metrics on the 9 loaded files /
     );
     openDetails();
     expect(inPanel('What R was handed').items).toEqual([
@@ -2995,7 +3031,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
       'Raw_LB.json is not a CSV file: the RBQM tab reads gsm’s raw files as CSV.'
     ]);
     // The raw files are used as they are: what they support is what desktop R ran on the three.
-    expect(card().say).toBe('This data supports 4 of 8 metrics.');
+    expect(card().say).toBe('This data supports 4 of 12 metrics.');
     expect(
       card()
         .items.filter(([, state]) => state === 'todo')
@@ -3019,7 +3055,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     expect(Object.keys(app.state.files).sort()).toEqual(['ae', 'bds', 'eg', 'subject']);
   });
 
-  it('APP-RBQM-076: on three raw files the Overview tab’s card says what desktop R said after running them: four of the eight metrics, and of each other metric and of the Groups table R’s own sentence, behind "Why 4 cannot run"; on the whole RBQM study it says eight of eight and gives no reasons; its button opens the RBQM tab (#281)', () => {
+  it('APP-RBQM-076: on three raw files the Overview tab’s card says what desktop R said after running them: four of the twelve metrics, and of each other metric and of the Groups table R’s own sentence, behind "Why 8 cannot run"; on the whole RBQM study it says eight of twelve and gives R’s sentence for each of the four data quality metrics, behind "Why 4 cannot run"; its button opens the RBQM tab (#281)', () => {
     const { app, r, $ } = mount({ page: { charts: charts() } });
     app.loadFiles(THREE);
     expect($('.sva-support-title').textContent).toBe('RBQM');
@@ -3031,7 +3067,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     ]);
     const not = three.status.filter((line) => line.state !== 'ran');
     expect(card()).toEqual({
-      say: 'This data supports 4 of 8 metrics.',
+      say: 'This data supports 4 of 12 metrics.',
       items: three.status.map((line) => [
         line.id,
         line.state === 'ran' ? 'todo' : 'cannot',
@@ -3041,7 +3077,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
       ]),
       key: ['not started', 'cannot run: missing data'],
       why: {
-        title: 'Why 4 cannot run',
+        title: 'Why 8 cannot run',
         open: false,
         items: [...not.map((line) => line.message), three.groups.message]
       },
@@ -3060,11 +3096,15 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
         expect.stringContaining(line.state === 'ran' ? 'todo' : 'cannot')
       ])
     );
-    // The whole study: nothing cannot run, so there is nothing to explain.
+    // The whole study: only the four metrics it has no data for cannot run, each with R's sentence.
     app.loadFiles(STUDY);
-    expect(card().say).toBe('This data supports 8 of 8 metrics.');
-    expect(card().why).toBeNull();
-    expect(card().key).toEqual(['not started']);
+    expect(card().say).toBe('This data supports 8 of 12 metrics.');
+    expect(card().why).toEqual({
+      title: 'Why 4 cannot run',
+      open: false,
+      items: DATA_QUALITY_NEEDS
+    });
+    expect(card().key).toEqual(['not started', 'cannot run: missing data']);
     expect(card().lines).toEqual([]);
     // The card starts nothing; its one button leads to the tab, where R is started.
     expect(r.createConnection).not.toHaveBeenCalled();
@@ -3074,7 +3114,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     expect(app.state.selected).toBe('rbqm');
     expect(window.location.hash).toBe('#rbqm');
     expect($('.sva-rbqm-supports').textContent).toBe(
-      'The loaded files support 8 of 8 metrics. Change the data on the Overview tab.'
+      'The loaded files support 8 of 12 metrics. Change the data on the Overview tab.'
     );
     expect(r.createConnection).not.toHaveBeenCalled();
   });
@@ -3088,13 +3128,13 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     const [connection] = r.made;
     app.select('data');
     const main = $('.sva-data-main');
-    expect(card().items.map(([, state]) => state)).toEqual(Array(8).fill('running'));
-    expect(card().key).toEqual(['running']);
+    expect(card().items.map(([, state]) => state)).toEqual(withDataQuality('running'));
+    expect(card().key).toEqual(['running', 'cannot run: missing data']);
     expect(card().items[0][2]).toBe('Adverse Event Rate: running');
     for (let turn = 0; turn < 3; turn += 1) await connection.letGo();
-    expect(card().items.map(([, state]) => state)).toEqual(Array(8).fill('ran'));
-    expect(card().key).toEqual(['ran']);
-    expect(card().say).toBe('This data supports 8 of 8 metrics.');
+    expect(card().items.map(([, state]) => state)).toEqual(withDataQuality('ran'));
+    expect(card().key).toEqual(['ran', 'cannot run: missing data']);
+    expect(card().say).toBe('This data supports 8 of 12 metrics.');
     expect($('.sva-data-main')).toBe(main);
     // Other files loaded: what R ran on is no longer what is loaded, and no metric is marked as run.
     app.loadFiles(THREE.slice(0, 1));
@@ -3110,7 +3150,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     expect(step()).toEqual([
       'Open the RBQM tab',
       'current',
-      '4 of 8 metrics supported · 0 of 13 charts ready',
+      '4 of 12 metrics supported · 0 of 13 charts ready',
       ['Open RBQM']
     ]);
     expect($('.sva-step[data-step="open"]').getAttribute('aria-current')).toBe('step');
@@ -3121,7 +3161,7 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     expect(step().slice(0, 3)).toEqual([
       'Open the RBQM tab',
       'current',
-      '8 of 8 metrics supported · 0 of 13 charts ready'
+      '8 of 12 metrics supported · 0 of 13 charts ready'
     ]);
     $('.sva-step[data-step="open"] [data-action="open-view"]').click();
     expect(app.state.selected).toBe('rbqm');
@@ -3131,10 +3171,10 @@ describe('the Overview tab: gsm raw files and the RBQM card', () => {
     app.loadFiles(PILOT);
     const [title, state, status, buttons] = step();
     expect([title, state, buttons]).toEqual(['Open a chart', 'current', ['Open first chart']]);
-    expect(status).toMatch(/^[1-9]\d* of 13 charts ready · 3 of 8 RBQM metrics$/);
+    expect(status).toMatch(/^[1-9]\d* of 13 charts ready · 3 of 12 RBQM metrics$/);
     // Raw files beside it change the count, not where the step leads.
     app.loadFiles(raw('Raw_PD.csv'));
     expect(step()[0]).toBe('Open a chart');
-    expect(step()[2]).toMatch(/^[1-9]\d* of 13 charts ready · 5 of 8 RBQM metrics$/);
+    expect(step()[2]).toMatch(/^[1-9]\d* of 13 charts ready · 5 of 12 RBQM metrics$/);
   });
 });

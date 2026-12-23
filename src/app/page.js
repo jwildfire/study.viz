@@ -431,7 +431,21 @@ export function mountApp(
   );
   // The study chip, between the wordmark and the tabs, on a page that asks for it.
   const chipSlot = el('div', 'sva-chip-slot');
-  bar.append(brand, ...(withPortfolio ? [chipSlot] : []), tabs, appStatus);
+  // The repository's GitHub mark, last in the bar, after the status label (#68). The
+  // footer's link opens in the same tab, so this one does too.
+  const repoLink = el('a', 'sva-repo');
+  repoLink.href = links.github || '';
+  repoLink.title = 'GitHub repository';
+  repoLink.setAttribute('aria-label', 'GitHub repository');
+  repoLink.dataset.repoLink = '';
+  repoLink.append(icon('github'));
+  bar.append(
+    brand,
+    ...(withPortfolio ? [chipSlot] : []),
+    tabs,
+    appStatus,
+    ...(links.github ? [repoLink] : [])
+  );
   const chartRow = el('nav', 'sva-charts');
   chartRow.setAttribute('aria-label', 'Charts');
   // The R control's details open under the row, at its right end (#276).

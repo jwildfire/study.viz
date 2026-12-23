@@ -83,13 +83,16 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 
 .sva-header{position:relative;background:var(--rail);border-bottom:1px solid var(--rule);padding-top:9px}
 .sva-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;padding:.5rem var(--gutter)}
-.sva-brand{display:flex;align-items:center;gap:.5rem;margin-right:.3rem;color:inherit;text-decoration:none}
+.sva-brand{display:flex;align-items:center;gap:.5rem;margin-right:.1rem;color:inherit;text-decoration:none}
 .sva-logo{flex:none;width:1.9rem;height:1.9rem}
 .sva-logo svg{display:block;width:100%;height:100%}
 .sva-wordmark{font-family:var(--serif);font-size:1.65rem;line-height:1;letter-spacing:-.01em;color:var(--ink)}
 .sva-kicker{align-self:flex-end;padding-bottom:.12rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
-.sva-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem}
+.sva-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem}
 .sva-appstatus{margin-left:auto;display:flex;align-items:center}
+.sva-repo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.5rem;height:1.5rem;margin:0 -.2rem 0 -.3rem;border-radius:999px;color:var(--ink);text-decoration:none}
+.sva-repo:hover{background:var(--accent-soft)}
+.sva-repo .sva-ico{width:1.125rem;height:1.125rem}
 .sva-item,.sva-tab{position:relative;display:inline-flex;align-items:center;gap:.45rem;border:1px solid transparent;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:.86rem;line-height:1.2;white-space:nowrap;padding:.36rem .62rem;cursor:pointer}
 .sva-item:hover,.sva-tab:hover{background:var(--accent-soft)}
 .sva-tab[aria-pressed=true],.sva-item[aria-current=page]{background:var(--card);border-color:var(--hue,var(--accent));box-shadow:0 1px 0 var(--rule)}
@@ -278,6 +281,7 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-flag-green{color:#3daf06}.sva-flag-amber{color:#feaa02}.sva-flag-red{color:#ff5859}.sva-flag-none{color:#828282}
 .sva-rbqm-whybox{margin:0}
 .sva-ico{width:.95rem;height:.95rem;flex:none}
+.sva-charts .sva-view-item{padding-left:.45rem;padding-right:.45rem}
 .sva-view-item .sva-ico{width:.92rem;height:.92rem}
 .sva-ico-ran{color:#5f9e45}.sva-ico-cannot,.sva-ico-todo{color:#8b939d}
 .sva-ico-running{color:var(--accent);animation:sva-spin 1.1s linear infinite}

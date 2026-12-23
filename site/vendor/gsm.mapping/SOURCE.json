@@ -67,6 +67,24 @@
       "source": "inst/workflow/1_mappings/COUNTRY.yaml",
       "sha256": "70e4d86db8b9821d36059f5cb4d0035d389645e3a9821b7c323dd8138deacee6",
       "bytes": 635
+    },
+    {
+      "file": "workflow/1_mappings/QUERY.yaml",
+      "source": "inst/workflow/1_mappings/QUERY.yaml",
+      "sha256": "32491e1ed7cd6611d3622b1e4983116f9259b5b14b923aa91c4d8cee2ec7dcd3",
+      "bytes": 806
+    },
+    {
+      "file": "workflow/1_mappings/DATAENT.yaml",
+      "source": "inst/workflow/1_mappings/DATAENT.yaml",
+      "sha256": "66f956a566bc2ada4915ee7ca1b7f2e9231808295d9213dc83ba1492d8d14103",
+      "bytes": 789
+    },
+    {
+      "file": "workflow/1_mappings/DATACHG.yaml",
+      "source": "inst/workflow/1_mappings/DATACHG.yaml",
+      "sha256": "530d0d0df90b30b8a04637d0dbe6b8c7b9a909f76ea62d67016f5cd403323a25",
+      "bytes": 786
     }
   ]
 }

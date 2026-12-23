@@ -75,7 +75,7 @@ const changedLines = (ours, theirs) => {
 };
 
 describe('the copied gsm workflows', () => {
-  it('APP-WF-001: each folder matches its record, which names the package’s repository, its release tag, the full commit and every file’s checksum and size; the files are the ten mapping workflows, the eight metrics with the one R file, and the four reporting tables (#230)', () => {
+  it('APP-WF-001: each folder matches its record, which names the package’s repository, its release tag, the full commit and every file’s checksum and size; the files are the thirteen mapping workflows, the twelve metrics with the one R file, and the four reporting tables (#230)', () => {
     expect(GSM_WORKFLOWS).toEqual([
       GSM_MAPPING_WORKFLOWS,
       GSM_KRI_WORKFLOWS,
@@ -111,13 +111,15 @@ describe('the copied gsm workflows', () => {
     const names = (source, pattern) =>
       source.files.map((entry) => (entry.file.match(pattern) || [])[1]).filter(Boolean);
     expect(names(GSM_MAPPING_WORKFLOWS, /^workflow\/1_mappings\/(\w+)\.yaml$/)).toEqual(
-      'SUBJ AE PD LB STUDCOMP SDRGCOMP SITE STUDY ENROLL COUNTRY'.split(' ')
+      'SUBJ AE PD LB STUDCOMP SDRGCOMP SITE STUDY ENROLL COUNTRY QUERY DATAENT DATACHG'.split(' ')
     );
-    expect(GSM_MAPPING_WORKFLOWS.files).toHaveLength(10);
+    expect(GSM_MAPPING_WORKFLOWS.files).toHaveLength(13);
     expect(names(GSM_KRI_WORKFLOWS, /^workflow\/2_metrics\/(\w+)\.yaml$/)).toEqual(
-      [1, 2, 3, 4, 5, 6, 7, 12].map((number) => `kri${String(number).padStart(4, '0')}`)
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
+        (number) => `kri${String(number).padStart(4, '0')}`
+      )
     );
-    expect(GSM_KRI_WORKFLOWS.files.map((entry) => entry.file).slice(8)).toEqual([
+    expect(GSM_KRI_WORKFLOWS.files.map((entry) => entry.file).slice(12)).toEqual([
       'R/util-Report.R'
     ]);
     expect(names(GSM_REPORTING_WORKFLOWS, /^workflow\/3_reporting\/(\w+)\.yaml$/)).toEqual([
@@ -394,7 +396,7 @@ describe('the copied gsm workflows', () => {
     const made = yaml(GSM_MAPPING_WORKFLOWS).map(
       (entry) => `Mapped_${read(GSM_MAPPING_WORKFLOWS, entry.file).match(/^ {2}ID: (\w+)$/m)[1]}`
     );
-    expect(made).toHaveLength(10);
+    expect(made).toHaveLength(13);
     const wanted = [GSM_MAPPING_WORKFLOWS, GSM_KRI_WORKFLOWS, GSM_REPORTING_WORKFLOWS].flatMap(
       (source) =>
         yaml(source).flatMap((entry) =>

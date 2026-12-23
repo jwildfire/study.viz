@@ -24,7 +24,10 @@ describe('the data sources page, on what comes with study.builder', () => {
     expect(hosted.map((preset) => preset.settings.name)).toEqual([
       'READY-P1',
       'READY-P2',
-      'PILOT-PROTOCOL'
+      'OUTLIERS-P2',
+      'LARGE-P3',
+      'PILOT-PROTOCOL',
+      'PILOT-MONITORING'
     ]);
     for (const preset of hosted) {
       const row = page.split('\n').find((line) => line.startsWith(`| ${preset.settings.name} `));

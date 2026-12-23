@@ -385,6 +385,104 @@ describe('demo app: chart recipes', () => {
     expect(chartSettings('time-to-event', mappings, manifest).id_col).toBe('USUBJID');
   });
 
+  // A study whose adverse events file has a row per event and nothing else, as
+  // study.builder's simulated studies have: two of four participants had none.
+  const eventsOnly = () => ({
+    columns: ['USUBJID', 'ARM', 'AEBODSYS', 'AEDECOD', 'AESEV', 'ASTDY'],
+    rows: [
+      {
+        USUBJID: '01',
+        ARM: 'A',
+        AEBODSYS: 'Cardiac',
+        AEDECOD: 'Palpitations',
+        AESEV: 'MILD',
+        ASTDY: '3'
+      },
+      {
+        USUBJID: '01',
+        ARM: 'A',
+        AEBODSYS: 'Nervous',
+        AEDECOD: 'Headache',
+        AESEV: 'MILD',
+        ASTDY: '9'
+      },
+      {
+        USUBJID: '03',
+        ARM: 'B',
+        AEBODSYS: 'Nervous',
+        AEDECOD: 'Headache',
+        AESEV: 'SEVERE',
+        ASTDY: '5'
+      }
+    ]
+  });
+  const everyone = () => ({
+    columns: ['USUBJID', 'ARM', 'SEX', 'EOSDY'],
+    rows: [
+      { USUBJID: '01', ARM: 'A', SEX: 'F', EOSDY: '90' },
+      { USUBJID: '02', ARM: 'A', SEX: 'M', EOSDY: '90' },
+      { USUBJID: '03', ARM: 'B', SEX: 'F', EOSDY: '90' },
+      { USUBJID: '04', ARM: 'B', SEX: 'M', EOSDY: '90' }
+    ]
+  });
+  const mappingsOf = (ae, subject) => ({
+    ae: buildMapping('ae', ae, manifest),
+    ...(subject ? { subject: buildMapping('subject', subject, manifest) } : {})
+  });
+
+  it.each(['ae-explorer', 'ae-timelines'])(
+    'APP-CHART-013: %s is handed a blank row for each participant the subject-level file has and the events do not, in their group',
+    (module) => {
+      const ae = eventsOnly();
+      const subject = everyone();
+      const data = chartData(module, { ae, subject }, mappingsOf(ae, subject), manifest);
+      expect(data.slice(0, 3)).toEqual(ae.rows);
+      expect(data.slice(3)).toEqual([
+        { USUBJID: '02', ARM: 'A', AEBODSYS: '', AEDECOD: '', AESEV: '', ASTDY: '' },
+        { USUBJID: '04', ARM: 'B', AEBODSYS: '', AEDECOD: '', AESEV: '', ASTDY: '' }
+      ]);
+      // Every participant is counted once, and the loaded rows are not changed.
+      expect(new Set(data.map((row) => row.USUBJID)).size).toBe(4);
+      expect(ae.rows).toHaveLength(3);
+      expect(ae.rows).toEqual(eventsOnly().rows);
+    }
+  );
+
+  it('APP-CHART-013: nothing is added when every participant already has a row, when no subject-level file is loaded, or when the events file has no row', () => {
+    const mappings = demoMappings();
+    // The demo study's file carries its own blank rows.
+    expect(chartData('ae-explorer', files, mappings, manifest)).toBe(files.ae.rows);
+    expect(chartData('ae-timelines', files, mappings, manifest)).toBe(files.ae.rows);
+
+    const ae = eventsOnly();
+    expect(chartData('ae-explorer', { ae }, mappingsOf(ae), manifest)).toBe(ae.rows);
+
+    const none = { columns: eventsOnly().columns, rows: [] };
+    const subject = everyone();
+    expect(chartData('ae-explorer', { ae: none, subject }, mappingsOf(ae, subject), manifest)).toBe(
+      none.rows
+    );
+  });
+
+  it('APP-CHART-013: when the two files name the participant differently, an added row carries the events’ name; a participant listed twice is added once', () => {
+    const ae = eventsOnly();
+    const subject = {
+      columns: ['SUBJID', 'ARM', 'EOSDY'],
+      rows: [
+        { SUBJID: '01', ARM: 'A', EOSDY: '90' },
+        { SUBJID: '02', ARM: 'A', EOSDY: '90' },
+        { SUBJID: '02', ARM: 'A', EOSDY: '90' },
+        { SUBJID: '03', ARM: 'B', EOSDY: '90' }
+      ]
+    };
+    const mappings = mappingsOf(ae, subject);
+    expect(mappings.subject.columns.USUBJID.value).toBe('SUBJID');
+    const data = chartData('ae-explorer', { ae, subject }, mappings, manifest);
+    expect(data.slice(3)).toEqual([
+      { USUBJID: '02', ARM: 'A', AEBODSYS: '', AEDECOD: '', AESEV: '', ASTDY: '' }
+    ]);
+  });
+
   it('APP-CHART-009: twelve charts are destinations; the participant profile is not, nor is a chart outside the standard domains (#150, #165)', () => {
     const destinations = Object.keys(manifest.modules).filter((module) =>
       isDestination(module, manifest)
