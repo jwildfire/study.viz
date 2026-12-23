@@ -294,19 +294,28 @@ test.describe('the built site', () => {
     // An adverse events chart, drawn.
     await open('ae', 'ae-explorer');
     await expect(page.locator('.sva-chart').locator(drawn).first()).toBeVisible();
-    // The time-to-event explorer, drawn from every event row, those before day 1 too.
+    // The time-to-event explorer is handed every event row; it leaves out the
+    // 16 before day 1 itself, and says so on the chart.
     await open('ae', 'time-to-event');
     await expect(page.locator('.sva-chart canvas:visible').first()).toBeVisible();
+    await expect(page.locator('.sva-chart .sv-warning', { hasText: 'unusable event' })).toHaveText(
+      /^16 unusable event rows\. /
+    );
     // The hepatic explorer names the tests it lacks.
     await open('bds', 'hep-explorer');
     await expect(page.locator('.sva-message')).toHaveText('Not mapped yet: ALT, Total bilirubin.');
     await expect(page.locator('.sva-chart')).toHaveCount(0);
-    // A labs chart opens on the first panel the labs table names.
+    // The chart's Measure control, read from the page as a visitor sees it.
+    const measure = page.locator('.sva-chart .sv-control:has(> label:text-is("Measure")) select');
+    // A labs chart opens on the first panel the labs table names, the PK blood sampling panel.
     await open('bds', 'results-over-time');
     await expect(page.locator('.sva-chart canvas:visible').first()).toBeVisible();
-    // The participant profile, opened beside the histogram for a participant whose vitals rows have no range.
+    await expect(measure).toHaveValue(/^Blood sampling for PK: /);
+    // The histogram opens on all measures; the participant profile is opened
+    // beside it for a participant whose vitals rows have no range.
     await open('bds', 'histogram');
     await expect(page.locator('.sva-chart canvas:visible').first()).toBeVisible();
+    await expect(measure.locator('option:checked')).toHaveText('All Measures');
     await page.evaluate(() => {
       const { files } = window.__safetyVizApp.state;
       const id = files.bds.rows.find((one) => one.STNRHI === '').USUBJID;
