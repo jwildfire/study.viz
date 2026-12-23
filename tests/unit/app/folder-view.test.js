@@ -8,7 +8,8 @@ import manifest from '../../../src/data/portfolio.json';
 import { mountApp } from '../../../src/app/page.js';
 import { STUDIES_VIEW_ID } from '../../../src/app/portfolio.js';
 import { FOLDER_STUDIES } from '../../../src/app/studies.js';
-import { makeIndex } from '../../../src/app/folder-study.js';
+import { makeIndex, readFolderStudy } from '../../../src/app/folder-study.js';
+import { folderNamed } from '../../../src/app/folder-view.js';
 
 // The Studies view lists a study read from a folder beside the demo studies,
 // marked "Folder"; opened, it is shown in the tables viewer, its tables
@@ -80,7 +81,7 @@ const until = async (test) => {
 };
 
 describe('a study read from a folder', () => {
-  it('APP-STUDY-017: is listed on the Studies view after the demo studies, marked as read from a folder, and only on a page that asks for it', () => {
+  it('APP-STUDY-017: is listed on the Studies view after the other studies, marked as read from a folder, and only on a page that asks for it', () => {
     mounted({ folders: FOLDERS });
     const list = app.portfolio().studies;
     expect(list.map((study) => [study.id, study.kind])).toEqual([
@@ -210,6 +211,18 @@ describe('a study read from a folder', () => {
       { label: 'Checksums', value: 'Every table matches its index' }
     ]);
     expect(app.downloadName('ADaM_ADSL.csv')).toBe('simulated-ADaM_ADSL.csv');
+  });
+
+  it('APP-STUDY-017: where the browser has no Web Crypto, the study still opens and its Checksums fact says they were not checked', async () => {
+    vi.stubGlobal('crypto', undefined);
+    const read = await readFolderStudy(fixture.source, { fetch: repoFetch });
+    expect(read.checked).toBe(false);
+    const named = folderNamed(FOLDERS[0], read);
+    expect(named.facts.at(-1)).toEqual({
+      label: 'Checksums',
+      value: 'Not checked in this browser'
+    });
+    expect(named.folder.tables).toHaveLength(45);
   });
 
   it('APP-STUDY-017: an open overtaken by another study being chosen says nothing more, and the other study is in use', async () => {

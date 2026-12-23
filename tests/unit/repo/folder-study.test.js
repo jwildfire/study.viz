@@ -152,7 +152,8 @@ describe('the converter', () => {
   it('APP-STUDY-016: writes nothing when any file would land outside the study folder', () => {
     const out = scratch();
     const inside = path.join(out, 'study');
-    for (const escape of ['../x.csv', 'snapshots/../../x.csv', '/tmp/x.csv']) {
+    const rooted = path.join(path.parse(out).root, 'x.csv');
+    for (const escape of ['../x.csv', 'snapshots/../../x.csv', rooted]) {
       expect(() =>
         writeFolder(inside, [
           { path: 'index.json', bytes: Buffer.from('{}') },
