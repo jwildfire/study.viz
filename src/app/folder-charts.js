@@ -3,7 +3,9 @@
 // tables, in its 3_adam folder, are placed in the charts' domains by a fixed
 // rule on each table's id, not by the column-count guess a reader's own files
 // get (detect.js). A table with no rule is left out of the charts, and said
-// to be, with its reason.
+// to be, with its reason; so is a table with no data line (empty, or column
+// names only), which the page could not read (parse.js), so that what the
+// page says the charts read is what they are handed.
 //
 // Nothing here reads a value: a table's text is handed on as it is, and two
 // tables for one domain are joined only when their header lines are the same,
@@ -37,6 +39,29 @@ export const NO_RULE = 'no chart reads it; it is shown in the tables viewer only
 export const headerDiffers = (first) =>
   `its header line is not the same as ${first}'s, so the two are not joined; it is shown in the tables viewer only.`;
 
+/** Why a table with no text, or only blank lines, is left out of the charts. */
+export const EMPTY_TABLE =
+  'it is empty, so no chart reads it; it is shown in the tables viewer only.';
+
+/** Why a table with column names and no rows is left out of the charts. */
+export const NO_ROWS =
+  'it has column names but no rows, so no chart reads it; it is shown in the tables viewer only.';
+
+/**
+ * Why a table cannot be read for the charts, by its lines alone, or null when
+ * it has a data line: a line that is not blank after the first that is not
+ * (the header), as parse.js counts them. Nothing is parsed.
+ * @param {string} text The table's text.
+ * @returns {?string} EMPTY_TABLE, NO_ROWS or null.
+ */
+const unreadable = (text) => {
+  const filled = String(text ?? '')
+    .split(/\r\n|\n|\r/)
+    .filter((line) => line.trim() !== '');
+  if (!filled.length) return EMPTY_TABLE;
+  return filled.length < 2 ? NO_ROWS : null;
+};
+
 /** A text's first line, without its line ending. */
 const headerOf = (text) => {
   const end = text.indexOf('\n');
@@ -52,7 +77,7 @@ const bodyOf = (text) => {
 /**
  * The files the charts read from a folder study's tables.
  * @param {Array<{id: string, group: string, file: string, text: string}>} tables The study's tables, as folder-study.js read them, in layout order.
- * @returns {{files: Array<{domain: string, name: string, text: string, tables: string[]}>, left: Array<{id: string, why: string}>}} One file per domain the rule fills, in the order subject, events, labs, ECG, each with the ids of the tables it is made of; and each table of the 3_adam folder left out, with why.
+ * @returns {{files: Array<{domain: string, name: string, text: string, tables: string[]}>, left: Array<{id: string, why: string}>}} One file per domain the rule fills, in the order subject, events, labs, ECG, each with the ids of the tables it is made of; and each table of the 3_adam folder left out, with why: one with no rule, one with no data line, or one whose header is not the first's.
  */
 export function chartFilesOf(tables) {
   const adam = (Array.isArray(tables) ? tables : []).filter(
@@ -66,6 +91,12 @@ export function chartFilesOf(tables) {
       : null;
     if (!domain) {
       left.push({ id: table.id, why: NO_RULE });
+      continue;
+    }
+    // Before the domain is taken: a table with no rows leaves it to the other.
+    const why = unreadable(table.text);
+    if (why) {
+      left.push({ id: table.id, why });
       continue;
     }
     const kept = byDomain.get(domain);

@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { FOLDER_STUDIES } from '../../../src/app/studies.js';
 import {
   CHART_FOLDER,
+  EMPTY_TABLE,
   FOLDER_DOMAINS,
+  NO_ROWS,
   NO_RULE,
   chartFilesOf,
   chartsReadSaid,
@@ -105,6 +107,45 @@ describe('the tables of a folder study the charts read', () => {
     ]);
     expect(files.map((file) => file.domain)).toEqual(['subject']);
     expect(left).toEqual([{ id: 'ADaM_ADQS', why: NO_RULE }]);
+  });
+
+  it('APP-STUDY-021: a table with column names and no rows is left out and named, with why, and is not said to be read', () => {
+    const { files, left } = chartFilesOf([
+      adam('ADaM_ADSL', 'USUBJID,ARM\nS1,A\n'),
+      adam('ADaM_ADAE', 'USUBJID,AEDECOD,ASTDY\n\n')
+    ]);
+    expect(files.map((file) => file.tables)).toEqual([['ADaM_ADSL']]);
+    expect(left).toEqual([{ id: 'ADaM_ADAE', why: NO_ROWS }]);
+    expect(NO_ROWS).toMatch(/^it has column names but no rows/);
+    expect(chartsReadSaid(files)).toBe('ADaM_ADSL');
+  });
+
+  it('APP-STUDY-021: an empty labs table beside full vitals leaves the vitals placed alone, and either order, or a header-only one, does the same', () => {
+    const vitals = adam('ADaM_ADVS', 'USUBJID,TEST,STRESN\nS1,Weight,70\n');
+    for (const [labs, why] of [
+      [adam('ADaM_ADLB', ''), EMPTY_TABLE],
+      [adam('ADaM_ADLB', '  \r\n\n'), EMPTY_TABLE],
+      [adam('ADaM_ADLB', 'USUBJID,TEST,STRESN'), NO_ROWS]
+    ]) {
+      for (const order of [
+        [labs, vitals],
+        [vitals, labs]
+      ]) {
+        const { files, left } = chartFilesOf(order);
+        expect(files).toEqual([
+          { domain: 'bds', name: 'ADaM_ADVS.csv', text: vitals.text, tables: ['ADaM_ADVS'] }
+        ]);
+        expect(left).toEqual([{ id: 'ADaM_ADLB', why }]);
+      }
+    }
+    // Two empty tables give no file at all, and both are named.
+    expect(chartFilesOf([adam('ADaM_ADLB', ''), adam('ADaM_ADVS', 'A,B\n')])).toEqual({
+      files: [],
+      left: [
+        { id: 'ADaM_ADLB', why: EMPTY_TABLE },
+        { id: 'ADaM_ADVS', why: NO_ROWS }
+      ]
+    });
   });
 
   it('APP-STUDY-021: a study with no 3 ADaM tables, or none at all, gives no file', () => {

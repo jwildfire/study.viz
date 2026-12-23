@@ -155,6 +155,10 @@ its table id, and by nothing else:
   differs is left out, with why.
 - Any other table in `3_adam` is left out and named, with why, in the study's
   facts ("Not charted") and in the data view.
+- So is a table with no data line: one that is empty, or has column names and
+  no rows. It is left out before its domain is taken, so when two tables share
+  a domain and one has no rows, the other is placed alone. "Charts read" names
+  only the tables the charts are handed.
 - No column is renamed and no value is computed. Each column is mapped by its
   name, as for any file the reader loads, with the same known alternatives.
 - The study's facts and the data view say "Charts read: ...". Tables joined in

@@ -304,6 +304,36 @@ describe('a study read from a folder', () => {
     ).toEqual(['Charts read: ADaM_ADSL.', `Not charted: ADaM_ADQS: ${why}`]);
   });
 
+  it('APP-STUDY-021: a 3_adam table with column names and no rows is not said to be read: the facts and the data view name it under Not charted, with why, and the page loads the rest with no note', async () => {
+    const { files } = madeUpFolder('bare', 'BARE-1', [
+      { folder: 'adam', id: 'ADaM_ADSL', label: 'Participants', text: 'USUBJID,ARM\nS1,A\n' },
+      { folder: 'adam', id: 'ADaM_ADAE', label: 'Adverse events', text: 'USUBJID,AEDECOD\n' }
+    ]);
+    vi.stubGlobal('fetch', filesFetch(files));
+    const mount = vi.fn((target) => target.append('the viewer'));
+    globalThis.StudyViewer = { mount };
+    mounted({ folders: [{ id: 'BARE-1', name: 'Bare', base: 'bare' }], ...ALL_CHARTS });
+    app.select(STUDIES_VIEW_ID);
+    q('[aria-label="Open Bare"]').click();
+    await until(() => mount.mock.calls.length > 0);
+    const why =
+      'it has column names but no rows, so no chart reads it; it is shown in the tables viewer only.';
+    expect(
+      app
+        .portfolio()
+        .studies.find((one) => one.current)
+        .facts.slice(4)
+    ).toEqual([
+      { label: 'Charts read', value: 'ADaM_ADSL' },
+      { label: 'Not charted', value: `ADaM_ADAE: ${why}` }
+    ]);
+    expect(
+      [...document.querySelectorAll('.sva-folder-charts')].map((one) => one.textContent)
+    ).toEqual(['Charts read: ADaM_ADSL.', `Not charted: ADaM_ADAE: ${why}`]);
+    expect(Object.keys(app.state.files)).toEqual(['subject']);
+    expect(app.state.notes).toEqual([]);
+  });
+
   it('APP-STUDY-021: what RBQM reads is still the raw tables alone: the analysis tables handed to the charts add no standard table to it', async () => {
     vi.stubGlobal('fetch', repoFetch);
     globalThis.StudyViewer = { mount: vi.fn() };
