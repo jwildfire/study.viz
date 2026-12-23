@@ -25,7 +25,7 @@ Open a folder study and see its charts drawn from its analysis tables, placed by
 
 ## Tests and provenance
 
-709 unit tests and 136 browser tests pass. The folder study is the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.4.0.
+714 unit tests and 136 browser tests pass. The folder study is the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.4.0.
 
 # study.viz v0.4.0
 
