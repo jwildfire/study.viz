@@ -695,3 +695,91 @@ describe('the page’s notes', () => {
     waiting.destroy();
   });
 });
+
+// A folder study's analysis tables are placed by a rule on their ids
+// (folder-charts.js), and handed to the page in domains already known.
+describe('demo app: files placed by rule', () => {
+  let root;
+  let app;
+  beforeEach(() => {
+    document.body.innerHTML = '<div id="app"></div>';
+    root = document.querySelector('#app');
+  });
+  const greedy = {
+    id: 'greedy',
+    title: 'Greedy',
+    tag: () => '',
+    render(container) {
+      container.textContent = 'A tab that claims every file.';
+    },
+    claims: () => ({ keep: true })
+  };
+  // An ECG-shaped table, which the column-count guess puts in ECG.
+  const ECG = {
+    domain: 'bds',
+    name: 'ADaM_ADLB.csv',
+    text: 'USUBJID,ARM,VISIT,TEST,STRESN,BASE,CHG,ABLFL\nS1,A,Day 1,QTcF,400,400,0,Y\n',
+    tables: ['ADaM_ADLB']
+  };
+  const RAW = [{ name: 'Raw_AE.csv', text: 'subjid,aeterm\nS1,Nausea\n' }];
+
+  it('APP-STUDY-022: each file goes to the domain it names, past the tabs that take files of their own and past the column-count guess, marked as placed by the folder’s rule, its rows still pre-filled by name', () => {
+    const { charts } = fakeCharts();
+    app = mountApp(root, {
+      charts,
+      manifest,
+      libraries: [{ name: 'greedy.viz', view: greedy }]
+    });
+    const as = { id: 'folder:X', name: 'X', folder: { name: 'X', tables: [] } };
+    app.loadPlaced([ECG], { as });
+    expect(names(app)).toEqual({ bds: 'ADaM_ADLB.csv' });
+    expect(app.state.raw).toEqual([]);
+    expect(app.state.placements.bds).toMatchObject({
+      domain: 'bds',
+      by: 'folder',
+      tables: ['ADaM_ADLB']
+    });
+    expect(app.state.mappings.bds.columns.TEST).toEqual({ value: 'TEST', source: 'same name' });
+    expect(app.state.named).toBe(as);
+    // The same file, as a reader's own, is claimed by the tab.
+    app.loadFiles([{ name: 'own.csv', text: ECG.text }]);
+    expect(app.state.raw.map((file) => file.name)).toEqual(['own.csv']);
+    app.destroy();
+  });
+
+  it('APP-STUDY-022: handed over after the raw files with the same name, it joins them and keeps their notes; a visitor’s own files then clear the whole study and say so', () => {
+    const { charts } = fakeCharts();
+    app = mountApp(root, { charts, manifest });
+    const as = { id: 'folder:X', name: 'Study X', folder: { name: 'Study X', tables: [] } };
+    app.loadRaw([...RAW, { name: 'bad.txt', text: 'x' }], { as });
+    const rawNotes = [...app.state.notes];
+    expect(rawNotes).toHaveLength(1);
+    app.loadPlaced([ECG], { as });
+    expect(app.state.raw.map((file) => file.name)).toEqual(['Raw_AE.csv']);
+    expect(names(app)).toEqual({ bds: 'ADaM_ADLB.csv' });
+    expect(app.state.notes).toEqual(rawNotes);
+    app.loadFiles([{ name: 'mine.csv', text: 'USUBJID,ARM,SEX,RACE\nS1,A,F,W\n' }]);
+    expect(app.state.notes).toContain('Study X was cleared to load your files.');
+    expect(app.state.named).toBeNull();
+    expect(app.state.raw).toEqual([]);
+    expect(names(app)).toEqual({ subject: 'mine.csv' });
+    app.destroy();
+  });
+
+  it('APP-STUDY-022: another study handed over clears the one before it, and a file naming no domain the app has is said and changes nothing', () => {
+    const { charts } = fakeCharts();
+    app = mountApp(root, { charts, manifest });
+    const first = { id: 'folder:A', name: 'A', folder: { name: 'A', tables: [] } };
+    const second = { id: 'folder:B', name: 'B', folder: { name: 'B', tables: [] } };
+    app.loadPlaced([ECG], { as: first });
+    app.loadPlaced([{ domain: 'qs', name: 'ADaM_ADQS.csv', text: 'USUBJID\nS1\n' }], {
+      as: second
+    });
+    expect(app.state.files).toEqual({});
+    expect(app.state.named).toBe(second);
+    expect(app.state.notes).toEqual([
+      'ADaM_ADQS.csv names no domain the charts read (qs); it was left out.'
+    ]);
+    app.destroy();
+  });
+});
