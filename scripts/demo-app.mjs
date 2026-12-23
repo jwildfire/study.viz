@@ -41,7 +41,8 @@ import { pipelineFiles } from './rbqm-lib.mjs';
 import { builderFiles } from './builder-lib.mjs';
 import { listedFiles } from './folder-study-lib.mjs';
 import { R_WASM_DIRECTORY, publishRWasm } from './r-wasm-lib.mjs';
-import { DEMO_STUDIES, FOLDER_STUDIES } from '../src/app/studies.js';
+import { DEMO_STUDIES, FOLDER_PORTFOLIO, FOLDER_STUDIES } from '../src/app/studies.js';
+import { PORTFOLIO_ADDRESS } from '../src/app/portfolio-config.js';
 import { SITE } from '../src/app/site.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -108,6 +109,10 @@ export async function buildDemoAppDir(outDir, { links, site = '../' } = {}) {
       copyFileSync(path.join(rootDir, study.source, file), served);
     }
   }
+  // The portfolio index that lists them is served at the address the page
+  // reads it from (src/app/portfolio-config.js), beside the study folders.
+  mkdirSync(path.dirname(path.join(outDir, PORTFOLIO_ADDRESS)), { recursive: true });
+  copyFileSync(path.join(rootDir, FOLDER_PORTFOLIO.source), path.join(outDir, PORTFOLIO_ADDRESS));
   // The app's typefaces (#165) are served from beside it, with their licences,
   // so its page asks no other host for anything.
   publishDemoAppFonts(rootDir, outDir);

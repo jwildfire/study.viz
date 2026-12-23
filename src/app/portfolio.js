@@ -210,6 +210,12 @@ export function drawChip(container, app) {
       });
       item.dataset.study = entry.id;
       item.setAttribute('role', 'menuitem');
+      // A study listed but not openable (folder-view.js's `unavailable`): shown, not chosen.
+      if (entry.unavailable && !entry.current) {
+        item.disabled = true;
+        item.setAttribute('aria-disabled', 'true');
+        item.title = entry.unavailable;
+      }
       if (entry.current) item.setAttribute('aria-current', 'true');
       const words = el('span', 'sva-chip-words');
       words.append(el('span', 'sva-chip-study', entry.name));
@@ -376,15 +382,33 @@ export function studiesView() {
             remove.setAttribute('aria-label', `Remove ${entry.name} from this browser`);
             actions.append(remove);
           }
-          const open = button('sva-button sva-primary', 'Open', () => entry.open());
-          open.dataset.action = 'open';
-          open.setAttribute('aria-label', `Open ${entry.name}`);
-          actions.append(open);
+          if (entry.unavailable || typeof entry.open !== 'function') {
+            // Listed, but it cannot be opened: a plain sentence says why.
+            const why = el('small', 'sva-studies-why', entry.unavailable || 'It cannot be opened.');
+            why.dataset.action = 'unavailable';
+            actions.append(why);
+          } else {
+            const open = button('sva-button sva-primary', 'Open', () => entry.open());
+            open.dataset.action = 'open';
+            open.setAttribute('aria-label', `Open ${entry.name}`);
+            actions.append(open);
+          }
         }
         list.append(row);
       }
       container.append(list);
-      if (said.busy) container.append(el('p', 'sva-studies-lede', said.busy));
+      if (said.busy) {
+        const busy = el('p', 'sva-studies-lede', said.busy);
+        busy.setAttribute('role', 'status');
+        container.append(busy);
+      }
+      // The folder studies listed are the bundled ones, and why (folder-view.js).
+      if (said.note) {
+        const line = el('p', 'sva-message sva-studies-note', said.note);
+        line.dataset.note = 'portfolio-fallback';
+        line.setAttribute('role', 'status');
+        container.append(line);
+      }
       if (said.problem) {
         const box = el('p', 'sva-message sva-problem', said.problem);
         box.setAttribute('role', 'alert');

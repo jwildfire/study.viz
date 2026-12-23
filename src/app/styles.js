@@ -228,6 +228,8 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-studies-row small{display:block;color:var(--soft);font-size:.78rem;font-weight:500}
 .sva-studies-top{border-top:0;background:var(--rail);font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .sva-studies-actions{display:flex;justify-content:flex-end;gap:.4rem}
+.sva-studies-why{max-width:18rem;color:var(--soft);text-align:right;line-height:1.35}
+.sva-message.sva-studies-note{padding:.9rem 1.1rem;background:var(--info-soft);border:1px solid var(--info-line);border-left:3px solid var(--info);border-radius:10px}
 .sva-studies-sub{margin:.4rem 0 0;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .sva-studies-ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.8rem}
 .sva-studies-way{display:flex;flex-direction:column;gap:.4rem;padding:.9rem;background:var(--card);border:1px solid var(--rule);border-radius:12px}

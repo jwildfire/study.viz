@@ -253,4 +253,31 @@ test.describe('the built site', () => {
     expect(failed).toEqual([]);
     expect(errors).toEqual([]);
   });
+
+  test('APP-STUDY-020: on the site’s root page the Studies view lists the bundled portfolio index’s study, read from studies/portfolio.json, with its phase and snapshot date, and opens it', async ({
+    page
+  }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    const asked = [];
+    page.on('request', (request) => asked.push(new URL(request.url()).pathname));
+    await page.setViewportSize({ width: 1440, height: 810 });
+    await page.goto('/_site/#studies');
+    await page.evaluate('window.__safetyVizApp.ready');
+    const row = page.locator('.sva-studies-row[data-study="folder:SIM-ALXN1840-WD-204"]');
+    await expect(row.locator('.sva-kind')).toHaveText('Folder');
+    await expect(row).toContainText(
+      'Phase 2. Simulated: every row is synthetic. Snapshot 2012-03-31.'
+    );
+    // Listed from the index, not from the bundled fallback.
+    expect(asked).toContain('/_site/studies/portfolio.json');
+    await expect(page.locator('[data-note="portfolio-fallback"]')).toHaveCount(0);
+    await row.getByRole('button', { name: 'Open SIM-ALXN1840-WD-204' }).click();
+    await expect(page.locator('.sva-chip-name')).toHaveText('SIM-ALXN1840-WD-204');
+    await expect(page.locator('.sva-explore-body [data-group]')).toHaveCount(6);
+    expect(errors).toEqual([]);
+  });
 });
