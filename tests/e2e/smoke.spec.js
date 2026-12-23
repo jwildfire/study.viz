@@ -199,6 +199,34 @@ test.describe('the built site', () => {
       /^4\.3 Results\s*4$/
     ]);
     await expect(page.locator('.sva-chip-name')).toHaveText('SIM-ALXN1840-WD-204');
+    // Its raw tables, and only they, are what the charts read.
+    const raw = await page.evaluate(() => window.__safetyVizApp.state.raw.map((file) => file.name));
+    expect(raw).toEqual(
+      [
+        'STUDY',
+        'SITE',
+        'SUBJ',
+        'ENROLL',
+        'VISIT',
+        'AE',
+        'LB',
+        'VS',
+        'EG',
+        'PD',
+        'STUDCOMP',
+        'SDRGCOMP'
+      ].map((name) => `Raw_${name}.csv`)
+    );
+    // Its facts: the snapshot, the tables in their folders, and the checksums checked.
+    const facts = await page.evaluate(
+      () => window.__safetyVizApp.portfolio().studies.find((one) => one.current).facts
+    );
+    expect(facts).toEqual([
+      { label: 'Read from', value: 'A study folder (SIM-ALXN1840-WD-204)' },
+      { label: 'Snapshot', value: '2012-03-31' },
+      { label: 'Tables', value: '45 in 6 of 6 folders' },
+      { label: 'Checksums', value: 'Every table matches its index' }
+    ]);
     expect(failed).toEqual([]);
     expect(errors).toEqual([]);
   });

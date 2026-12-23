@@ -276,6 +276,7 @@ export function mountApp(
   }
   const folderList =
     Array.isArray(folders) && folders.length ? folderStudies(folders.filter(isRecord)) : null;
+  const folderSource = folderList ? { studies: folderList } : null;
   const views = new Map();
   const viewLibrary = new Map(); // a view's id → the name of the library that brought it
   for (const { name, view } of handed.filter(bringsView)) {
@@ -371,6 +372,9 @@ export function mountApp(
   /** How many files are loaded: placed, set aside, or kept as gsm's raw files. */
   const loadedCount = () =>
     Object.keys(state.files).length + state.unplaced.length + state.raw.length;
+  // A study read from a folder is in use once opened, though it may bring no
+  // file for the charts: one with no raw tables (folder-view.js).
+  const folderInUse = () => isRecord(state.named) && isRecord(state.named.folder);
 
   const status = () => {
     const computed = chartStatus(state.mappings, manifest, problems);
@@ -1413,15 +1417,18 @@ export function mountApp(
      * says so: `simulated-adsl.csv`, `simulated-study-viz-mapping.json`. A
      * file read back out of the page could otherwise be taken for a real
      * study's, since a simulated study's files carry the standard names. A
+     * study read from a folder whose origin is 'simulated' is one too. A
      * demo study's files and a reader's own keep their names.
      * @param {string} name The file's name on the page.
      * @returns {string} The name to save it under.
      */
     downloadName(name) {
       const simulated =
-        loadedCount() > 0 &&
+        (loadedCount() > 0 || folderInUse()) &&
         isRecord(state.named) &&
-        (state.named.kind || 'Simulated') === 'Simulated';
+        (folderInUse()
+          ? state.named.origin === 'simulated'
+          : (state.named.kind || 'Simulated') === 'Simulated');
       return simulated && !/^simulated-/i.test(name) ? `simulated-${name}` : name;
     },
 
@@ -1472,7 +1479,7 @@ export function mountApp(
       let problem = demoProblem;
       let namedListed = false;
       // The studies read from a folder are listed after the sources' own.
-      const listers = folderList ? [...sources, { studies: folderList }] : sources;
+      const listers = folderSource ? [...sources, folderSource] : sources;
       for (const source of listers) {
         if (!isRecord(source.studies) || typeof source.studies.list !== 'function') continue;
         let said = null;
@@ -1483,10 +1490,14 @@ export function mountApp(
         }
         if (!isRecord(said)) continue;
         if (said.busy) busy = said.busy;
-        if (said.problem) problem = said.problem;
+        // A folder that did not open does not say so over another source's own problem.
+        if (said.problem && !(source === folderSource && problem)) problem = said.problem;
         for (const entry of Array.isArray(said.studies) ? said.studies : []) {
           const isCurrent = Boolean(
-            state.named && state.named.id && state.named.id === entry.id && loaded
+            state.named &&
+            state.named.id &&
+            state.named.id === entry.id &&
+            (loaded || folderInUse())
           );
           if (isCurrent) namedListed = true;
           list.push({

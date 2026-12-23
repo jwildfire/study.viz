@@ -682,6 +682,9 @@ export function renderDataPanel(container, app) {
   // study looked through, which is the face it opens on, and the files one by
   // one, where a file is placed by hand.
   const loadedFiles = Object.keys(state.files).length + state.unplaced.length + state.raw.length;
+  // A study read from a folder is explored even when it brought no file for
+  // the charts: one with no raw tables (folder-view.js).
+  const folderOpen = Boolean(state.named && state.named.folder);
   const faceTabs = () => {
     const faces = el('div', 'sva-faces');
     faces.setAttribute('role', 'tablist');
@@ -730,7 +733,7 @@ export function renderDataPanel(container, app) {
     main.textContent = '';
     container.classList.remove('sva-data-wide');
   }
-  if (app.viewer && loadedFiles) {
+  if (app.viewer && (loadedFiles || folderOpen)) {
     main.append(faceTabs());
     if (state.exploring) {
       // The viewer has the whole width. Above it: what the data supports, and

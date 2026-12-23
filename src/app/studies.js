@@ -86,12 +86,15 @@ export function studyUrls(study, base) {
 /**
  * The studies the hosted page reads from a folder (docs/FOLDER_STUDY.md): each
  * a study folder in the layout src/app/folder-study.js knows, made by
- * scripts/folder-study.mjs from a study study.builder built. They are listed on
- * the Studies view beside the demo studies, marked as read from a folder.
+ * scripts/folder-study.mjs, which converts a study built by study.builder into
+ * a study folder. They are listed on the Studies view beside the demo studies,
+ * marked as read from a folder.
  *
  *   id      the study's id: its folder's name under studies/
  *   name    its name on the Studies view
  *   about   one sentence shown under its name
+ *   origin  where its rows come from: 'simulated' when every row is synthetic,
+ *           so the files the app offers for download say so in their names
  *   dir     the study folder under the demo base
  *   source  where the repository keeps the folder, for the site build and the tests
  *   from    the built study it is converted from
@@ -104,6 +107,7 @@ export const FOLDER_STUDIES = [
     about:
       'Read from a folder of CSV files, one folder per layer, from raw data to results. ' +
       'Simulated: every row is synthetic.',
+    origin: 'simulated',
     dir: 'studies/SIM-ALXN1840-WD-204/',
     source: 'site/studies/SIM-ALXN1840-WD-204',
     from: 'site/vendor/study.builder/protocols/alexion-wilsons.study.json.gz',
