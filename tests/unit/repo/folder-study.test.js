@@ -1,25 +1,41 @@
-import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { describe, it, expect, afterEach } from 'vitest';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   convertStudy,
+  filesUnder,
   folderDrift,
   folderStudyOptions,
+  listedFiles,
   placeTable,
-  readBuilt
+  readBuilt,
+  writeFolder
 } from '../../../scripts/folder-study-lib.mjs';
 import { FOLDERS, indexProblems } from '../../../src/app/folder-study.js';
 import { FOLDER_STUDIES } from '../../../src/app/studies.js';
 
-// The converter (scripts/folder-study.mjs) turns one study study.builder
-// built into a study folder (docs/FOLDER_STUDY.md), and the folder the site
-// serves is what it writes.
+// The converter (scripts/folder-study.mjs) converts a study built by
+// study.builder into a study folder (docs/FOLDER_STUDY.md), and the folder the
+// site serves is what it writes.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const [fixture] = FOLDER_STUDIES;
 const built = readBuilt(path.join(root, fixture.from));
 const builtTables = built.study.layers.flatMap((layer) => layer.tables);
+
+// Folders made for a test, under the system's own temporary folder, removed after it.
+const made = [];
+const scratch = () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'folder-study-'));
+  made.push(dir);
+  return dir;
+};
+afterEach(() => {
+  for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
 
 describe('the converter', () => {
   it('APP-STUDY-016: makes the same bytes from the same built study, every time', () => {
@@ -30,24 +46,35 @@ describe('the converter', () => {
     expect(one.files.at(-1).path).toBe('index.json');
   });
 
-  it('APP-STUDY-016: puts every table of the latest snapshot somewhere, once, under the name the layout gives it, keeping its own as source_id', () => {
+  it('APP-STUDY-016: puts every table of the latest snapshot somewhere, once, under the name the layout gives it, keeping its own as source_id where the name changed', () => {
     const { index, files } = convertStudy(built, { note: fixture.note });
     expect(indexProblems(index)).toEqual([]);
     expect(index.snapshots).toHaveLength(1);
     const listed = index.snapshots[0].folders.flatMap((folder) =>
       folder.tables.map((table) => ({ ...table, folder: folder.path }))
     );
-    expect(listed.map((table) => table.source_id).sort()).toEqual(
+    // source_id is written only where the name changed; a missing one is the id.
+    expect(listed.map((table) => table.source_id ?? table.id).sort()).toEqual(
       builtTables.map((table) => table.table).sort()
     );
+    for (const table of listed.filter((one) => 'source_id' in one)) {
+      expect(table.source_id).not.toBe(table.id);
+    }
+    // A folder with no tables is left out; columns are names, in file order.
+    expect(index.snapshots[0].folders.every((folder) => folder.tables.length > 0)).toBe(true);
+    for (const table of listed) {
+      expect(table.columns.every((column) => typeof column === 'string')).toBe(true);
+    }
     expect(files).toHaveLength(builtTables.length + 1);
     const byId = Object.fromEntries(listed.map((table) => [table.id, table]));
-    expect(byId.ADaM_ADSL).toMatchObject({ source_id: 'ADaM_ADSL', folder: '3_adam' });
+    expect(byId.ADaM_ADSL).toMatchObject({ folder: '3_adam' });
+    expect(byId.ADaM_ADSL).not.toHaveProperty('source_id');
     expect(byId.Operations_SITE).toMatchObject({
       source_id: 'Mapped_SITE',
       folder: '2_standard/2_2_operations'
     });
-    expect(byId.Raw_AE).toMatchObject({ source_id: 'Raw_AE', folder: '1_raw' });
+    expect(byId.Raw_AE).toMatchObject({ folder: '1_raw' });
+    expect(byId.Raw_AE).not.toHaveProperty('source_id');
     expect(byId.Analysis_AESummary.folder).toBe('4_reporting/4_1_ard');
     expect(Object.keys(byId).some((id) => id.startsWith('ARD_'))).toBe(false);
   });
@@ -99,11 +126,97 @@ describe('the converter', () => {
     );
   });
 
+  it('APP-STUDY-016: refuses a built study with no snapshot date, a table with no text, or a name that would leave its folder, and writes nothing', () => {
+    const out = scratch();
+    const tries = [
+      [(odd) => (odd.study.snapshot_date = '../../tmp'), 'has no snapshot_date written YYYY-MM-DD'],
+      [(odd) => delete odd.study.snapshot_date, 'has no snapshot_date written YYYY-MM-DD'],
+      [(odd) => delete odd.study.layers[0].tables[0].text, 'has no text'],
+      [
+        (odd) =>
+          odd.study.layers[0].tables.push({
+            ...odd.study.layers[0].tables[0],
+            table: 'Raw_/../../x'
+          }),
+        'has no id that can name a file'
+      ]
+    ];
+    for (const [edit, says] of tries) {
+      const odd = structuredClone(built);
+      edit(odd);
+      expect(() => writeFolder(out, convertStudy(odd, { note: '' }).files)).toThrow(says);
+    }
+    expect(filesUnder(out)).toEqual([]);
+  });
+
+  it('APP-STUDY-016: writes nothing when any file would land outside the study folder', () => {
+    const out = scratch();
+    const inside = path.join(out, 'study');
+    for (const escape of ['../x.csv', 'snapshots/../../x.csv', '/tmp/x.csv']) {
+      expect(() =>
+        writeFolder(inside, [
+          { path: 'index.json', bytes: Buffer.from('{}') },
+          { path: escape, bytes: Buffer.from('x') }
+        ])
+      ).toThrow(`${escape} would be written outside the study folder, so nothing was written.`);
+    }
+    // A sibling whose name begins with the folder's is outside it too.
+    expect(() =>
+      writeFolder(inside, [{ path: '../study-other/x.csv', bytes: Buffer.from('x') }])
+    ).toThrow('outside the study folder');
+    expect(filesUnder(out)).toEqual([]);
+  });
+
+  it('APP-STUDY-016: lists a study folder without following a symbolic link, and names it', () => {
+    const out = scratch();
+    mkdirSync(path.join(out, 'snapshots'));
+    writeFileSync(path.join(out, 'index.json'), '{}');
+    symlinkSync(os.tmpdir(), path.join(out, 'snapshots', 'elsewhere'));
+    expect(() => filesUnder(out)).toThrow(
+      'snapshots/elsewhere is a symbolic link; a study folder holds only plain files.'
+    );
+  });
+
+  it('APP-STUDY-016: says to remove a file the converter does not write, and the site copies only the files the index lists', () => {
+    const out = scratch();
+    const { files } = convertStudy(built, { note: fixture.note });
+    writeFolder(out, files);
+    writeFileSync(path.join(out, '.DS_Store'), 'stray');
+    expect(folderDrift(out, files)).toEqual([
+      '.DS_Store is not a file the converter writes: remove it.'
+    ]);
+    // The index first, then its tables in the order it lists them.
+    expect(listedFiles(out)).toEqual([
+      'index.json',
+      ...files.slice(0, -1).map((file) => file.path)
+    ]);
+    expect(listedFiles(out)).not.toContain('.DS_Store');
+  });
+
+  it('APP-STUDY-016: writes the input’s file name only, never its path, into the index it converts', () => {
+    const out = path.join(scratch(), 'study');
+    execFileSync(process.execPath, [
+      path.join(root, 'scripts/folder-study.mjs'),
+      '--in',
+      path.join(root, fixture.from),
+      '--out',
+      out
+    ]);
+    const index = JSON.parse(readFileSync(path.join(out, 'index.json'), 'utf8'));
+    expect(index.source.note).toBe(`Converted from ${path.basename(fixture.from)}.`);
+  });
+
   it('APP-STUDY-016: the folder the site serves is what the converter writes, and the page is told where it is served', () => {
     const { files } = convertStudy(built, { note: fixture.note });
     expect(folderDrift(path.join(root, fixture.source), files)).toEqual([]);
     expect(folderStudyOptions()).toEqual([
-      { id: fixture.id, name: fixture.name, about: fixture.about, base: `./${fixture.dir}` }
+      {
+        id: fixture.id,
+        name: fixture.name,
+        about: fixture.about,
+        origin: 'simulated',
+        base: `./${fixture.dir}`
+      }
     ]);
     // Small enough to serve with the site.
     const bytes = files.reduce((sum, file) => sum + file.bytes.length, 0);

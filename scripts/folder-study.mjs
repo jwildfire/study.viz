@@ -1,6 +1,6 @@
-// A study from a folder's fixture (docs/FOLDER_STUDY.md): turns a study
-// study.builder built (`*.study.json.gz`) into a study folder, with its index,
-// the same bytes every time. With no argument it writes the fixture study the
+// A study from a folder's fixture (docs/FOLDER_STUDY.md): converts a study
+// built by study.builder (`*.study.json.gz`) into a study folder, with its
+// index, the same bytes every time. With no argument it writes the fixture study the
 // demo app serves, from the copy of study.builder under site/vendor/.
 //
 //   node scripts/folder-study.mjs                      write the fixture
@@ -26,7 +26,14 @@ const option = (name) => {
 const checking = args.includes('--check');
 
 const jobs = option('--in')
-  ? [{ from: option('--in'), dir: option('--out'), note: `Converted from ${option('--in')}.` }]
+  ? [
+      {
+        from: option('--in'),
+        dir: option('--out'),
+        // The input's file name only: a path on this machine is no one else's business.
+        note: `Converted from ${path.basename(option('--in'))}.`
+      }
+    ]
   : FOLDER_STUDIES.map((study) => ({
       from: path.join(rootDir, study.from),
       dir: path.join(rootDir, study.source),
@@ -49,19 +56,34 @@ for (const job of jobs) {
   const shown = path.relative(rootDir, job.dir) || job.dir;
   const count = converted.files.length - 1;
   if (checking) {
-    const drift = folderDrift(job.dir, converted.files);
+    let drift;
+    try {
+      drift = folderDrift(job.dir, converted.files);
+    } catch (error) {
+      console.error(`✗ ${shown}: ${error.message}`);
+      process.exit(2);
+    }
     if (drift.length) {
       drifted = true;
       console.error(`✗ ${shown} is not what scripts/folder-study.mjs writes:`);
       for (const line of drift) console.error(`  ${line}`);
-      console.error('  Run `node scripts/folder-study.mjs` and commit the result.');
+      // A file the converter does not write is removed by hand; the converter
+      // only writes its own, so running it again would not clear that.
+      if (drift.some((line) => !line.endsWith('remove it.'))) {
+        console.error('  Run `node scripts/folder-study.mjs` and commit the result.');
+      }
     } else {
       console.log(
         `✓ ${shown}: index.json and ${count} tables match what scripts/folder-study.mjs writes from ${path.relative(rootDir, job.from)}.`
       );
     }
   } else {
-    writeFolder(job.dir, converted.files);
+    try {
+      writeFolder(job.dir, converted.files);
+    } catch (error) {
+      console.error(`✗ ${shown}: ${error.message}`);
+      process.exit(2);
+    }
     console.log(`Wrote ${shown}: index.json and ${count} tables.`);
   }
 }

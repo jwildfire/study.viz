@@ -8,10 +8,17 @@
 // spaces and a closing newline, and nothing records when it was made.
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { INDEX_FILE, FOLDERS, makeIndex, tableFile } from '../src/app/folder-study.js';
+import {
+  INDEX_FILE,
+  FOLDERS,
+  indexProblems,
+  makeIndex,
+  tableFile,
+  tablePath
+} from '../src/app/folder-study.js';
 import { FOLDER_STUDIES } from '../src/app/studies.js';
 
 /** The six operations tables the contract renames to `Operations_<TABLE>`. */
@@ -69,7 +76,8 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
  * @param {Object} built The built study, as parsed.
  * @param {{note: string}} options What the index says the tables came from.
  * @returns {{index: Object, files: Array<{path: string, bytes: Buffer}>}} The index and every file, the index last, each path relative to the study folder.
- * @throws {Error} When the built study is not one, or a table has no place.
+ * @throws {Error} When the built study is not one, has no snapshot date, has a
+ *   table with no text or no place, or would make an index the reader refuses.
  */
 export function convertStudy(built, { note }) {
   if (!built || built.format !== 'study.builder/study/1' || !built.study) {
@@ -79,6 +87,9 @@ export function convertStudy(built, { note }) {
   }
   const study = built.study;
   const date = study.snapshot_date;
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error('This built study has no snapshot_date written YYYY-MM-DD.');
+  }
   const tables = {};
   const files = [];
   const seen = new Set();
@@ -90,18 +101,21 @@ export function convertStudy(built, { note }) {
     for (const { table, where } of placed.filter((one) => one.where.folder === folder.id)) {
       if (seen.has(where.id)) throw new Error(`Two tables would be named ${where.id}.`);
       seen.add(where.id);
-      const bytes = Buffer.from(String(table.text), 'utf8');
+      if (typeof table.text !== 'string' || !table.text.length) {
+        throw new Error(`The table ${String(table.table)} has no text: there is nothing to write.`);
+      }
+      const bytes = Buffer.from(table.text, 'utf8');
       (tables[folder.id] = tables[folder.id] || []).push({
         id: where.id,
         sourceId: table.table,
         label: table.description || where.id,
         rows: table.rows,
-        columns: (table.columns || []).map((column) => ({ name: column.name, type: column.type })),
+        columns: (table.columns || []).map((column) => column.name),
         bytes: bytes.length,
         sha256: sha256(bytes)
       });
       files.push({
-        path: `snapshots/${date}/${folderOf.get(folder.id).path}/${tableFile(where.id)}`,
+        path: tablePath(date, folderOf.get(folder.id), { file: tableFile(where.id) }),
         bytes
       });
     }
@@ -112,6 +126,11 @@ export function convertStudy(built, { note }) {
     note,
     snapshots: [{ date, tables }]
   });
+  // What is written must be what the reader reads.
+  const problems = indexProblems(index);
+  if (problems.length) {
+    throw new Error(`The study folder's index would not be one the reader reads: ${problems[0]}`);
+  }
   files.push({
     path: INDEX_FILE,
     bytes: Buffer.from(`${JSON.stringify(index, null, 2)}\n`, 'utf8')
@@ -128,20 +147,35 @@ export const readBuilt = (file) => JSON.parse(gunzipSync(readFileSync(file)).toS
 
 /**
  * Write a study folder's files, overwriting each it owns. Nothing else in the
- * folder is touched.
+ * folder is touched. Every path is checked before anything is written: one
+ * that would land outside the folder stops the write, and nothing is written.
  * @param {string} dir The study folder.
  * @param {Array<{path: string, bytes: Buffer}>} files Its files.
  * @returns {void}
+ * @throws {Error} Naming the path, when a file would be written outside the folder.
  */
 export function writeFolder(dir, files) {
-  for (const file of files) {
-    const to = path.join(dir, file.path);
+  const inside = `${path.resolve(dir)}${path.sep}`;
+  const placed = files.map((file) => {
+    const to = path.resolve(dir, file.path);
+    if (!to.startsWith(inside)) {
+      throw new Error(
+        `${file.path} would be written outside the study folder, so nothing was written.`
+      );
+    }
+    return { to, bytes: file.bytes };
+  });
+  for (const { to, bytes } of placed) {
     mkdirSync(path.dirname(to), { recursive: true });
-    writeFileSync(to, file.bytes);
+    writeFileSync(to, bytes);
   }
 }
 
-/** Every file under a folder, as paths relative to it, with forward slashes. */
+/**
+ * Every file under a folder, as paths relative to it, with forward slashes.
+ * A symbolic link is not followed: it stops the listing, named.
+ * @throws {Error} Naming a symbolic link under the folder.
+ */
 export function filesUnder(dir, prefix = '') {
   let entries;
   try {
@@ -152,8 +186,39 @@ export function filesUnder(dir, prefix = '') {
   return entries.sort().flatMap((entry) => {
     const full = path.join(dir, entry);
     const rel = prefix ? `${prefix}/${entry}` : entry;
-    return statSync(full).isDirectory() ? filesUnder(full, rel) : [rel];
+    const stat = lstatSync(full);
+    if (stat.isSymbolicLink()) {
+      throw new Error(`${rel} is a symbolic link; a study folder holds only plain files.`);
+    }
+    return stat.isDirectory() ? filesUnder(full, rel) : [rel];
   });
+}
+
+/**
+ * The files a study folder's index lists: the index itself, then every table
+ * of every snapshot, as paths relative to the folder. These are the files the
+ * site serves; anything else in the folder is not published.
+ * @param {string} dir The study folder.
+ * @returns {string[]} The paths.
+ * @throws {Error} When the index cannot be read or is not one the reader reads.
+ */
+export function listedFiles(dir) {
+  const index = JSON.parse(readFileSync(path.join(dir, INDEX_FILE), 'utf8'));
+  const problems = indexProblems(index);
+  if (problems.length) {
+    throw new Error(
+      `${path.join(dir, INDEX_FILE)} is not an index the reader reads: ${problems[0]}`
+    );
+  }
+  const known = new Map(FOLDERS.map((folder) => [folder.path, folder]));
+  return [
+    INDEX_FILE,
+    ...index.snapshots.flatMap((snapshot) =>
+      snapshot.folders.flatMap((folder) =>
+        folder.tables.map((table) => tablePath(snapshot.date, known.get(folder.path), table))
+      )
+    )
+  ];
 }
 
 /**
@@ -178,7 +243,7 @@ export function folderDrift(dir, files) {
       drift.push(`${file.path} differs from what the converter writes.`);
   }
   for (const rel of filesUnder(dir)) {
-    if (!expected.has(rel)) drift.push(`${rel} is not a file the converter writes.`);
+    if (!expected.has(rel)) drift.push(`${rel} is not a file the converter writes: remove it.`);
   }
   return drift;
 }
@@ -186,13 +251,14 @@ export function folderDrift(dir, files) {
 /**
  * The page's `folders` option (folder-view.js): each study read from a folder,
  * and where the demo app serves it, beside the app.
- * @returns {Array<{id: string, name: string, about: string, base: string}>} One entry per study folder.
+ * @returns {Array<{id: string, name: string, about: string, origin: string, base: string}>} One entry per study folder.
  */
 export function folderStudyOptions() {
   return FOLDER_STUDIES.map((study) => ({
     id: study.id,
     name: study.name,
     about: study.about,
+    origin: study.origin,
     base: `./${study.dir}`
   }));
 }

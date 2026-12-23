@@ -39,7 +39,7 @@ import {
 } from './app-libraries.mjs';
 import { pipelineFiles } from './rbqm-lib.mjs';
 import { builderFiles } from './builder-lib.mjs';
-import { filesUnder } from './folder-study-lib.mjs';
+import { listedFiles } from './folder-study-lib.mjs';
 import { R_WASM_DIRECTORY, publishRWasm } from './r-wasm-lib.mjs';
 import { DEMO_STUDIES, FOLDER_STUDIES } from '../src/app/studies.js';
 import { SITE } from '../src/app/site.js';
@@ -98,10 +98,11 @@ export async function buildDemoAppDir(outDir, { links, site = '../' } = {}) {
       copyFileSync(path.join(rootDir, study.source, file), path.join(outDir, study.dir, file));
     }
   }
-  // Every study read from a folder (docs/FOLDER_STUDY.md) is copied whole,
-  // its index and every snapshot's tables, into its own directory beside the app.
+  // Every study read from a folder (docs/FOLDER_STUDY.md) is copied into its
+  // own directory beside the app: its index and the tables the index lists,
+  // and nothing else that happens to be in the folder.
   for (const study of FOLDER_STUDIES) {
-    for (const file of filesUnder(path.join(rootDir, study.source))) {
+    for (const file of listedFiles(path.join(rootDir, study.source))) {
       const served = path.join(outDir, study.dir, file);
       mkdirSync(path.dirname(served), { recursive: true });
       copyFileSync(path.join(rootDir, study.source, file), served);
