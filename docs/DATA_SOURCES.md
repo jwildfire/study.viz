@@ -640,6 +640,32 @@ They are not among the eleven datasets above.
   SOFTWARE.
   ```
 
+## A study from a folder
+
+The demo app's Studies view offers one study read from a folder,
+SIM-ALXN1840-WD-204, at `site/studies/SIM-ALXN1840-WD-204/`. It is laid out as
+[docs/FOLDER_STUDY.md](FOLDER_STUDY.md) describes: an index and 45 CSV files
+(about 1.4 MB) under `snapshots/2012-03-31/`.
+
+| Study, as the Studies view names it | Made from                                                           | What study.builder was asked for                                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SIM-ALXN1840-WD-204                 | `site/vendor/study.builder/protocols/alexion-wilsons.study.json.gz` | Phase 2: 20 participants at 2 sites over 3 months, every monthly snapshot kept; seed 603; on the schedule of `protocols/alexion-wilsons.protocol.json` |
+
+- Every row is synthetic: no real participant or site is in it.
+- It is not made or changed by hand.
+  [`scripts/folder-study.mjs`](../scripts/folder-study.mjs) converts the study
+  study.builder made, from the copy above, and writes only its latest snapshot.
+  `npm run folder-study:check` proves the folder is still what the script
+  writes; it needs no network.
+- study.builder made the study with the same modified copy of gsm.datasim as
+  the ready-made studies above, so what is said there of it holds here.
+- It followed the example protocol ALXN1840-WD-204, made from CDISC's example
+  study definition, so the protocol's attribution and licence above go with it.
+  Its settings name the therapeutic area Oncology, where the
+  protocol's indication is Wilson's disease: the simulator has three areas.
+
+It is not among the eleven datasets above.
+
 ## License and attribution
 
 - **pharmaverseadam** is licensed **Apache-2.0**
