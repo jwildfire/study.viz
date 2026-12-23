@@ -143,6 +143,13 @@ export function folderStudies(studies, { fetch } = {}) {
 /** What the Studies view says while the portfolio index is read. */
 export const PORTFOLIO_LOADING = 'Reading the list of folder studies…';
 
+/** How long the portfolio index may take to arrive before the bundled list stands in. */
+export const PORTFOLIO_TIME_LIMIT_MS = 10000;
+
+/** Why the bundled list stands in when the index took longer than `PORTFOLIO_TIME_LIMIT_MS`. */
+export const portfolioTooSlow = (address) =>
+  `The portfolio index (${address}) took too long: it did not arrive within ${PORTFOLIO_TIME_LIMIT_MS / 1000} seconds.`;
+
 /** Where a study's rows come from, in a sentence: the "simulated" marking step 1 settled on. */
 export function originSaid(origin) {
   return origin === 'simulated' ? 'Simulated: every row is synthetic.' : `Origin: ${origin}.`;
@@ -167,7 +174,9 @@ export function unavailableSaid(study) {
  * The folder studies a portfolio index lists (portfolio-index.js), as a list
  * the page's Studies view takes beside its sources' (page.js's `portfolio`).
  * The index is read once, the first time the list is asked for; until it
- * arrives the view says it is being read. Each listed study shows its title,
+ * arrives the list says it is being read (`loading`, drawn only where the list
+ * is). It has `PORTFOLIO_TIME_LIMIT_MS` to arrive; after that the bundled list
+ * stands in, and a late answer changes nothing. Each listed study shows its title,
  * phase, origin and snapshot dates; one whose data is published opens as a
  * bundled study does, and one that is not, or whose path is refused, is listed
  * with a sentence saying why it cannot be opened. When the index cannot be
@@ -177,7 +186,7 @@ export function unavailableSaid(study) {
  * @param {Object} options
  * @param {string} options.address The portfolio index's address (portfolio-config.js).
  * @param {Function} [options.fetch] The fetch to read with; the page's own by default.
- * @returns {{list: Function, ready: Function}} `list(app)` answers as a source's `studies.list` does, with a `note` while the bundled list stands in; `ready()` is a promise of the read, settled either way.
+ * @returns {{list: Function, ready: Function}} `list(app)` answers as a source's `studies.list` does, with `loading` while the index is read and a `note` while the bundled list stands in; `ready()` is a promise of the read, settled either way (or at the time limit).
  */
 export function portfolioFolderStudies(bundled, { address, fetch } = {}) {
   const opener = folderOpener(fetch);
@@ -188,16 +197,26 @@ export function portfolioFolderStudies(bundled, { address, fetch } = {}) {
 
   function start(app) {
     state = 'loading';
-    reading = readPortfolio(address, fetch ? { fetch } : {}).then(
-      (portfolio) => {
-        listed = portfolio.studies;
-        state = 'listed';
-      },
-      (error) => {
-        reason = (error && error.message) || String(error);
-        state = 'fallback';
-      }
-    );
+    let timer = null;
+    const late = new Promise((resolve, reject) => {
+      timer = setTimeout(
+        () => reject(new Error(portfolioTooSlow(address))),
+        PORTFOLIO_TIME_LIMIT_MS
+      );
+    });
+    // Whichever settles first decides; the other, settling later, changes nothing.
+    reading = Promise.race([readPortfolio(address, fetch ? { fetch } : {}), late])
+      .then(
+        (portfolio) => {
+          listed = portfolio.studies;
+          state = 'listed';
+        },
+        (error) => {
+          reason = (error && error.message) || String(error);
+          state = 'fallback';
+        }
+      )
+      .finally(() => clearTimeout(timer));
     reading.then(() => {
       app.retag();
       app.redrawView('studies');
@@ -242,11 +261,13 @@ export function portfolioFolderStudies(bundled, { address, fetch } = {}) {
             : [];
       return {
         studies,
-        busy: opener.busy() || (state === 'loading' ? PORTFOLIO_LOADING : ''),
+        busy: opener.busy(),
+        // Said only where the list is drawn, never in place of another source's busy sentence.
+        loading: state === 'loading' ? PORTFOLIO_LOADING : '',
         problem: opener.problem(),
         note:
           state === 'fallback'
-            ? `The folder studies listed are the ones bundled with this page, because the portfolio index could not be read. ${reason}`
+            ? `The folder studies listed are the ones bundled with this page. ${reason}`
             : ''
       };
     },

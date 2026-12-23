@@ -1468,7 +1468,7 @@ export function mountApp(
      * study is one; so are the reader's own files while they are loaded; so is
      * each study a source says it has, as study.builder's ready-made and saved
      * studies. The one that is loaded is `current`.
-     * @returns {{studies: Object[], add: Object[], busy: string, problem: string, note: string}} What the chip and the Studies view draw; `note` says when the folder studies listed are the bundled ones, and why.
+     * @returns {{studies: Object[], add: Object[], busy: string, loading: string, problem: string, note: string}} What the chip and the Studies view draw; `loading` says the list of folder studies is still being read, and is drawn only with the list; `note` says when the folder studies listed are the bundled ones, and why.
      */
     portfolio() {
       const loaded = loadedCount();
@@ -1492,6 +1492,7 @@ export function mountApp(
       let busy = '';
       let problem = demoProblem;
       let notice = '';
+      let loading = '';
       let namedListed = false;
       // The studies read from a folder are listed after the sources' own.
       const listers = folderSource ? [...sources, folderSource] : sources;
@@ -1505,6 +1506,7 @@ export function mountApp(
         }
         if (!isRecord(said)) continue;
         if (said.busy) busy = said.busy;
+        if (typeof said.loading === 'string' && said.loading) loading = said.loading;
         if (typeof said.note === 'string' && said.note) notice = said.note;
         // A folder that did not open does not say so over another source's own problem.
         if (said.problem && !(source === folderSource && problem)) problem = said.problem;
@@ -1572,7 +1574,7 @@ export function mountApp(
           for (const way of source.studies.add) add.push({ ...way, run: () => way.run(handle) });
         }
       }
-      return { studies: list, add, busy, problem, note: notice };
+      return { studies: list, add, busy, loading, problem, note: notice };
     },
 
     /**

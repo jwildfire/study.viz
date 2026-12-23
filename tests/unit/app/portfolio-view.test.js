@@ -6,9 +6,14 @@ import { fileURLToPath } from 'node:url';
 import manifest from '../../../src/data/portfolio.json';
 import { mountApp } from '../../../src/app/page.js';
 import { STUDIES_VIEW_ID } from '../../../src/app/portfolio.js';
+import { STYLES } from '../../../src/app/styles.js';
 import { FOLDER_STUDIES } from '../../../src/app/studies.js';
 import { PORTFOLIO_ADDRESS } from '../../../src/app/portfolio-config.js';
-import { PORTFOLIO_LOADING } from '../../../src/app/folder-view.js';
+import {
+  PORTFOLIO_LOADING,
+  PORTFOLIO_TIME_LIMIT_MS,
+  portfolioTooSlow
+} from '../../../src/app/folder-view.js';
 
 // The Studies view lists the folder studies a portfolio index lists, after the
 // other studies; while the index is read it says so, a study that is not
@@ -63,20 +68,25 @@ afterEach(() => {
   document.body.innerHTML = '';
   delete globalThis.StudyViewer;
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
-function mounted(fetch) {
+function mounted(
+  fetch,
+  { portfolioIndex = true, demo = { base: './', studies: DEMO }, libraries } = {}
+) {
   vi.stubGlobal('fetch', fetch);
   document.body.innerHTML = '<div id="app"></div>';
   app = mountApp('#app', {
     charts: {},
     manifest,
     portfolio: true,
-    demo: { base: './', studies: DEMO },
+    ...(demo ? { demo } : {}),
+    ...(libraries ? { libraries } : {}),
     viewer: { url: './study.viewer.js', global: 'StudyViewer' },
     fetchText: async () => DM.text,
     folders: BUNDLED,
-    portfolioIndex: true
+    portfolioIndex
   });
   return app;
 }
@@ -93,7 +103,7 @@ const until = async (test) => {
 const listedBy = async (fetch) => {
   mounted(fetch);
   app.select(STUDIES_VIEW_ID);
-  await until(() => !app.portfolio().busy);
+  await until(() => !app.portfolio().loading);
 };
 const study = (over = {}) => ({
   id: 'SIM-TWO',
@@ -115,7 +125,9 @@ describe('the Studies view, listed from the portfolio index', () => {
       vi.fn((url) => (url === PORTFOLIO_ADDRESS ? waiting : Promise.resolve(siteResponse(url))))
     );
     app.select(STUDIES_VIEW_ID);
-    expect(app.portfolio().busy).toBe(PORTFOLIO_LOADING);
+    expect(app.portfolio().loading).toBe(PORTFOLIO_LOADING);
+    // Its own line, never another source's busy sentence.
+    expect(app.portfolio().busy).toBe('');
     expect(rows()).toEqual(['demo:one']);
     const busy = [...document.querySelectorAll('.sva-studies-lede')].find(
       (line) => line.textContent === PORTFOLIO_LOADING
@@ -126,8 +138,82 @@ describe('the Studies view, listed from the portfolio index', () => {
     app.portfolio();
     expect(fetch.mock.calls.filter(([url]) => url === PORTFOLIO_ADDRESS)).toHaveLength(1);
     answer(siteResponse(PORTFOLIO_ADDRESS));
-    await until(() => !app.portfolio().busy);
+    await until(() => !app.portfolio().loading);
     expect(rows()).toEqual(['demo:one', `folder:${fixture.id}`]);
+  });
+
+  it('APP-STUDY-020: the line saying the list is being read never takes another source’s busy sentence, and is never said under the chip', async () => {
+    const said = { busy: 'Opening READY-A…' };
+    const library = {
+      name: 'sim',
+      source: {
+        id: 'sim',
+        label: 'Simulate',
+        render() {},
+        studies: {
+          list: () => ({
+            studies: [{ id: 'preset:a', name: 'READY-A', kind: 'Simulated', open: () => {} }],
+            ...said
+          })
+        }
+      }
+    };
+    let answer;
+    const waiting = new Promise((resolve) => {
+      answer = resolve;
+    });
+    mounted(
+      vi.fn((url) => (url === PORTFOLIO_ADDRESS ? waiting : Promise.resolve(siteResponse(url)))),
+      { libraries: [library] }
+    );
+    await app.ready;
+    expect(app.portfolio().busy).toBe('Opening READY-A…');
+    expect(app.portfolio().loading).toBe(PORTFOLIO_LOADING);
+    said.busy = '';
+    // The reader chooses the other source's study from the chip: nothing about
+    // the folder studies' list is said under the chip while it opens.
+    q('[data-action="study-chip"]').click();
+    expect(q('.sva-chip-menu .sva-chip-busy').textContent).toBe(PORTFOLIO_LOADING);
+    said.busy = 'Opening READY-A…';
+    q('.sva-chip-item[data-study="preset:a"]').click();
+    app.retag();
+    expect(q('.sva-chip-slot .sva-chip-said').textContent).toBe('Opening READY-A…');
+    said.busy = '';
+    app.retag();
+    expect(q('.sva-chip-slot .sva-chip-said')).toBeNull();
+    answer(siteResponse(PORTFOLIO_ADDRESS));
+    await until(() => !app.portfolio().loading);
+  });
+
+  it(`APP-STUDY-020: gives the index ${PORTFOLIO_TIME_LIMIT_MS / 1000} seconds to arrive, then lists the bundled studies with a plain sentence why, and a late answer changes nothing`, async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    let answer;
+    const never = new Promise((resolve) => {
+      answer = resolve;
+    });
+    mounted(
+      vi.fn((url) => (url === PORTFOLIO_ADDRESS ? never : Promise.resolve(siteResponse(url))))
+    );
+    app.select(STUDIES_VIEW_ID);
+    expect(app.portfolio().loading).toBe(PORTFOLIO_LOADING);
+    await vi.advanceTimersByTimeAsync(PORTFOLIO_TIME_LIMIT_MS - 1);
+    expect(app.portfolio().loading).toBe(PORTFOLIO_LOADING);
+    expect(app.portfolio().note).toBe('');
+    await vi.advanceTimersByTimeAsync(1);
+    const note = `The folder studies listed are the ones bundled with this page. ${portfolioTooSlow(PORTFOLIO_ADDRESS)}`;
+    expect(note).toBe(
+      `The folder studies listed are the ones bundled with this page. The portfolio index (${PORTFOLIO_ADDRESS}) took too long: it did not arrive within 10 seconds.`
+    );
+    expect(app.portfolio().loading).toBe('');
+    expect(app.portfolio().note).toBe(note);
+    expect(rows()).toEqual(['demo:one', `folder:${fixture.id}`]);
+    expect(document.querySelectorAll('[data-note="portfolio-fallback"]')).toHaveLength(1);
+    // The index arrives late, listing another study: nothing changes.
+    answer(siteWith({ ...bundledIndex, studies: [study({ id: 'SIM-LATE' })] })(PORTFOLIO_ADDRESS));
+    await vi.advanceTimersByTimeAsync(PORTFOLIO_TIME_LIMIT_MS);
+    expect(app.portfolio().note).toBe(note);
+    expect(rows()).toEqual(['demo:one', `folder:${fixture.id}`]);
+    expect(q(`[aria-label="Open ${fixture.name}"]`)).not.toBeNull();
   });
 
   it('APP-STUDY-020: lists the bundled index’s study after the other studies, with the Folder pill, its phase, the simulated marking and its snapshot dates, and opens it', async () => {
@@ -197,7 +283,44 @@ describe('the Studies view, listed from the portfolio index', () => {
     const item = q('.sva-chip-item[data-study="folder:SIM-TWO"]');
     expect(item.disabled).toBe(true);
     expect(item.title).toBe(said);
+    // The reason is in small visible words too, not only on hover.
+    expect(item.querySelector('.sva-chip-why').textContent).toBe(said);
     expect(q(`.sva-chip-item[data-study="folder:${fixture.id}"]`).disabled).toBe(false);
+    expect(
+      q(`.sva-chip-item[data-study="folder:${fixture.id}"]`).querySelector('.sva-chip-why')
+    ).toBeNull();
+  });
+
+  it('APP-STUDY-020: styles a study that cannot be opened as one: no pointer, no hover highlight, dimmed; its long reason wraps', () => {
+    expect(STYLES).toContain('.sva-chip-item:disabled{cursor:default;opacity:.6}');
+    expect(STYLES).toContain('.sva-chip-item:disabled:hover{background:none}');
+    expect(STYLES).toMatch(/\.sva-chip-why\{[^}]*overflow-wrap:anywhere/);
+    expect(STYLES).toMatch(/\.sva-studies-why\{[^}]*overflow-wrap:anywhere/);
+  });
+
+  it('APP-STUDY-020: when the chip’s list opens, puts focus on the first study that can be opened', async () => {
+    // No demo study, so the list starts with the two that cannot be opened.
+    mounted(
+      siteWith({
+        ...bundledIndex,
+        studies: [
+          study({ id: 'SIM-A', run: { published: false, snapshots: [] } }),
+          study({ id: 'SIM-B', path: '../away' }),
+          study({ id: 'SIM-C' })
+        ]
+      }),
+      { demo: null }
+    );
+    app.portfolio();
+    await until(() => !app.portfolio().loading);
+    q('[data-action="study-chip"]').click();
+    const items = [...document.querySelectorAll('.sva-chip-item')];
+    expect(items.map((item) => [item.dataset.study, item.disabled])).toEqual([
+      ['folder:SIM-A', true],
+      ['folder:SIM-B', true],
+      ['folder:SIM-C', false]
+    ]);
+    expect(document.activeElement).toBe(items[2]);
   });
 
   it('APP-STUDY-020: lists a study whose path is refused as a problem, with the reason, and never fetches from it', async () => {
@@ -212,6 +335,37 @@ describe('the Studies view, listed from the portfolio index', () => {
       `Listed in the portfolio, but it cannot be opened: its folder's path (../elsewhere) is refused: it holds "..".`
     );
     expect(fetch.mock.calls.map(([url]) => url)).toEqual([PORTFOLIO_ADDRESS]);
+  });
+
+  it('APP-STUDY-020: says where a study’s rows come from when it is not simulated', async () => {
+    await listedBy(
+      siteWith({
+        ...bundledIndex,
+        studies: [
+          study({
+            id: 'SIM-PUB',
+            origin: 'public',
+            run: { published: true, snapshots: ['2020-01-31'] }
+          })
+        ]
+      })
+    );
+    const entry = app.portfolio().studies.find((one) => one.id === 'folder:SIM-PUB');
+    expect(entry.about).toBe('Phase 3. Origin: public. Snapshot 2020-01-31.');
+    expect(q('.sva-studies-row[data-study="folder:SIM-PUB"]').textContent).toContain(
+      'Origin: public.'
+    );
+  });
+
+  it('APP-STUDY-020: reads the index with the fetch handed in as portfolioIndex: {fetch}, and not the page’s own', async () => {
+    const own = vi.fn(async (url) => siteResponse(url));
+    const handed = siteWith({ ...bundledIndex, studies: [study({ id: 'SIM-HANDED' })] });
+    mounted(own, { portfolioIndex: { fetch: handed } });
+    app.select(STUDIES_VIEW_ID);
+    await until(() => !app.portfolio().loading);
+    expect(handed.mock.calls.map(([url]) => url)).toEqual([PORTFOLIO_ADDRESS]);
+    expect(own.mock.calls.map(([url]) => url)).not.toContain(PORTFOLIO_ADDRESS);
+    expect(rows()).toEqual(['demo:one', 'folder:SIM-HANDED']);
   });
 
   it('APP-STUDY-020: shows every text from the index as text, never as markup', async () => {
@@ -241,15 +395,24 @@ describe('the Studies view, listed from the portfolio index', () => {
       ],
       [siteWith('{ not json'), `${PORTFOLIO_ADDRESS} is not a portfolio index: it is not JSON.`],
       [
+        siteWith({ ...bundledIndex, studies: 'none' }),
+        `${PORTFOLIO_ADDRESS} is not a portfolio index this reader knows: it lists no studies.`
+      ],
+      [
         vi.fn(async (url) => {
-          if (url === PORTFOLIO_ADDRESS) throw new Error('the network is down.');
+          if (url === PORTFOLIO_ADDRESS) throw new TypeError('Failed to fetch');
           return siteResponse(url);
         }),
-        `The portfolio index (${PORTFOLIO_ADDRESS}) could not be read: the network is down.`
+        `The portfolio index (${PORTFOLIO_ADDRESS}) could not be read: the network did not answer.`
       ]
     ]) {
       await listedBy(fetch);
-      const note = `The folder studies listed are the ones bundled with this page, because the portfolio index could not be read. ${reason}`;
+      // Said once, in plain words: never the browser's own.
+      const note = `The folder studies listed are the ones bundled with this page. ${reason}`;
+      expect(note).not.toContain('Failed to fetch');
+      expect(note.match(/could not be read/g) || []).toHaveLength(
+        reason.includes('could not be read') ? 1 : 0
+      );
       expect(app.portfolio().note).toBe(note);
       expect(app.portfolio().problem).toBe('');
       expect(rows()).toEqual(['demo:one', `folder:${fixture.id}`]);

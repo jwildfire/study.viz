@@ -280,4 +280,20 @@ test.describe('the built site', () => {
     await expect(page.locator('.sva-explore-body [data-group]')).toHaveCount(6);
     expect(errors).toEqual([]);
   });
+
+  test('APP-STUDY-020: when the portfolio index cannot be read, the Studies view lists the bundled study with one line naming HTTP 404, and the study still opens', async ({
+    page
+  }) => {
+    await page.route('**/studies/portfolio.json', (route) => route.fulfill({ status: 404 }));
+    await page.setViewportSize({ width: 1440, height: 810 });
+    await page.goto('/_site/#studies');
+    await page.evaluate('window.__safetyVizApp.ready');
+    const note = page.locator('[data-note="portfolio-fallback"]');
+    await expect(note).toHaveCount(1);
+    await expect(note).toContainText('HTTP 404');
+    const row = page.locator('.sva-studies-row[data-study="folder:SIM-ALXN1840-WD-204"]');
+    await row.getByRole('button', { name: 'Open SIM-ALXN1840-WD-204' }).click();
+    await expect(page.locator('.sva-chip-name')).toHaveText('SIM-ALXN1840-WD-204');
+    await expect(page.locator('.sva-explore-body [data-group]')).toHaveCount(6);
+  });
 });
