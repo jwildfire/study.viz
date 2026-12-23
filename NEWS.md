@@ -29,7 +29,7 @@ Run all twelve of gsm's site metrics on a ready-made monitoring study in the RBQ
 
 ## Tests and provenance
 
-614 unit tests pass, and 132 browser tests are listed, run on the pull request by GitHub's Linux runner. The chart bundle is safety.viz v1.14.0's released bundle. Beside it: bio.viz v0.3.0, gsm.bio v0.3.0's statistics, gsm.viz v2.4.1, the workflows of gsm.mapping v1.1.6, gsm.kri v1.7.0 and gsm.reporting v1.1.7, and study.builder v0.8.1, copied from its release tag, whose simulator is a modified copy of gsm.datasim 2.1.0. Release preparation: [#72](https://github.com/jwildfire/study.viz/issues/72).
+614 unit tests and 132 browser tests pass. The chart bundle is safety.viz v1.14.0's released bundle. Beside it: bio.viz v0.3.0, gsm.bio v0.3.0's statistics, gsm.viz v2.4.1, the workflows of gsm.mapping v1.1.6, gsm.kri v1.7.0 and gsm.reporting v1.1.7, and study.builder v0.8.1, copied from its release tag, whose simulator is a modified copy of gsm.datasim 2.1.0. Release preparation: [#72](https://github.com/jwildfire/study.viz/issues/72).
 
 # study.viz v0.1.0
 
