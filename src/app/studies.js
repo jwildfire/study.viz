@@ -117,9 +117,24 @@ export const FOLDER_STUDIES = [
       'Converted by scripts/folder-study.mjs from the copy of study.builder under ' +
       'site/vendor/study.builder (protocols/alexion-wilsons.study.json.gz): its latest ' +
       'snapshot only. Simulated on the schedule of the example protocol ALXN1840-WD-204; ' +
-      'every row is synthetic.'
+      'every row is synthetic.',
+    // Said beside what the charts read when the study is open (folder-view.js).
+    chartsNote:
+      'The labs table (ADaM_ADLB) names panels of tests, not single tests, has no units and ' +
+      'one reference range for every row: the lab charts show the layout, not lab results.'
   }
 ];
+
+/**
+ * What the page says about the charts of a study read from a folder, by the
+ * study id its folder's index gives, or '' when it says nothing.
+ * @param {string} studyId The study's id, as its index gives it.
+ * @returns {string} The sentence.
+ */
+export const chartsNoteOf = (studyId) => {
+  const study = FOLDER_STUDIES.find((one) => one.id === studyId);
+  return study && typeof study.chartsNote === 'string' ? study.chartsNote : '';
+};
 
 /**
  * The portfolio index the site build bundles beside the study folders, written
