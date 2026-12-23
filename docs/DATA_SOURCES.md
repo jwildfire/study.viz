@@ -660,9 +660,10 @@ SIM-ALXN1840-WD-204, at `site/studies/SIM-ALXN1840-WD-204/`. It is laid out as
 - study.builder made the study with the same modified copy of gsm.datasim as
   the ready-made studies above, so what is said there of it holds here.
 - It followed the example protocol ALXN1840-WD-204, made from CDISC's example
-  study definition, so the protocol's attribution and licence above go with it.
-  Its settings name the therapeutic area Oncology, where the
-  protocol's indication is Wilson's disease: the simulator has three areas.
+  study definition, so the protocol's attribution and license above go with it.
+  The protocol is for Wilson's disease, but the study's settings say Oncology:
+  the simulator offers three therapeutic areas, and none of them is Wilson's
+  disease.
 
 It is not among the eleven datasets above.
 

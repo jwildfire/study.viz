@@ -39,15 +39,20 @@ studies/<study id>/
 | `4_reporting/4_3_results`   | 4.3 Results    | Reported results                                             |
 | `5_displays`                | 5 Displays     | Tables and figures as data                                   |
 
-The converter lists all eight folders in every snapshot, in this order, even when
-one is empty. A reader takes an index that lists only some of them: a folder that
-is not listed is absent from the study, not an error.
-Each file is named by its table's id: `ADaM_ADSL.csv`.
+A writer lists a snapshot's folders in this order and leaves out a folder with no
+tables. A reader takes an index that lists any of them: a folder that is not
+listed is absent from the study, not an error, and a listed folder with no
+tables is shown as empty. A reader knows a folder by its `path`; a different or
+missing folder `id`, and the index's `label`, change nothing, and the app shows
+its own label from the table above. Each file is named by its table's id, a plain
+name with `.csv` after it: `ADaM_ADSL.csv`.
 
 ## The index
 
 `index.json` names its format, `study.portfolio/index/1`, and lists every
-snapshot, oldest first, with every table in it:
+snapshot, oldest first and one to a date, with every table in it. This example
+is illustrative, its values made up; the fields are in the order a writer puts
+them:
 
 ```json
 {
@@ -66,13 +71,22 @@ snapshot, oldest first, with every table in it:
           "tables": [
             {
               "id": "ADaM_ADSL",
-              "source_id": "ADaM_ADSL",
               "file": "ADaM_ADSL.csv",
               "label": "Participant-level analysis dataset",
               "rows": 20,
-              "columns": [{ "name": "USUBJID", "type": "string" }],
+              "columns": ["STUDYID", "USUBJID", "ARM"],
               "bytes": 4321,
               "sha256": "…64 hex digits…"
+            },
+            {
+              "id": "Operations_SITE",
+              "file": "Operations_SITE.csv",
+              "label": "Sites",
+              "rows": 4,
+              "columns": ["SITEID", "COUNTRY"],
+              "bytes": 120,
+              "sha256": "…64 hex digits…",
+              "source_id": "Mapped_SITE"
             }
           ]
         }
@@ -82,27 +96,39 @@ snapshot, oldest first, with every table in it:
 }
 ```
 
-- `source_id` is the table's name where it came from; `id` is its name here.
+- `id` is the table's name here, and `file` is exactly `<id>.csv`.
+- `columns` lists the column names in the order the file has them; `rows` is a
+  count of rows, not counting the header.
+- `source_id` is the table's name where it came from. A writer puts it last, and
+  only where that name differs from `id`; a table without one came under the same
+  name.
 - `bytes` and `sha256` are the file's size and checksum. The reader refuses a
   table that does not match them.
+- A reader passes over any field it does not know, at any level.
 - The one module that knows this shape is
   [`src/app/folder-study.js`](../src/app/folder-study.js): the app reads with it
   and the converter writes with it.
 
 ## How the app reads it
 
-- The app reads the index, then every table of the latest snapshot, all at once.
-  The tables viewer is handed a study whole and shows only tables it has the
-  text of, so a table cannot be read later, when it is opened. The reader takes
-  a date to read an earlier snapshot; the app does not offer one yet.
+- The app reads the index, then downloads every table of the latest snapshot
+  when the study opens, six at a time. The tables viewer is given the whole study
+  at once, so a table cannot yet be fetched only when it is clicked. The reader
+  takes a date to read an earlier snapshot; the app does not offer one yet.
 - A missing index, a format it does not know, an index of the wrong shape, a
   missing table, or a table whose size or checksum does not match each stops the
   read with a sentence that names the file. The Studies view shows it.
-- Checksums are checked with the browser's Web Crypto. Where a page has none
-  (a page opened from a file in some browsers), sizes are still checked, and the
-  study's Checksums line says they were not.
-- The raw tables become the files in use, as a gsm study's raw files do. The
-  other tables are shown in the tables viewer only.
+- Before it asks for any table, the reader checks the snapshot against its
+  limits, which are provisional: at most 500 tables, at most 64 MiB a table, and
+  at most 256 MiB in all. Every `rows` and `bytes` must be a whole number. A
+  snapshot over a limit stops the read with a sentence that says which.
+- Every table's size is checked. Its checksum is checked with the browser's Web
+  Crypto, where the page has it; where it has none (a page served over plain
+  http from another machine), the study's Checksums line says the checksums were
+  not checked.
+- The raw tables are what the charts read, as a gsm study's raw files are. The
+  other tables are shown in the tables viewer only. A study with no `1_raw`
+  folder still opens in the tables viewer, with nothing for the charts.
 - The app computes nothing from the tables: no statistics run in study.viz's
   JavaScript.
 
@@ -119,23 +145,30 @@ npm run folder-study:check                         # the fixture is what the scr
 node scripts/folder-study.mjs --in <file.study.json.gz> --out <folder>   # convert another
 ```
 
-The converter always writes the same bytes from the same file, and stops at a
-table it has no rule for, naming it. Which folder each table goes in, and its
-name there:
+When it converts another study, the index's `source.note` names the input by its
+file name only, never by the folder it was in.
 
-| study.builder's table                                                       | Folder                 | Name here                 |
-| --------------------------------------------------------------------------- | ---------------------- | ------------------------- |
-| `Raw_*`                                                                     | `1_raw`                | kept                      |
-| `SDTM_*`                                                                    | `2_1_sdtm`             | kept                      |
-| `Mapped_QUERY`, `_DATAENT`, `_DATACHG`, `_SITE`, `_COUNTRY`, `_STUDY`       | `2_2_operations`       | `Operations_<TABLE>`      |
-| Other `Mapped_*`                                                            | `2_2_operations`       | kept (flagged)            |
-| study.builder's ADaM tables                                                 | `3_adam`               | `ADaM_<NAME>`, upper case |
-| `Admiral_*`                                                                 | `3_adam`               | kept (flagged)            |
-| `Analysis_AESummary`, `Analysis_AESummaryByArm`, `Analysis_EfficacySummary` | `4_1_ard`              | kept                      |
-| `Analysis_kri*_Summary`                                                     | `4_2_metrics`          | kept                      |
-| `Analysis_kri*_Input`                                                       | `4_2_metrics`          | kept (flagged)            |
-| `Reporting_*`                                                               | `4_3_results`          | kept                      |
-| Anything else                                                               | none: the script stops | —                         |
+The converter always writes the same bytes from the same file, and stops at a
+table it has no rule for, naming it. It also refuses a built study with no
+snapshot date written YYYY-MM-DD, a table with no text, and an index the reader
+would refuse, and it writes nothing if any file would land outside the study
+folder. `npm run folder-study:check` says to remove any file in the served
+folder that the converter does not write; the site copies only `index.json` and
+the tables it lists. Which folder each table goes in, and its name there:
+
+| study.builder's table                                                        | Folder                      | Name here                 |
+| ---------------------------------------------------------------------------- | --------------------------- | ------------------------- |
+| `Raw_*`                                                                      | `1_raw`                     | kept                      |
+| `SDTM_*`                                                                     | `2_standard/2_1_sdtm`       | kept                      |
+| `Mapped_QUERY`, `_DATAENT`, `_DATACHG`, `_SITE`, `_COUNTRY`, `_STUDY`        | `2_standard/2_2_operations` | `Operations_<TABLE>`      |
+| Other `Mapped_*` (`Mapped_SUBJ`, `Mapped_VISIT`, `Mapped_VS` in the fixture) | `2_standard/2_2_operations` | kept (flagged)            |
+| study.builder's ADaM tables                                                  | `3_adam`                    | `ADaM_<NAME>`, upper case |
+| `Admiral_*`                                                                  | `3_adam`                    | kept (flagged)            |
+| `Analysis_AESummary`, `Analysis_AESummaryByArm`, `Analysis_EfficacySummary`  | `4_reporting/4_1_ard`       | kept                      |
+| `Analysis_kri*_Summary`                                                      | `4_reporting/4_2_metrics`   | kept                      |
+| `Analysis_kri*_Input`                                                        | `4_reporting/4_2_metrics`   | kept (flagged)            |
+| `Reporting_*`                                                                | `4_reporting/4_3_results`   | kept                      |
+| Anything else                                                                | none: the script stops      | —                         |
 
 ## Flagged choices
 
@@ -153,9 +186,10 @@ Each of these was a judgment call, open to change with the contract:
 - `Analysis_kri*_Input` tables go in `4_2_metrics`, beside their metrics.
 - Only the latest snapshot is written. The built study's earlier snapshots (two
   for the fixture) are left out, so the fixture's index lists one.
-- `2_1_sdtm` and `5_displays` are empty in the fixture: study.builder makes no
-  SDTM or display tables. The tables viewer shows no group for an empty folder.
-- study.builder's ADaM tables are already named `ADaM_<NAME>`, so their
-  `source_id` and `id` are the same.
-- Only the raw tables become the app's files in use, so no safety chart is drawn
-  from the folder study's ADaM tables.
+- `2_standard/2_1_sdtm` and `5_displays` are left out of the fixture's index:
+  the fixture was built without SDTM tables, and study.builder makes no display
+  tables.
+- study.builder's ADaM tables are already named `ADaM_<NAME>`, so they have no
+  `source_id`. In the fixture only the three renamed operations tables have one.
+- Only the raw tables are what the charts read, so no safety chart is drawn from
+  the folder study's ADaM tables.
