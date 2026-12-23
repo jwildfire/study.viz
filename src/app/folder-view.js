@@ -31,7 +31,7 @@ export const folderStudyId = (study) => `folder:${study.id}`;
  * @param {Object} study The study as the page was given it: `{id, name, about, origin, base}`.
  * @param {Object} read The study as folder-study.js read it.
  * @param {{files: Array, left: Array}} [placed] What the charts read of it (folder-charts.js), when already worked out.
- * @returns {Object} The page's `named` for the study, with `folder`, the study the viewer shows, `charts`, what the charts read of it (`{read, left, note}`, or null when they read none of it), and `origin`, as the page was given it ('simulated' makes its downloads say so).
+ * @returns {Object} The page's `named` for the study, with `folder`, the study the viewer shows, `charts`, what the charts read of it (`{read, left, notes}`, `notes` the sentences to bear in mind as they are read, or null when they read none of it), and `origin`, as the page was given it ('simulated' makes its downloads say so).
  */
 export function folderNamed(study, read, placed = chartFilesOf(read.tables)) {
   const filled = read.folders.filter((folder) => folder.count > 0).length;
@@ -40,7 +40,7 @@ export function folderNamed(study, read, placed = chartFilesOf(read.tables)) {
       ? {
           read: chartsReadSaid(placed.files),
           left: placed.left.map((one) => ({ ...one })),
-          note: chartsNoteOf(read.studyId)
+          notes: chartsNoteOf(read.studyId)
         }
       : null;
   // What the charts read, what they leave out and why, and what to bear in
@@ -49,7 +49,7 @@ export function folderNamed(study, read, placed = chartFilesOf(read.tables)) {
     ? [
         { label: 'Charts read', value: charts.read || 'None of its tables' },
         ...charts.left.map((one) => ({ label: 'Not charted', value: `${one.id}: ${one.why}` })),
-        ...(charts.note ? [{ label: 'About the charts', value: charts.note }] : [])
+        ...charts.notes.map((one) => ({ label: 'About the charts', value: one }))
       ]
     : [];
   return {

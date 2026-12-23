@@ -254,7 +254,7 @@ test.describe('the built site', () => {
     expect(errors).toEqual([]);
   });
 
-  test('APP-STUDY-021, APP-STUDY-022: on the site’s root page the folder study’s 3 ADaM tables are what the charts read: 15 of 18 charts ready, an adverse events chart drawn, the hepatic explorer naming what it lacks, and the charts its open risks touch drawn as its tables say, with no console errors and no failed request', async ({
+  test('APP-STUDY-021, APP-STUDY-022: on the site’s root page the folder study’s 3 ADaM tables are what the charts read: 15 of 18 charts ready, an adverse events chart drawn, the hepatic explorer naming what it lacks, and the charts its tables bear on drawn as the tables say, with no console errors and no failed request', async ({
     page
   }) => {
     test.setTimeout(60000);
@@ -279,10 +279,18 @@ test.describe('the built site', () => {
     await expect(page.locator('.sva-count')).toHaveText(
       '15 of 18 charts supported by the loaded data'
     );
-    // What the charts read, and the bundled study's labs caveat, above the viewer.
+    // What the charts read, and what the page says of the bundled study's
+    // charts (labs, vital signs, adverse events), above the viewer.
     await expect(page.locator('.sva-folder-charts')).toHaveText([
       'Charts read: ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG.',
-      /^The labs table \(ADaM_ADLB\) names panels of tests, not single tests, has no units and one reference range for every row: the lab charts show the layout, not lab results\.$/
+      /^The labs table \(ADaM_ADLB\) names panels of tests, not single tests, has no units and one reference range for every row: the lab charts show the layout, not lab results\./
+    ]);
+    await expect(page.locator('.sva-folder-charts .sva-callout-line')).toHaveText([
+      /^The labs table \(ADaM_ADLB\) /,
+      /^It has no single tests such as ALT, Total bilirubin or Creatinine/,
+      /^The vital signs \(ADaM_ADVS\) change from visit to visit more than a person can/,
+      /^The participant profile leaves every vital sign out/,
+      /^16 of the 42 adverse events start before day 1/
     ]);
     const item = (id) => page.locator(`.sva-item[data-view="${id}"]`);
     const tab = (domain) => page.locator(`.sva-tab[data-domain="${domain}"]`);

@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import manifest from '../../../src/data/portfolio.json';
 import { mountApp } from '../../../src/app/page.js';
 import { STUDIES_VIEW_ID } from '../../../src/app/portfolio.js';
-import { FOLDER_STUDIES } from '../../../src/app/studies.js';
+import { FOLDER_STUDIES, chartsNoteOf } from '../../../src/app/studies.js';
+import { parseCsv } from '../../../src/app/parse.js';
 import { makeIndex, readFolderStudy } from '../../../src/app/folder-study.js';
 import { folderNamed } from '../../../src/app/folder-view.js';
 import { chartData } from '../../../src/app/charts.js';
@@ -35,9 +36,20 @@ const FOLDERS = [
 ];
 const fixtureIndex = JSON.parse(readFileSync(path.join(fixture.source, 'index.json'), 'utf8'));
 const { needs } = JSON.parse(readFileSync(path.join(root, 'site/rbqm/needs.json'), 'utf8'));
-const CAVEAT =
+// What the page says of the bundled study's charts, one sentence a line (studies.js).
+const CAVEAT = [
   'The labs table (ADaM_ADLB) names panels of tests, not single tests, has no units and one ' +
-  'reference range for every row: the lab charts show the layout, not lab results.';
+    'reference range for every row: the lab charts show the layout, not lab results.',
+  'It has no single tests such as ALT, Total bilirubin or Creatinine, so the three charts that ' +
+    'need them cannot be drawn from it.',
+  "The vital signs (ADaM_ADVS) change from visit to visit more than a person can (one participant's " +
+    "height runs from 153.3 to 190.2 cm, another's weight from 81.5 to 101.1 kg) and have no " +
+    'reference range: the labs-and-vitals charts show their layout too, not results.',
+  'The participant profile leaves every vital sign out, as it keeps only measures with an upper ' +
+    'limit of normal.',
+  '16 of the 42 adverse events start before day 1 (the earliest on day -28) and the table has no ' +
+    'treatment-emergent flag: the adverse event explorer and timelines count them all.'
+];
 const FOUR_FACTS = [
   { label: 'Read from', value: `A study folder (${fixture.id})` },
   { label: 'Snapshot', value: '2012-03-31' },
@@ -255,19 +267,23 @@ describe('a study read from a folder', () => {
     expect(current.facts).toEqual([
       ...FOUR_FACTS,
       { label: 'Charts read', value: 'ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG' },
-      { label: 'About the charts', value: CAVEAT }
+      ...CAVEAT.map((value) => ({ label: 'About the charts', value }))
     ]);
     expect(app.state.named.charts).toEqual({
       read: 'ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG',
       left: [],
-      note: CAVEAT
+      notes: CAVEAT
     });
     expect(app.state.selected).toBe('data');
     const said = [...document.querySelectorAll('.sva-folder-charts')];
     expect(said.map((one) => [one.dataset.kind, one.textContent])).toEqual([
       ['info', 'Charts read: ADaM_ADSL, ADaM_ADAE, ADaM_ADLB with ADaM_ADVS, ADaM_ADEG.'],
-      ['warning', CAVEAT]
+      ['warning', CAVEAT.join('')]
     ]);
+    // One warning note, each sentence a line of its own.
+    expect(
+      [...said[1].querySelectorAll('.sva-callout-line')].map((one) => one.textContent)
+    ).toEqual(CAVEAT);
     expect(document.querySelector('.sva-explore-support summary').textContent).toBe(
       '15 of 18 charts ready. What each tab says'
     );
@@ -375,7 +391,7 @@ describe('a study read from a folder', () => {
     expect(support).toEqual(supportOf(raw.tables, needs));
   });
 
-  it('APP-STUDY-022: the bundled study’s open risks are drawn as its tables say: one arm, events before day 1 and no treatment-emergent flag, a baseline flag blank in most ECG rows, and vitals with no reference range', async () => {
+  it('APP-STUDY-022: the bundled study’s charts are drawn as its tables say: one arm, every event row handed on with no treatment-emergent flag, the ECG baseline flag on one Day 1 record per participant and test, and vitals with no reference range', async () => {
     vi.stubGlobal('fetch', repoFetch);
     globalThis.StudyViewer = { mount: vi.fn() };
     mounted({ folders: FOLDERS, ...ALL_CHARTS });
@@ -387,22 +403,85 @@ describe('a study read from a folder', () => {
     // One arm only.
     expect(new Set(files.subject.rows.map((row) => row.ARM))).toEqual(new Set(['Treatment']));
     // Time to event: every event row is handed on, those before day 1 too; no
-    // treatment-emergent flag is there to filter on, and none is made.
+    // treatment-emergent flag is there to filter on, and none is made. The
+    // chart itself leaves out those before day 1, and says so (the browser test).
     expect(status['time-to-event'].state).toBe('ready');
     expect(files.ae.columns).not.toContain('TRTEMFL');
     const tte = chartData('time-to-event', files, mappings, app.manifest);
     expect(tte.events).toHaveLength(files.ae.rows.length);
     expect(tte.events.some((row) => Number(row.ASTDY) < 1)).toBe(true);
     expect(tte.population).toBe(files.subject.rows);
-    // QT explorer: ready on the ECG rows as they are, the baseline flag blank in most.
+    // QT explorer: ready on the ECG rows as they are. The baseline flag marks
+    // one Day 1 record per participant and test, as ADaM does: BASE is the
+    // result there, and the change is the result less BASE on every row.
     expect(status['qt-explorer'].state).toBe('ready');
-    const blank = files.eg.rows.filter((row) => row.ABLFL === '').length;
-    expect(blank).toBeGreaterThan(files.eg.rows.length / 2);
+    const flagged = files.eg.rows.filter((row) => row.ABLFL === 'Y');
+    expect(flagged).toHaveLength(36);
+    expect(new Set(flagged.map((row) => `${row.USUBJID} ${row.TEST}`)).size).toBe(36);
+    expect(new Set(flagged.map((row) => row.USUBJID)).size).toBe(12);
+    expect(new Set(flagged.map((row) => row.TEST)).size).toBe(3);
+    expect(new Set(flagged.map((row) => row.VISIT))).toEqual(new Set(['Day 1']));
+    for (const row of flagged) expect(row.BASE).toBe(row.STRESN);
+    for (const row of files.eg.rows) {
+      expect(Number(row.CHG)).toBeCloseTo(Number(row.STRESN) - Number(row.BASE), 6);
+    }
     expect(chartData('qt-explorer', files, mappings, app.manifest)).toBe(files.eg.rows);
     // Participant profile: ready, the vitals rows with no reference range handed on as they are.
     expect(status['participant-profile'].state).toBe('ready');
     const vitals = files.bds.rows.filter((row) => row.STNRHI === '');
     expect(vitals).toHaveLength(544);
+  });
+
+  it('APP-STUDY-021: each number the page says of the bundled study’s charts is what its 3_adam tables hold', () => {
+    const dir = path.join(
+      root,
+      fixture.source,
+      'snapshots',
+      fixtureIndex.snapshots.at(-1).date,
+      '3_adam'
+    );
+    const table = (id) => parseCsv(readFileSync(path.join(dir, `${id}.csv`), 'utf8')).rows;
+    const [labs, vitals, events] = ['ADaM_ADLB', 'ADaM_ADVS', 'ADaM_ADAE'].map(table);
+    // Labs: panels, no units, one range for every row, and none of the single tests the three charts need.
+    expect(new Set(labs.map((row) => row.STRESU))).toEqual(new Set(['']));
+    expect(new Set(labs.map((row) => `${row.STNRLO} to ${row.STNRHI}`))).toEqual(
+      new Set(['10 to 50'])
+    );
+    const tests = new Set(labs.map((row) => row.TEST));
+    expect(tests.size).toBe(5);
+    for (const one of ['ALT', 'Total bilirubin', 'Creatinine']) expect(tests.has(one)).toBe(false);
+    expect(CAVEAT[1]).toContain('ALT, Total bilirubin or Creatinine');
+    // Vital signs: no range in any row, and the two participants the sentence names.
+    expect(vitals).toHaveLength(544);
+    expect(vitals.every((row) => row.STNRLO === '' && row.STNRHI === '')).toBe(true);
+    const spans = (test) => {
+      const by = new Map();
+      for (const row of vitals.filter((one) => one.TEST === test)) {
+        by.set(row.USUBJID, [...(by.get(row.USUBJID) || []), Number(row.STRESN)]);
+      }
+      return [...by.values()].map((values) => [Math.min(...values), Math.max(...values)]);
+    };
+    expect(spans('Height')).toContainEqual([153.3, 190.2]);
+    expect(spans('Weight')).toContainEqual([81.5, 101.1]);
+    expect(new Set(vitals.filter((row) => row.TEST === 'Height').map((row) => row.STRESU))).toEqual(
+      new Set(['cm'])
+    );
+    expect(new Set(vitals.filter((row) => row.TEST === 'Weight').map((row) => row.STRESU))).toEqual(
+      new Set(['kg'])
+    );
+    expect(CAVEAT[2]).toContain('153.3 to 190.2 cm');
+    expect(CAVEAT[2]).toContain('81.5 to 101.1 kg');
+    // Adverse events: 16 of 42 before day 1, the earliest on day -28, and no flag to tell them apart.
+    expect(events).toHaveLength(42);
+    const before = events.filter((row) => Number(row.ASTDY) < 1);
+    expect(before).toHaveLength(16);
+    expect(Math.min(...events.map((row) => Number(row.ASTDY)))).toBe(-28);
+    expect(Object.keys(events[0])).not.toContain('TRTEMFL');
+    expect(CAVEAT[4]).toMatch(
+      /^16 of the 42 adverse events start before day 1 \(the earliest on day -28\)/
+    );
+    // The page says what studies.js says.
+    expect(chartsNoteOf(fixture.id)).toEqual(CAVEAT);
   });
 
   it('APP-STUDY-014: the files the app offers for download from a simulated folder study say so in their names, and from one of no stated origin keep theirs', async () => {

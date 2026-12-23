@@ -261,8 +261,15 @@ function folderCharts(named) {
     ...charts.left.map((one) =>
       note({ className: 'sva-folder-charts', say: `Not charted: ${one.id}: ${one.why}` })
     ),
-    ...(charts.note
-      ? [note({ kind: 'warning', className: 'sva-folder-charts', say: charts.note })]
+    // Its sentences, each on a line of its own, in one warning note.
+    ...(charts.notes.length
+      ? [
+          note({
+            kind: 'warning',
+            className: 'sva-folder-charts',
+            say: charts.notes.map((one) => el('span', 'sva-callout-line', one))
+          })
+        ]
       : [])
   ];
 }

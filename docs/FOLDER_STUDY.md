@@ -171,14 +171,40 @@ its table id, and by nothing else:
 - The bundled SIM-ALXN1840-WD-204 has 15 of 18 charts ready. The hepatic
   explorer lacks ALT and Total bilirubin, the hepatic ALT waterfall lacks ALT,
   and the nephrotoxicity explorer lacks Creatinine.
-- Its labs table names panels of tests, not single tests, has no units and one
-  reference range for every row. Its facts and the data view say so: the lab
-  charts show the layout, not lab results. A labs chart opens first on the
-  first panel the table names, the PK blood sampling panel.
-- Its charts are drawn as its tables say, with nothing filtered: it has one
-  arm; adverse events start before day 1 and there is no treatment-emergent
-  flag; the ECG baseline flag is blank in most rows; the vitals rows have no
-  reference range.
+- Its facts and the data view say what to bear in mind as its charts are read,
+  one sentence a line, in one warning note:
+  - Its labs table names panels of tests, not single tests, has no units and
+    one reference range for every row: the lab charts show the layout, not lab
+    results.
+  - It has no single tests such as ALT, Total bilirubin or Creatinine, so the
+    three charts that need them cannot be drawn from it. Their "Not mapped yet"
+    does not mean a panel could be mapped as one of these tests.
+  - Its vital signs have units and plausible single values, but change from
+    visit to visit more than a person can (one participant's height runs from
+    153.3 to 190.2 cm, another's weight from 81.5 to 101.1 kg, between study
+    days -42 and 54), and have no reference range in any of their 544 rows: the
+    labs-and-vitals charts show their layout too, not results.
+  - The participant profile leaves every vital sign out, as it keeps only
+    measures with an upper limit of normal.
+  - 16 of its 42 adverse events start before day 1 (the earliest on day -28)
+    and the table has no treatment-emergent flag: the adverse event explorer
+    and timelines count them all.
+- These are fixed sentences about this bundled study, found by its study id,
+  not worked out from its data. A unit test holds each number to its tables.
+- A labs chart opens first on the first panel the table names, the PK blood
+  sampling panel, and the histogram on all measures. The browser test reads
+  both from the chart's Measure control.
+- Its charts are handed its tables as they are, with nothing filtered in the
+  app:
+  - It has one arm.
+  - The time-to-event explorer is handed every event row. It leaves out the 16
+    before day 1 itself, and says so on the chart ("16 unusable event rows.").
+  - The ECG baseline flag (`ABLFL`) marks one Day 1 record per participant and
+    test (36 rows: 12 participants, 3 tests), as ADaM does. `BASE` is the
+    result there, and `CHG` is the result less `BASE` on every row.
+  - A known oddity: the screening rows, before baseline, carry a change value
+    that is not empty, where ADaM usually leaves it empty. How the QT explorer
+    draws them is not checked.
 - A study shaped as study.portfolio's, with only participants and adverse
   events tables, has 1 of 18 charts ready (the adverse events explorer). The
   timelines lack Severity (no `AETOXGR` alternative is known), and the
