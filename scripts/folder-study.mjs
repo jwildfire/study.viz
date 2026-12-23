@@ -1,10 +1,13 @@
 // A study from a folder's fixture (docs/FOLDER_STUDY.md): converts a study
 // built by study.builder (`*.study.json.gz`) into a study folder, with its
 // index, the same bytes every time. With no argument it writes the fixture study the
-// demo app serves, from the copy of study.builder under site/vendor/.
+// demo app serves, from the copy of study.builder under site/vendor/, and the
+// portfolio index that lists it (site/studies/portfolio.json).
 //
-//   node scripts/folder-study.mjs                      write the fixture
-//   node scripts/folder-study.mjs --check              fail if the fixture is not
+//   node scripts/folder-study.mjs                      write the fixture and the
+//                                                      bundled portfolio index
+//   node scripts/folder-study.mjs --check              fail if the fixture or the
+//                                                      bundled portfolio index is not
 //                                                      what the converter writes (no network)
 //   node scripts/folder-study.mjs --in <file> --out <dir>
 //                                                      convert another built study
@@ -14,8 +17,18 @@
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { convertStudy, folderDrift, readBuilt, writeFolder } from './folder-study-lib.mjs';
-import { FOLDER_STUDIES } from '../src/app/studies.js';
+import { writeFileSync } from 'node:fs';
+import {
+  convertPortfolio,
+  convertStudy,
+  folderDrift,
+  phaseOf,
+  portfolioDrift,
+  readBuilt,
+  recordedCommit,
+  writeFolder
+} from './folder-study-lib.mjs';
+import { FOLDER_PORTFOLIO, FOLDER_STUDIES } from '../src/app/studies.js';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -35,10 +48,13 @@ const jobs = option('--in')
       }
     ]
   : FOLDER_STUDIES.map((study) => ({
+      study,
       from: path.join(rootDir, study.from),
       dir: path.join(rootDir, study.source),
       note: study.note
     }));
+// Each bundled study as the portfolio index lists it.
+const listed = [];
 
 let drifted = false;
 for (const job of jobs) {
@@ -48,7 +64,9 @@ for (const job of jobs) {
   }
   let converted;
   try {
-    converted = convertStudy(readBuilt(job.from), { note: job.note });
+    const built = readBuilt(job.from);
+    converted = convertStudy(built, { note: job.note });
+    if (job.study) listed.push({ study: job.study, index: converted.index, phase: phaseOf(built) });
   } catch (error) {
     console.error(`✗ ${path.relative(rootDir, job.from)}: ${error.message}`);
     process.exit(2);
@@ -85,6 +103,41 @@ for (const job of jobs) {
       process.exit(2);
     }
     console.log(`Wrote ${shown}: index.json and ${count} tables.`);
+  }
+}
+
+// The bundled portfolio index, beside the study folders: written, or checked
+// byte for byte, as the studies are. Not for a study converted with --in.
+if (!option('--in')) {
+  const shown = FOLDER_PORTFOLIO.source;
+  const file = path.join(rootDir, shown);
+  let portfolio;
+  try {
+    portfolio = convertPortfolio(listed, {
+      commit: recordedCommit(path.join(rootDir, FOLDER_PORTFOLIO.record)),
+      portfolioDir: path.posix.dirname(FOLDER_PORTFOLIO.source)
+    });
+  } catch (error) {
+    console.error(`✗ ${shown}: ${error.message}`);
+    process.exit(2);
+  }
+  const count = portfolio.index.studies.length;
+  if (checking) {
+    const drift = portfolioDrift(file, portfolio.bytes);
+    if (drift) {
+      drifted = true;
+      console.error(`✗ ${shown} ${drift}`);
+      console.error('  Run `node scripts/folder-study.mjs` and commit the result.');
+    } else {
+      console.log(
+        `✓ ${shown}: the portfolio index of ${count} ${count === 1 ? 'study' : 'studies'} matches what scripts/folder-study.mjs writes.`
+      );
+    }
+  } else {
+    writeFileSync(file, portfolio.bytes);
+    console.log(
+      `Wrote ${shown}: the portfolio index of ${count} ${count === 1 ? 'study' : 'studies'}.`
+    );
   }
 }
 process.exit(drifted ? 1 : 0);

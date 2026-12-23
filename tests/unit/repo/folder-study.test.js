@@ -5,17 +5,27 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  convertPortfolio,
   convertStudy,
   filesUnder,
   folderDrift,
   folderStudyOptions,
   listedFiles,
+  phaseOf,
   placeTable,
+  portfolioDrift,
   readBuilt,
+  recordedCommit,
   writeFolder
 } from '../../../scripts/folder-study-lib.mjs';
 import { FOLDERS, indexProblems } from '../../../src/app/folder-study.js';
-import { FOLDER_STUDIES } from '../../../src/app/studies.js';
+import { FOLDER_PORTFOLIO, FOLDER_STUDIES } from '../../../src/app/studies.js';
+import {
+  PORTFOLIO_FORMAT,
+  portfolioProblems,
+  readPortfolio
+} from '../../../src/app/portfolio-index.js';
+import { PORTFOLIO_ADDRESS } from '../../../src/app/portfolio-config.js';
 
 // The converter (scripts/folder-study.mjs) converts a study built by
 // study.builder into a study folder (docs/FOLDER_STUDY.md), and the folder the
@@ -226,5 +236,115 @@ describe('the converter', () => {
       JSON.parse(files.at(-1).bytes.toString('utf8'))
     );
     expect(FOLDERS).toHaveLength(8);
+  });
+});
+
+describe('the bundled portfolio index', () => {
+  const portfolioDir = path.posix.dirname(FOLDER_PORTFOLIO.source);
+  const commit = recordedCommit(path.join(root, FOLDER_PORTFOLIO.record));
+  const listed = () => [
+    {
+      study: fixture,
+      index: convertStudy(built, { note: fixture.note }).index,
+      phase: phaseOf(built)
+    }
+  ];
+
+  it('APP-STUDY-019: the portfolio index the site serves is what the converter writes, byte for byte, in study.portfolio’s format', () => {
+    const { index, bytes } = convertPortfolio(listed(), { commit, portfolioDir });
+    expect(portfolioDrift(path.join(root, FOLDER_PORTFOLIO.source), bytes)).toBeNull();
+    expect(portfolioProblems(index)).toEqual([]);
+    expect(index).toEqual({
+      format: PORTFOLIO_FORMAT,
+      id: FOLDER_PORTFOLIO.id,
+      title: FOLDER_PORTFOLIO.title,
+      description: FOLDER_PORTFOLIO.description,
+      built_from: { commit, dirty: false },
+      studies: [
+        {
+          id: fixture.id,
+          title: fixture.name,
+          origin: 'simulated',
+          phase: 'Phase 2',
+          path: fixture.id,
+          run: { published: true, snapshots: [built.study.snapshot_date] }
+        }
+      ]
+    });
+    // The fields in the contract's order, written as the study's index is.
+    expect(Object.keys(index)).toEqual([
+      'format',
+      'id',
+      'title',
+      'description',
+      'built_from',
+      'studies'
+    ]);
+    expect(Object.keys(index.studies[0])).toEqual([
+      'id',
+      'title',
+      'origin',
+      'phase',
+      'path',
+      'run'
+    ]);
+    expect(bytes.toString('utf8')).toBe(`${JSON.stringify(index, null, 2)}\n`);
+  });
+
+  it('APP-STUDY-019: names the commit the copy of study.builder records, never a path on this machine, and is never dirty', () => {
+    const record = JSON.parse(readFileSync(path.join(root, FOLDER_PORTFOLIO.record), 'utf8'));
+    expect(commit).toBe(record.commit);
+    expect(commit).toMatch(/^[0-9a-f]{40}$/);
+    const text = readFileSync(path.join(root, FOLDER_PORTFOLIO.source), 'utf8');
+    expect(text).not.toMatch(/\/(Users|home|private|tmp)\/|localhost|127\.0\.0\.1|ts\.net/);
+    expect(JSON.parse(text).built_from).toEqual({ commit, dirty: false });
+  });
+
+  it('APP-STUDY-019: says the index on disk is missing or differs, and nothing when it matches', () => {
+    const out = scratch();
+    const { bytes } = convertPortfolio(listed(), { commit, portfolioDir });
+    const file = path.join(out, 'portfolio.json');
+    expect(portfolioDrift(file, bytes)).toBe('is missing.');
+    writeFileSync(file, bytes.toString('utf8').replace('Phase 2', 'Phase 3'));
+    expect(portfolioDrift(file, bytes)).toBe('differs from what the converter writes.');
+    // One byte more is a difference: the check is byte for byte.
+    writeFileSync(file, Buffer.concat([bytes, Buffer.from('\n')]));
+    expect(portfolioDrift(file, bytes)).toBe('differs from what the converter writes.');
+    writeFileSync(file, bytes);
+    expect(portfolioDrift(file, bytes)).toBeNull();
+  });
+
+  it('APP-STUDY-019: writes study.builder’s phase as a phase, and refuses a study with none or a study outside the portfolio’s folder', () => {
+    expect(phaseOf(built)).toBe('Phase 2');
+    expect(phaseOf({ settings: { phase: 'Phase 1b' } })).toBe('Phase 1b');
+    expect(() => phaseOf({ settings: {} })).toThrow(
+      'This built study names no phase in its settings.'
+    );
+    const [one] = listed();
+    expect(() =>
+      convertPortfolio([{ ...one, study: { ...fixture, source: 'site/elsewhere/X' } }], {
+        commit,
+        portfolioDir
+      })
+    ).toThrow(
+      `The study ${fixture.id} is not under the portfolio's folder: its folder's path (../elsewhere/X) is refused: it holds "..".`
+    );
+    expect(() => convertPortfolio(listed(), { commit: 'not a commit', portfolioDir })).toThrow(
+      'The portfolio index would not be one the reader reads: its built_from gives no commit of 40 hex digits.'
+    );
+  });
+
+  it('APP-STUDY-019: the reader reads the bundled index as the site serves it, beside the study folder it lists', async () => {
+    expect(path.posix.join('site', PORTFOLIO_ADDRESS)).toBe(FOLDER_PORTFOLIO.source);
+    const read = await readPortfolio(FOLDER_PORTFOLIO.source, {
+      fetch: async (url) => ({
+        ok: true,
+        status: 200,
+        text: async () => readFileSync(path.join(root, url), 'utf8')
+      })
+    });
+    expect(read.studies.map((study) => [study.id, study.base, study.published])).toEqual([
+      [fixture.id, `${fixture.source}/`, true]
+    ]);
   });
 });

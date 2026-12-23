@@ -84,11 +84,13 @@ export function studyUrls(study, base) {
 }
 
 /**
- * The studies the hosted page reads from a folder (docs/FOLDER_STUDY.md): each
- * a study folder in the layout src/app/folder-study.js knows, made by
+ * The study folders the site build bundles (docs/FOLDER_STUDY.md): each a
+ * study folder in the layout src/app/folder-study.js knows, made by
  * scripts/folder-study.mjs, which converts a study built by study.builder into
- * a study folder. They are listed on the Studies view beside the demo studies,
- * marked as read from a folder.
+ * a study folder. The Studies view lists folder studies from the portfolio
+ * index (src/app/portfolio-config.js); this list is only the bundled fallback,
+ * shown when that index cannot be read, and what the converter writes the
+ * bundled index from (`FOLDER_PORTFOLIO`).
  *
  *   id      the study's id: its folder's name under studies/
  *   name    its name on the Studies view
@@ -118,3 +120,22 @@ export const FOLDER_STUDIES = [
       'every row is synthetic.'
   }
 ];
+
+/**
+ * The portfolio index the site build bundles beside the study folders, written
+ * by scripts/folder-study.mjs in study.portfolio's format (portfolio-index.js)
+ * and listing every study of `FOLDER_STUDIES`. The page reads it at
+ * `studies/portfolio.json` (portfolio-config.js).
+ *
+ *   id, title, description  the portfolio's own, as the index gives them
+ *   source                  where the repository keeps the index
+ *   record                  the copy of study.builder whose recorded commit
+ *                           the index's built_from names
+ */
+export const FOLDER_PORTFOLIO = {
+  id: 'study-viz-bundled',
+  title: 'study.viz bundled studies',
+  description: 'The study folders the study.viz demo app serves beside itself.',
+  source: 'site/studies/portfolio.json',
+  record: 'site/vendor/study.builder/SOURCE.json'
+};
