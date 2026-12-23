@@ -199,6 +199,13 @@ test.describe('the built site', () => {
       /^4\.3 Results\s*4$/
     ]);
     await expect(page.locator('.sva-chip-name')).toHaveText('SIM-ALXN1840-WD-204');
+    // Opened, a folder lists its tables in the index's order.
+    await page.locator('.sva-explore-body [data-group="3 ADaM"]').click();
+    await expect(page.locator('.sva-explore-body [data-table^="ADaM_"]')).toHaveCount(5);
+    const adam = await page
+      .locator('.sva-explore-body [data-table^="ADaM_"]')
+      .evaluateAll((picks) => picks.map((pick) => pick.dataset.table));
+    expect(adam).toEqual(['ADaM_ADSL', 'ADaM_ADAE', 'ADaM_ADEG', 'ADaM_ADLB', 'ADaM_ADVS']);
     // Its raw tables, and only they, are what the charts read.
     const raw = await page.evaluate(() => window.__safetyVizApp.state.raw.map((file) => file.name));
     expect(raw).toEqual(
