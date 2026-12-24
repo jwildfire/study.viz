@@ -167,6 +167,8 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-callout>.sva-callout-mark{flex:none;width:1.15rem;height:1.15rem;margin-top:.14rem;color:var(--info-deep)}
 .sva-callout.sva-warning>.sva-callout-mark{color:var(--warn-deep)}
 .sva-app .sva-callout-say{margin:0;flex:1;min-width:0}
+.sva-callout-line{display:block}
+.sva-callout-line+.sva-callout-line{margin-top:.25rem}
 .sva-callout .sva-action{margin:0 .2rem;vertical-align:.08em}
 .sva-callout>.sva-spin{margin-top:.28rem;border-top-color:var(--info-deep)}
 .sva-callout>.sva-close{margin:-.15rem 0}
@@ -199,6 +201,9 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-chip-label{padding:.5rem .9rem .3rem;font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .sva-chip-item{display:flex;align-items:center;gap:.6rem;width:100%;min-height:2.75rem;padding:.4rem .9rem;border:0;background:none;color:var(--ink);font:inherit;font-size:.86rem;text-align:left;cursor:pointer}
 .sva-chip-item:hover{background:var(--accent-soft)}
+.sva-chip-item:disabled{cursor:default;opacity:.6}
+.sva-chip-item:disabled:hover{background:none}
+.sva-chip-why{overflow-wrap:anywhere}
 .sva-chip-item[aria-current=true]{background:var(--accent-soft)}
 .sva-chip-item[aria-current=true] .sva-chip-study{font-weight:600}
 .sva-chip-words{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -228,6 +233,8 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-studies-row small{display:block;color:var(--soft);font-size:.78rem;font-weight:500}
 .sva-studies-top{border-top:0;background:var(--rail);font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .sva-studies-actions{display:flex;justify-content:flex-end;gap:.4rem}
+.sva-studies-why{max-width:18rem;color:var(--soft);text-align:right;line-height:1.35;overflow-wrap:anywhere}
+.sva-message.sva-studies-note{padding:.9rem 1.1rem;background:var(--info-soft);border:1px solid var(--info-line);border-left:3px solid var(--info);border-radius:10px}
 .sva-studies-sub{margin:.4rem 0 0;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .sva-studies-ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.8rem}
 .sva-studies-way{display:flex;flex-direction:column;gap:.4rem;padding:.9rem;background:var(--card);border:1px solid var(--rule);border-radius:12px}
@@ -244,6 +251,7 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-data.sva-data-wide{display:block}
 .sva-study .sb{--sb-accent:var(--accent);--sb-card:var(--card);--sb-ink:var(--ink);--sb-soft:var(--soft);--sb-line:var(--line);--sb-rule:var(--rule);--sb-mono:var(--mono)}
 .sva-explore .sv{--sv-accent:var(--accent);--sv-card:var(--card);--sv-ink:var(--ink);--sv-soft:var(--soft);--sv-rule:var(--rule);--sv-line:var(--line);--sv-sink:var(--rail)}
+.sva-explore .sv-rail>*{flex-shrink:0}
 .sva-source-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1rem}
 .sva-app .sva-source-title{margin:0;font-family:var(--serif);font-weight:normal;font-size:1.35rem;line-height:1.2}
 .sva-build-widget .sb>h2,.sva-build-widget .sb>.sb-pitch{display:none}

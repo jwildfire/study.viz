@@ -6,7 +6,65 @@ functionality-first account of what a user can now do. The GitHub release publis
 the section here when the release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
-# study.viz v0.2.0 (Upcoming)
+# study.viz v0.5.0
+
+**See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies) and open SIM-ALXN1840-WD-204: 15 of 18 charts are ready, drawn from its analysis tables.
+
+Open a folder study and see its charts drawn from its analysis tables, placed by a fixed rule on their names. Nothing here is qualified: every result is exploratory and should be confirmed.
+
+## What's new
+
+- **A folder study's charts read its `3_adam` tables.** Each table is placed by its id alone: `ADaM_ADSL` to participants, `ADaM_ADAE` to adverse events, `ADaM_ADLB` and `ADaM_ADVS` together to labs and vitals (joined only when their header lines are identical), and `ADaM_ADEG` to ECG. No column is renamed, and no value is added or changed when a table is placed. The study's facts and the data view say "Charts read: ...", and name any table left out with why. SIM-ALXN1840-WD-204 now has 15 of 18 charts ready; the hepatic and nephrotoxicity charts say which lab tests they lack. Its raw tables are still what the RBQM tab reads. The rule is in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md#what-the-charts-read). [#81](https://github.com/jwildfire/study.viz/issues/81)
+- **The bundled study says what its charts show and what they do not.** Its facts and the data view say, one line each: its labs table names panels of tests, not single tests, has no units and one reference range for every row, so the lab charts show the layout, not lab results; it has no single tests such as ALT, Total bilirubin or Creatinine; its vital signs change from visit to visit more than a person can and have no reference range, so those charts show the layout too; the participant profile leaves every vital sign out; and 16 of its 42 adverse events start before day 1 with no treatment-emergent flag, so the adverse event explorer and timelines count them all. [#81](https://github.com/jwildfire/study.viz/issues/81)
+
+## Also in this release
+
+- **Files placed by the folder are marked on the Files face.** "Placed by the folder" shows on each while it stays in the domain the folder's rule named, and a tab that takes files of its own does not claim them. [#81](https://github.com/jwildfire/study.viz/issues/81)
+- **The portfolio index takes three of study.portfolio's edge cases.** A study with no phase is listed without one. A `built_from` with neither a commit nor a dirty flag is passed over. A study marked published that lists no snapshot dates is listed as one that cannot be opened, with why, instead of being offered. Every other check on the index stands. [#81](https://github.com/jwildfire/study.viz/issues/81)
+- **A study shaped as study.portfolio's is tested.** A made-up study with only participants and adverse events tables, under study.portfolio's column names, has 1 of 18 charts ready, with no alias and no derived column added. [#81](https://github.com/jwildfire/study.viz/issues/81)
+
+## Tests and provenance
+
+714 unit tests and 136 browser tests pass. The folder study is the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.4.0.
+
+# study.viz v0.4.0
+
+**See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies): SIM-ALXN1840-WD-204 is listed from the site's portfolio index, with its phase and snapshot date.
+
+See the folder studies a portfolio index lists, each with its title, phase, origin and snapshot dates, without the list being written into the app. The index's format is study.portfolio's and may change. Nothing here is qualified: every result is exploratory and should be confirmed.
+
+## What's new
+
+- **The list of folder studies comes from a portfolio index.** The Studies view reads `studies/portfolio.json` and lists each study it names after the other studies, marked Folder, with its phase, whether it is simulated, and the dates of its snapshots. A study whose data is published opens as before. One that is not yet published, or whose folder's path is refused, is listed with a sentence saying why it cannot be opened. In the study chip's list, a study that cannot be opened is dimmed and shows why in small text. If the index cannot be read, the studies bundled with the page are listed instead, with one line saying so and why. The app waits at most 10 seconds for the index; after that it says the index took too long. The index is held to provisional limits. Its size, at most 1 MiB, is checked before it is parsed. Its number of studies, at most 200, is checked before any study in it is looked at. The index, its limits and the choices still open are in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md#the-portfolio-index). [#79](https://github.com/jwildfire/study.viz/issues/79)
+
+## Also in this release
+
+- **`scripts/folder-study.mjs` also writes the site's portfolio index.** It lists the fixture study and names the commit of the copy of study.builder it was built from, never a path on any machine. `npm run folder-study:check` now holds the index to what the script writes too. [#79](https://github.com/jwildfire/study.viz/issues/79)
+- **The index's address is fixed in the app.** It cannot be changed from a link or the page, so a link cannot make the hosted app list someone else's studies. [#79](https://github.com/jwildfire/study.viz/issues/79)
+
+## Tests and provenance
+
+688 unit tests and 135 browser tests pass. The portfolio index lists one study, the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.3.0.
+
+# study.viz v0.3.0
+
+**See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies) and open SIM-ALXN1840-WD-204.
+
+Open a study laid out as numbered folders of CSV files, one folder per layer from raw data to results, and look through every table grouped by its folder. The layout and its index are a first draft and may change. Nothing here is qualified: every result is exploratory and should be confirmed.
+
+## What's new
+
+- **A study from a folder.** The Studies view lists SIM-ALXN1840-WD-204, marked Folder. Opened, the tables viewer shows its 45 tables grouped as the folders hold them: 1 Raw, 2.2 Operations, 3 ADaM, 4.1 ARD, 4.2 Metrics and 4.3 Results. Its raw tables are what the charts read. Every table is checked against the size, and where the browser can the checksum, its index records, and a missing or changed file stops the study from opening with a sentence that names it. A study too large for the reader's provisional limits says so before any table is downloaded. The layout, its index and the choices still open are in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md). [#78](https://github.com/jwildfire/study.viz/issues/78)
+
+## Also in this release
+
+- **`scripts/folder-study.mjs` converts a study built by study.builder into a study folder.** It writes the same bytes every time, keeps only the latest snapshot, and stops at a table it has no rule for. It writes nothing if a file would land outside the study folder. `npm run folder-study:check` holds the served study to what it writes, and runs on every pull request. [#78](https://github.com/jwildfire/study.viz/issues/78)
+
+## Tests and provenance
+
+651 unit tests and 133 browser tests pass. The study read from a folder is simulated: it is converted from SIM-ALXN1840-WD-204, a study that comes with the copy of study.builder v0.8.1, and every row is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The other copied libraries are unchanged from v0.2.0.
+
+# study.viz v0.2.0
 
 **See it move:** the [annotated v0.2.0 demo](https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.2.0-demo/) has captures and try-it steps, and lists what it did not check.
 

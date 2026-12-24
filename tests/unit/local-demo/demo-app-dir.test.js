@@ -2,7 +2,12 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { buildDemoAppDir, LOCAL_LINKS, LOCAL_SITE } from '../../../scripts/demo-app.mjs';
+import {
+  buildDemoAppDir,
+  LOCAL_LINKS,
+  LOCAL_SITE,
+  servePortfolioIndex
+} from '../../../scripts/demo-app.mjs';
 import { renderDemoAppPage } from '../../../scripts/site-lib.mjs';
 import {
   APP_LIBRARIES,
@@ -11,7 +16,8 @@ import {
   rbqmTabOptions
 } from '../../../scripts/app-libraries.mjs';
 import { pipelineFiles } from '../../../scripts/rbqm-lib.mjs';
-import { DEMO_STUDIES } from '../../../src/app/studies.js';
+import { DEMO_STUDIES, FOLDER_PORTFOLIO } from '../../../src/app/studies.js';
+import { PORTFOLIO_ADDRESS } from '../../../src/app/portfolio-config.js';
 
 // One recipe for the demo app's directory (#214): the site build writes it to
 // _site/demo/ and `npm run demo` to build/demo/. These tests build it both ways
@@ -144,6 +150,18 @@ describe('buildDemoAppDir', () => {
       const [, inFile] = single.match(/chartLinks: (\{.*\}), tiers: \{.*\} \}\);<\/script>/);
       expect(JSON.parse(inFile)).toEqual(chartLinks());
     }
+  });
+});
+
+describe('servePortfolioIndex', () => {
+  it('APP-STUDY-019: copies the bundled portfolio index beside the page only when the page reads it from a relative address', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'sv-demo-index-'));
+    const served = servePortfolioIndex(dir);
+    expect(served).toBe(path.join(dir, PORTFOLIO_ADDRESS));
+    expect(readFileSync(served).equals(readFileSync(FOLDER_PORTFOLIO.source))).toBe(true);
+    const other = mkdtempSync(path.join(tmpdir(), 'sv-demo-index-'));
+    expect(servePortfolioIndex(other, 'https://portfolio.example.org/portfolio.json')).toBeNull();
+    expect(readdirSync(other)).toEqual([]);
   });
 });
 

@@ -640,6 +640,50 @@ They are not among the eleven datasets above.
   SOFTWARE.
   ```
 
+## A study from a folder
+
+The demo app's Studies view offers one study read from a folder,
+SIM-ALXN1840-WD-204, at `site/studies/SIM-ALXN1840-WD-204/`. It is laid out as
+[docs/FOLDER_STUDY.md](FOLDER_STUDY.md) describes: an index and 45 CSV files
+(about 1.4 MB) under `snapshots/2012-03-31/`.
+
+| Study, as the Studies view names it | Made from                                                           | What study.builder was asked for                                                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SIM-ALXN1840-WD-204                 | `site/vendor/study.builder/protocols/alexion-wilsons.study.json.gz` | Phase 2: 20 participants at 2 sites over 3 months, every monthly snapshot kept; seed 603; on the schedule of `protocols/alexion-wilsons.protocol.json` |
+
+- Every row is synthetic: no real participant or site is in it.
+- It is not made or changed by hand.
+  [`scripts/folder-study.mjs`](../scripts/folder-study.mjs) converts the study
+  study.builder made, from the copy above, and writes only its latest snapshot.
+  `npm run folder-study:check` proves the folder is still what the script
+  writes; it needs no network.
+- study.builder made the study with the same modified copy of gsm.datasim as
+  the ready-made studies above, so what is said there of it holds here.
+- It followed the example protocol ALXN1840-WD-204, made from CDISC's example
+  study definition, so the protocol's attribution and license above go with it.
+  The protocol is for Wilson's disease, but the study's settings say Oncology:
+  the simulator offers three therapeutic areas, and none of them is Wilson's
+  disease.
+- Its charts read its five `3_adam` tables, placed by the rule
+  [docs/FOLDER_STUDY.md](FOLDER_STUDY.md#what-the-charts-read) gives: 15 of 18
+  charts are ready. Its raw tables are what the RBQM tab reads.
+- Its labs table (`ADaM_ADLB`) names panels of tests (for example a PK blood
+  sampling panel), not single tests. It has no units, and one reference range
+  (10 to 50) for every row. It has no single tests such as ALT, Total bilirubin
+  or Creatinine. The lab charts therefore show the layout, not lab results.
+- Its vital signs (`ADaM_ADVS`) have units and plausible single values, but
+  change from visit to visit more than a person can (one participant's height
+  runs from 153.3 to 190.2 cm, another's weight from 81.5 to 101.1 kg) and have
+  no reference range in any of their 544 rows. The labs-and-vitals charts show
+  their layout too, not results, and the participant profile leaves every vital
+  sign out.
+- 16 of its 42 adverse events start before day 1 (the earliest on day -28), and
+  the table has no treatment-emergent flag, so the adverse event explorer and
+  timelines count them all.
+- The page says each of these in the study's facts and the data view.
+
+It is not among the eleven datasets above.
+
 ## License and attribution
 
 - **pharmaverseadam** is licensed **Apache-2.0**
