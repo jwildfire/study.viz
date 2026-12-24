@@ -93,6 +93,18 @@ export function makePortfolio({ id, title, description, builtFrom, studies }) {
   };
 }
 
+/**
+ * Whether a `built_from` says nothing the reader checks: an object with neither
+ * a `commit` nor a `dirty` (only a note, say). It is passed over, and the
+ * portfolio's `builtFrom` is null.
+ */
+function builtFromSaysNothing(from) {
+  return isRecord(from) && from.commit === undefined && from.dirty === undefined;
+}
+
+/** Why a study marked published cannot be opened when it lists no snapshot. */
+export const NO_SNAPSHOT_LISTED = 'it is marked published but lists no snapshot dates.';
+
 /** What is wrong with one study's `run`, as sentences. A missing one is no problem. */
 function runProblems(id, run) {
   const name = clip(id);
@@ -149,7 +161,7 @@ export function portfolioProblems(index) {
   if (index.description !== undefined && typeof index.description !== 'string') {
     problems.push('its description is not text.');
   }
-  if (index.built_from !== undefined) {
+  if (index.built_from !== undefined && !builtFromSaysNothing(index.built_from)) {
     const from = index.built_from;
     if (!isRecord(from) || typeof from.commit !== 'string' || !COMMIT.test(from.commit)) {
       problems.push('its built_from gives no commit of 40 hex digits.');
@@ -176,7 +188,10 @@ export function portfolioProblems(index) {
     seen.add(study.id);
     if (!isText(study.title)) problems.push(`the study ${name} has no title.`);
     if (!isText(study.origin)) problems.push(`the study ${name} gives no origin.`);
-    if (!isText(study.phase)) problems.push(`the study ${name} gives no phase.`);
+    // A phase may be left out; one that is given must be text.
+    if (study.phase !== undefined && !isText(study.phase)) {
+      problems.push(`the study ${name} gives no phase.`);
+    }
     if (typeof study.path !== 'string') problems.push(`the study ${name} gives no path.`);
     problems.push(...runProblems(study.id, study.run));
   }
@@ -226,7 +241,7 @@ const mib = (bytes) => `${bytes / (1024 * 1024)} MiB`;
  * @param {string} address The index's address (portfolio-config.js).
  * @param {Object} [options]
  * @param {Function} [options.fetch] The fetch to read with; the page's own by default.
- * @returns {Promise<Object>} The portfolio: `{id, title, description, builtFrom, studies}`, `builtFrom` being `{commit, dirty}` or null, and each study `{id, title, origin, phase, base, published, dates, problem}`. `base` is the study folder's address, ending in a slash, or null where its path is refused; `published` is false where the index gives no run, or the path is refused; `dates` lists its snapshots' dates, oldest first; `problem` says why a study whose path is refused cannot be opened, and is '' otherwise.
+ * @returns {Promise<Object>} The portfolio: `{id, title, description, builtFrom, studies}`, `builtFrom` being `{commit, dirty}`, or null where the index gives none or one with neither key, and each study `{id, title, origin, phase, base, published, dates, problem}`. `phase` is null where the index gives none. `base` is the study folder's address, ending in a slash, or null where its path is refused; `published` is false where the index gives no run, the path is refused, or the run is marked published but lists no snapshot; `dates` lists its snapshots' dates, oldest first; `problem` says why a study whose path is refused, or that is marked published with no snapshot, cannot be opened, and is '' otherwise.
  * @throws {Error} With a sentence a person can read, when the address is refused, the index cannot be read, is too big, is not JSON, is over the reader's limits or has the wrong shape.
  */
 export async function readPortfolio(address, { fetch: read = globalThis.fetch } = {}) {
@@ -287,18 +302,22 @@ export async function readPortfolio(address, { fetch: read = globalThis.fetch } 
     id: index.id,
     title: index.title,
     description: typeof index.description === 'string' ? index.description : '',
-    builtFrom: isRecord(index.built_from)
-      ? { commit: index.built_from.commit, dirty: index.built_from.dirty }
-      : null,
+    builtFrom:
+      isRecord(index.built_from) && !builtFromSaysNothing(index.built_from)
+        ? { commit: index.built_from.commit, dirty: index.built_from.dirty }
+        : null,
     studies: index.studies.map((study) => {
-      const problem = studyPathProblem(study.path);
+      const pathProblem = studyPathProblem(study.path);
       const run = isRecord(study.run) ? study.run : null;
+      // Marked published with no snapshot to open: listed, not openable.
+      const problem =
+        pathProblem || (run && run.published && !run.snapshots.length ? NO_SNAPSHOT_LISTED : null);
       return {
         id: study.id,
         title: study.title,
         origin: study.origin,
-        phase: study.phase,
-        base: problem ? null : `${root}${study.path}/`,
+        phase: study.phase === undefined ? null : study.phase,
+        base: pathProblem ? null : `${root}${study.path}/`,
         published: !problem && Boolean(run && run.published),
         dates: run ? [...run.snapshots] : [],
         problem: problem || ''

@@ -167,6 +167,8 @@ display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:v
 .sva-callout>.sva-callout-mark{flex:none;width:1.15rem;height:1.15rem;margin-top:.14rem;color:var(--info-deep)}
 .sva-callout.sva-warning>.sva-callout-mark{color:var(--warn-deep)}
 .sva-app .sva-callout-say{margin:0;flex:1;min-width:0}
+.sva-callout-line{display:block}
+.sva-callout-line+.sva-callout-line{margin-top:.25rem}
 .sva-callout .sva-action{margin:0 .2rem;vertical-align:.08em}
 .sva-callout>.sva-spin{margin-top:.28rem;border-top-color:var(--info-deep)}
 .sva-callout>.sva-close{margin:-.15rem 0}

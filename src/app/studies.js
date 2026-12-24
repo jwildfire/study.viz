@@ -117,9 +117,37 @@ export const FOLDER_STUDIES = [
       'Converted by scripts/folder-study.mjs from the copy of study.builder under ' +
       'site/vendor/study.builder (protocols/alexion-wilsons.study.json.gz): its latest ' +
       'snapshot only. Simulated on the schedule of the example protocol ALXN1840-WD-204; ' +
-      'every row is synthetic.'
+      'every row is synthetic.',
+    // Said beside what the charts read when the study is open (folder-view.js),
+    // one line each: the labs, the vital signs, the adverse events. Fixed
+    // sentences about this bundled study; folder-view.test.js holds each number
+    // to its 3_adam tables.
+    chartsNote: [
+      'The labs table (ADaM_ADLB) names panels of tests, not single tests, has no units and ' +
+        'one reference range for every row: the lab charts show the layout, not lab results.',
+      'It has no single tests such as ALT, Total bilirubin or Creatinine, so the three charts ' +
+        'that need them cannot be drawn from it.',
+      "The vital signs (ADaM_ADVS) change from visit to visit more than a person can (one participant's " +
+        "height runs from 153.3 to 190.2 cm, another's weight from 81.5 to 101.1 kg) and have no " +
+        'reference range: the labs-and-vitals charts show their layout too, not results.',
+      'The participant profile leaves every vital sign out, as it keeps only measures with an ' +
+        'upper limit of normal.',
+      '16 of the 42 adverse events start before day 1 (the earliest on day -28) and the table has ' +
+        'no treatment-emergent flag: the adverse event explorer and timelines count them all.'
+    ]
   }
 ];
+
+/**
+ * What the page says about the charts of a study read from a folder, by the
+ * study id its folder's index gives: its sentences, one per line, or none.
+ * @param {string} studyId The study's id, as its index gives it.
+ * @returns {string[]} The sentences, a copy; empty when it says nothing.
+ */
+export const chartsNoteOf = (studyId) => {
+  const study = FOLDER_STUDIES.find((one) => one.id === studyId);
+  return study && Array.isArray(study.chartsNote) ? [...study.chartsNote] : [];
+};
 
 /**
  * The portfolio index the site build bundles beside the study folders, written

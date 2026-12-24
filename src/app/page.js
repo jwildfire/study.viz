@@ -1765,6 +1765,55 @@ export function mountApp(
     },
 
     /**
+     * Load files whose domains are already known (folder-charts.js): each
+     * `{ domain, name, text, tables }` is read and put in its domain, with
+     * its pre-filled mapping, as a reader's file is once placed. Neither the
+     * tabs that take files of their own nor the column-count guess are asked:
+     * the placement is by rule, and is kept marked `by: 'folder'` with the
+     * ids of the tables the file is made of. A file that cannot be read, or
+     * names no domain the app has, is reported in a sentence and changes nothing.
+     *
+     * A named study is handed over in parts with the same `as` (`makeWay`):
+     * this part joins the raw files `loadRaw` kept for it, and their notes.
+     * @param {{domain: string, name: string, text: string, tables?: string[]}[]} list The files, each with its domain.
+     * @param {{notes?: string[], as?: ?Object}} [options] Sentences to show with the load, and what the study is called.
+     * @returns {void}
+     */
+    loadPlaced(list, { notes = [], as = null } = {}) {
+      takeTurn();
+      state.busy = '';
+      const joining = isRecord(as) && state.named === as;
+      state.notes = joining ? [...state.notes, ...notes] : [...notes];
+      makeWay(null, as, list.length);
+      for (const { domain, name, text, tables = [] } of list) {
+        if (!has(manifest.domains, domain)) {
+          state.notes.push(`${name} names no domain the charts read (${domain}); it was left out.`);
+          continue;
+        }
+        let file;
+        try {
+          file = parseFile(name, text);
+        } catch (error) {
+          state.notes.push(error.message);
+          continue;
+        }
+        // The counts are still shown on the file's card; the domain is the rule's.
+        const counted = placeFile(file.columns, manifest);
+        const own = counted.candidates.find((candidate) => candidate.domain === domain);
+        handle.setFile(domain, file, {
+          ...counted,
+          domain,
+          matched: own.matched,
+          of: own.of,
+          by: 'folder',
+          tables: [...tables]
+        });
+      }
+      state.failed = {};
+      render();
+    },
+
+    /**
      * Put one parsed file in one domain. A file of another name that was there
      * is not dropped: it is kept on the page, set aside, and the page says so.
      * The same file loaded again replaces itself. A saved mapping for the

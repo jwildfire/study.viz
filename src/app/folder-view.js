@@ -2,9 +2,11 @@
 // Each is listed on the Studies view beside the demo studies, marked "Folder".
 // Opening one reads its index and every table of its latest snapshot
 // (folder-study.js), keeps its raw tables in the app as gsm's raw files are
-// kept, so they are what the charts read, and shows the whole study in the
-// tables viewer, its tables grouped by folder in layout order. A study with no
-// raw tables still opens: the charts then have no file to read.
+// kept, for the tabs that read raw data (RBQM), hands its analysis tables (the
+// 3_adam folder) to the charts by a fixed rule on their ids (folder-charts.js),
+// and shows the whole study in the tables viewer, its tables grouped by folder
+// in layout order. A study with no 3_adam tables still opens: the charts then
+// have no file to read.
 //
 // The page (page.js) lists these with the studies its sources list; nothing
 // here changes how any other study opens. On the hosted page the list comes
@@ -14,6 +16,8 @@
 import { FOLDERS, readFolderStudy } from './folder-study.js';
 import { readPortfolio } from './portfolio-index.js';
 import { plural } from './dom.js';
+import { chartFilesOf, chartsReadSaid } from './folder-charts.js';
+import { chartsNoteOf } from './studies.js';
 
 /** The kind a study read from a folder is listed as. */
 export const FOLDER_KIND = 'Folder';
@@ -26,10 +30,28 @@ export const folderStudyId = (study) => `folder:${study.id}`;
  * tables viewer is handed for it.
  * @param {Object} study The study as the page was given it: `{id, name, about, origin, base}`.
  * @param {Object} read The study as folder-study.js read it.
- * @returns {Object} The page's `named` for the study, with `folder`, the study the viewer shows, and `origin`, as the page was given it ('simulated' makes its downloads say so).
+ * @param {{files: Array, left: Array}} [placed] What the charts read of it (folder-charts.js), when already worked out.
+ * @returns {Object} The page's `named` for the study, with `folder`, the study the viewer shows, `charts`, what the charts read of it (`{read, left, notes}`, `notes` the sentences to bear in mind as they are read, or null when they read none of it), and `origin`, as the page was given it ('simulated' makes its downloads say so).
  */
-export function folderNamed(study, read) {
+export function folderNamed(study, read, placed = chartFilesOf(read.tables)) {
   const filled = read.folders.filter((folder) => folder.count > 0).length;
+  const charts =
+    placed.files.length || placed.left.length
+      ? {
+          read: chartsReadSaid(placed.files),
+          left: placed.left.map((one) => ({ ...one })),
+          notes: chartsNoteOf(read.studyId)
+        }
+      : null;
+  // What the charts read, what they leave out and why, and what to bear in
+  // mind as they are read: after the four facts every folder study has.
+  const chartFacts = charts
+    ? [
+        { label: 'Charts read', value: charts.read || 'None of its tables' },
+        ...charts.left.map((one) => ({ label: 'Not charted', value: `${one.id}: ${one.why}` })),
+        ...charts.notes.map((one) => ({ label: 'About the charts', value: one }))
+      ]
+    : [];
   return {
     id: folderStudyId(study),
     name: study.name || read.name,
@@ -47,8 +69,10 @@ export function folderNamed(study, read) {
       {
         label: 'Checksums',
         value: read.checked ? 'Every table matches its index' : 'Not checked in this browser'
-      }
+      },
+      ...chartFacts
     ],
+    charts,
     folder: { name: study.name || read.name, tables: read.tables }
   };
 }
@@ -89,14 +113,19 @@ function folderOpener(fetch) {
     opening = null;
     if (failed) unopened = { say: `${study.name} did not open. ${failed.message || failed}`, last };
     else {
-      const named = folderNamed(study, read);
+      const placed = chartFilesOf(read.tables);
+      const named = folderNamed(study, read, placed);
       // Its raw tables (the 1_raw folder, if the index lists it) are kept as
-      // gsm's raw files are; every table is in the viewer. With none, the
-      // study is still the one in use (page.js's `inUse`).
+      // gsm's raw files are, and its analysis tables are handed to the charts
+      // in the domains the rule names, as two parts of one study: both, or
+      // neither, since nothing is awaited between them. Every table is in the
+      // viewer. With neither, the study is still the one in use (page.js's
+      // `inUse`).
       const raw = read.tables
         .filter((table) => table.group === FOLDERS[0].label)
         .map((table) => ({ name: table.file, text: table.text }));
       app.loadRaw(raw, { as: named });
+      app.loadPlaced(placed.files, { as: named });
       app.explore();
     }
     app.retag();

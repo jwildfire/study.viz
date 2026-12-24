@@ -126,11 +126,89 @@ them:
   Crypto, where the page has it; where it has none (a page served over plain
   http from another machine), the study's Checksums line says the checksums were
   not checked.
-- The raw tables are what the charts read, as a gsm study's raw files are. The
-  other tables are shown in the tables viewer only. A study with no `1_raw`
-  folder still opens in the tables viewer, with nothing for the charts.
+- The raw tables are kept for the RBQM tab, as a gsm study's raw files are.
+- The `3_adam` tables are what the charts read (since v0.5.0), placed by one
+  fixed rule on their table ids, as [What the charts read](#what-the-charts-read)
+  says. The other tables are shown in the tables viewer only.
+- A study with no `1_raw` folder still opens in the tables viewer, with nothing
+  for RBQM's raw tables; one with no `3_adam` folder opens with nothing for the
+  charts (0 charts ready).
 - The app computes nothing from the tables: no statistics run in study.viz's
   JavaScript.
+
+## What the charts read
+
+A folder study's charts read its `3_adam` tables. Each is placed in a domain by
+its table id, and by nothing else:
+
+| Table id    | Domain                   |
+| ----------- | ------------------------ |
+| `ADaM_ADSL` | `subject` (participants) |
+| `ADaM_ADAE` | `ae` (adverse events)    |
+| `ADaM_ADLB` | `bds` (labs and vitals)  |
+| `ADaM_ADVS` | `bds` (labs and vitals)  |
+| `ADaM_ADEG` | `eg` (ECG)               |
+
+- Two tables for one domain are joined only when their header lines are
+  identical. The join is text: the first table's text, then the data lines of
+  the rest. Each table is parsed once, after the join. A table whose header
+  differs is left out, with why.
+- Any other table in `3_adam` is left out and named, with why, in the study's
+  facts ("Not charted") and in the data view.
+- So is a table with no data line: one that is empty, or has column names and
+  no rows. It is left out before its domain is taken, so when two tables share
+  a domain and one has no rows, the other is placed alone. "Charts read" names
+  only the tables the charts are handed.
+- No column is renamed and no value is computed. Each column is mapped by its
+  name, as for any file the reader loads, with the same known alternatives.
+- The study's facts and the data view say "Charts read: ...". Tables joined in
+  one file are written "with": `ADaM_ADLB with ADaM_ADVS`.
+- The files are marked "Placed by the folder" on the Files face. They are not
+  claimed by a tab or guessed from their columns. A file the visitor moves to
+  another domain, by hand or with a mapping file, loses the mark.
+- The RBQM tab still reads the raw tables. A standard table is used there only
+  when its raw table is missing, which does not happen for the bundled study.
+- The bundled SIM-ALXN1840-WD-204 has 15 of 18 charts ready. The hepatic
+  explorer lacks ALT and Total bilirubin, the hepatic ALT waterfall lacks ALT,
+  and the nephrotoxicity explorer lacks Creatinine.
+- Its facts and the data view say what to bear in mind as its charts are read,
+  one sentence a line, in one warning note:
+  - Its labs table names panels of tests, not single tests, has no units and
+    one reference range for every row: the lab charts show the layout, not lab
+    results.
+  - It has no single tests such as ALT, Total bilirubin or Creatinine, so the
+    three charts that need them cannot be drawn from it. Their "Not mapped yet"
+    does not mean a panel could be mapped as one of these tests.
+  - Its vital signs have units and plausible single values, but change from
+    visit to visit more than a person can (one participant's height runs from
+    153.3 to 190.2 cm, another's weight from 81.5 to 101.1 kg, between study
+    days -42 and 54), and have no reference range in any of their 544 rows: the
+    labs-and-vitals charts show their layout too, not results.
+  - The participant profile leaves every vital sign out, as it keeps only
+    measures with an upper limit of normal.
+  - 16 of its 42 adverse events start before day 1 (the earliest on day -28)
+    and the table has no treatment-emergent flag: the adverse event explorer
+    and timelines count them all.
+- These are fixed sentences about this bundled study, found by its study id,
+  not worked out from its data. A unit test holds each number to its tables.
+- A labs chart opens first on the first panel the table names, the PK blood
+  sampling panel, and the histogram on all measures. The browser test reads
+  both from the chart's Measure control.
+- Its charts are handed its tables as they are, with nothing filtered in the
+  app:
+  - It has one arm.
+  - The time-to-event explorer is handed every event row. It leaves out the 16
+    before day 1 itself, and says so on the chart ("16 unusable event rows.").
+  - The ECG baseline flag (`ABLFL`) marks one Day 1 record per participant and
+    test (36 rows: 12 participants, 3 tests), as ADaM does. `BASE` is the
+    result there, and `CHG` is the result less `BASE` on every row.
+  - A known oddity: the screening rows, before baseline, carry a change value
+    that is not empty, where ADaM usually leaves it empty. How the QT explorer
+    draws them is not checked.
+- A study shaped as study.portfolio's, with only participants and adverse
+  events tables, has 1 of 18 charts ready (the adverse events explorer). The
+  timelines lack Severity (no `AETOXGR` alternative is known), and the
+  time-to-event explorer lacks End-of-study day.
 
 ## The portfolio index
 
@@ -168,6 +246,15 @@ study.viz reads it as given:
 - `run` may be missing, as in an older build: the study is listed as not
   published, with no snapshot dates. A study whose data is not published is
   listed with a sentence saying why it cannot be opened.
+- A study whose `run` says `published: true` but lists no snapshot dates is
+  listed too, and cannot be opened either: "it is marked published but lists no
+  snapshot dates". It has no Open button and is dimmed in the study chip's list.
+  The index is not refused for it.
+- A study may leave out `phase`; it is then listed with no phase. A `phase` that
+  is given must be text that is not empty: `null` or `""` refuses the index.
+- `built_from` may leave out both `commit` and `dirty` (an object with only a
+  note, say): it is then passed over. If either is given, both are held as
+  before: a commit of 40 hex digits and a true or false `dirty`.
 - A reader passes over any field it does not know, at any level.
 - The reader holds the index to two limits, which are provisional
   (`MAX_PORTFOLIO_BYTES` and `MAX_PORTFOLIO_STUDIES` in
@@ -267,8 +354,10 @@ Each of these was a judgment call, open to change with the contract:
   tables.
 - study.builder's ADaM tables are already named `ADaM_<NAME>`, so they have no
   `source_id`. In the fixture only the three renamed operations tables have one.
-- Only the raw tables are what the charts read, so no safety chart is drawn from
-  the folder study's ADaM tables.
+- Until v0.5.0 only the raw tables were what the charts read, and no safety
+  chart was drawn from the folder study's ADaM tables. Since v0.5.0 the charts
+  read the `3_adam` tables, placed by the rule in
+  [What the charts read](#what-the-charts-read).
 - In the portfolio index, one study with a bad `run` (snapshot dates out of
   order, or a date that is not a real YYYY-MM-DD day) refuses the whole index,
   while a bad `path` only marks that study as one that cannot be opened.

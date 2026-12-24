@@ -30,6 +30,7 @@ import { el, plural } from './dom.js';
 import { icon } from './icons.js';
 import { drawStudy, drawViewer, loadedStudy, studyModule } from './viewer-view.js';
 import { fileDetails } from './file-details.js';
+import { note } from './note.js';
 
 /** Files larger than this are refused: they are parsed in memory. */
 export const MAX_FILE_BYTES = 100 * 1024 * 1024;
@@ -156,7 +157,8 @@ function rowSummary({ columns, measures }) {
 function fileCard(domain, app, rows) {
   const { manifest } = app;
   const file = app.state.files[domain];
-  const candidate = app.state.placements[domain].candidates.find((item) => item.domain === domain);
+  const placement = app.state.placements[domain];
+  const candidate = placement.candidates.find((item) => item.domain === domain);
 
   const card = el('section', `sva-file sva-domain-${domain}`);
   card.dataset.domain = domain;
@@ -180,6 +182,12 @@ function fileCard(domain, app, rows) {
     el('span', 'sva-file-name', file.name),
     domainPicker,
     el('span', 'sva-tag sva-found', `${candidate.matched} of ${candidate.of} columns found`),
+    // A study folder's table is placed by the folder's rule, not by its columns
+    // (folder-charts.js): said only while it is in the domain the rule named, not
+    // once it is moved by hand or by a mapping file, which keep its placement.
+    ...(placement.by === 'folder' && placement.domain === domain
+      ? [el('span', 'sva-tag sva-by-folder', 'Placed by the folder')]
+      : []),
     el('span', 'sva-file-rows', rowCount(file.rows.length))
   );
   card.append(head);
@@ -233,6 +241,37 @@ function fileCard(domain, app, rows) {
   scroll.append(table);
   card.append(scroll, detailsOf(file, app));
   return card;
+}
+
+/**
+ * What the charts read of a study read from a folder (folder-view.js), said
+ * above the viewer: the tables they read, each table they leave out and why,
+ * and what to bear in mind as they are read. Nothing for any other study.
+ * @param {?Object} named The page's `named`.
+ * @returns {HTMLElement[]} The notes, in that order.
+ */
+function folderCharts(named) {
+  const charts = named && named.folder && named.charts;
+  if (!charts) return [];
+  return [
+    note({
+      className: 'sva-folder-charts',
+      say: `Charts read: ${charts.read || 'none of its tables'}.`
+    }),
+    ...charts.left.map((one) =>
+      note({ className: 'sva-folder-charts', say: `Not charted: ${one.id}: ${one.why}` })
+    ),
+    // Its sentences, each on a line of its own, in one warning note.
+    ...(charts.notes.length
+      ? [
+          note({
+            kind: 'warning',
+            className: 'sva-folder-charts',
+            say: charts.notes.map((one) => el('span', 'sva-callout-line', one))
+          })
+        ]
+      : [])
+  ];
 }
 
 /** A file that matched no domain: named, with a picker to place it by hand. */
@@ -768,7 +807,7 @@ export function renderDataPanel(container, app) {
           ? `${current.support.ready} of ${plural(current.support.total, 'chart')} ready`
           : 'What this data supports';
       supports.append(el('summary', null, `${said}. What each tab says`), cards);
-      main.append(input, acts, supports, body);
+      main.append(input, acts, supports, ...folderCharts(state.named), body);
       container.append(main);
       const named = state.named;
       // What each placed file's columns are read as, for the viewer's Columns view.
