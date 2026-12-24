@@ -6,6 +6,10 @@ functionality-first account of what a user can now do. The GitHub release publis
 the section here when the release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
+# study.viz, next version (not released)
+
+- **A page with no browser storage says so plainly.** Where the browser gives the page no storage, as in a sandboxed frame, the Studies view says "Studies saved in study.builder are not available here: this page has no access to the browser’s storage." instead of the browser’s own error. Any other failure to list the studies is worded as before. [#90](https://github.com/jwildfire/study.viz/issues/90)
+
 # study.viz v0.5.0
 
 **See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies) and open SIM-ALXN1840-WD-204: 15 of 18 charts are ready, drawn from its analysis tables.

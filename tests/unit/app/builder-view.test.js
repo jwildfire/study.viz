@@ -12,7 +12,8 @@ import {
   SIMULATED_RUNG_ID,
   builderSource,
   protocolCredit,
-  protocolCredits
+  protocolCredits,
+  storageUnavailable
 } from '../../../src/app/builder-view.js';
 import {
   BUILDER_SOURCE_ID as PAGE_SOURCE_ID,
@@ -384,6 +385,62 @@ describe('Build a study, on the data view', () => {
       'saved:study:BUILT-001',
       'preset:ready'
     ]);
+  });
+
+  /** The page, with a shelf whose list fails as `failure` says, and what the Studies view then says. */
+  async function problemWhenShelfFails(failure) {
+    globalThis.StudyBuilder = {
+      ...fakeBuilder(),
+      createShelf: () => ({
+        available: true,
+        list: async () => {
+          throw failure;
+        }
+      })
+    };
+    const handle = withChip(builderSource({ createConnection, ...OPTIONS }));
+    await settle();
+    return handle.portfolio().problem;
+  }
+
+  it('APP-STUDY-024: where the browser gives the page no storage, the page says so in one plain sentence and not in the browser’s own words: a denied IndexedDB (SecurityError) and a missing one are both said so, and any other failure keeps its sentence with the error’s text', async () => {
+    const PLAIN =
+      'Studies saved in study.builder are not available here: this page has no access to the browser’s storage.';
+    // Opening IndexedDB denied, as in a sandboxed frame.
+    const denied = new Error(
+      "Failed to execute 'open' on 'IDBFactory': access to the Indexed Database API is denied in this context."
+    );
+    denied.name = 'SecurityError';
+    expect(await problemWhenShelfFails(denied)).toBe(PLAIN);
+    expect(document.body.textContent).not.toContain('IDBFactory');
+    document.body.innerHTML = '';
+    // No IndexedDB at all.
+    expect(await problemWhenShelfFails(new ReferenceError('indexedDB is not defined'))).toBe(PLAIN);
+    // Any other failure: today's sentence, with the error's text.
+    document.body.innerHTML = '';
+    expect(await problemWhenShelfFails(new Error('the disk is full'))).toBe(
+      'study.builder’s studies could not be listed: the disk is full.'
+    );
+    // An InvalidStateError with an ordinary message may be a real database fault: said as it is.
+    document.body.innerHTML = '';
+    const closing = Object.assign(new Error('the database connection is closing'), {
+      name: 'InvalidStateError'
+    });
+    expect(await problemWhenShelfFails(closing)).toBe(
+      'study.builder’s studies could not be listed: the database connection is closing.'
+    );
+  });
+
+  it('APP-STUDY-024: storageUnavailable goes by the error’s name first and by its message only as a fallback', () => {
+    const named = (name, message = 'x') => Object.assign(new Error(message), { name });
+    expect(storageUnavailable(named('SecurityError'))).toBe(true);
+    expect(storageUnavailable(named('InvalidStateError'))).toBe(false);
+    expect(storageUnavailable(new Error('indexedDB is undefined'))).toBe(true);
+    expect(storageUnavailable(new Error('Access is denied in this context'))).toBe(true);
+    expect(storageUnavailable(new Error('The disk is full'))).toBe(false);
+    expect(storageUnavailable(named('NetworkError', 'did not load'))).toBe(false);
+    expect(storageUnavailable(undefined)).toBe(false);
+    expect(storageUnavailable('plain text')).toBe(false);
   });
 
   it('APP-STUDY-010: study.builder answers a list of ready-made studies it could not fetch with an empty list and says nothing, so the app checks an empty list against the page’s studies feed: where the feed names ready-made studies the page says their list came back empty and how many the feed names, the saved studies stay listed and the shelf in use, and the list is asked for again when Build a study is opened; where the feed names none, or cannot be read, an empty list is taken as it is and nothing is said (#431)', async () => {

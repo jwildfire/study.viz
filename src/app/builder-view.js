@@ -48,6 +48,25 @@ const messageOf = (error) =>
   (error && typeof error.message === 'string' && error.message) || String(error);
 
 /**
+ * Whether a failure to list the studies saved in this browser is the browser
+ * giving the page no storage: IndexedDB missing, or opening it denied (as in a
+ * sandboxed frame). Decided by the error's name first (`SecurityError`), and
+ * by its message only as a fallback. `InvalidStateError` is not taken as no
+ * storage: it can be a real database fault, such as a connection closing.
+ * @param {*} error What was thrown.
+ * @returns {boolean} True when the page has no access to the browser’s storage.
+ */
+export function storageUnavailable(error) {
+  if (error && error.name === 'SecurityError') return true;
+  const said = messageOf(error);
+  return (
+    /indexedDB (is )?(undefined|not defined|not available)/i.test(said) ||
+    /access to the indexed database api is denied/i.test(said) ||
+    /(access is denied|not allowed|not available) in this context/i.test(said)
+  );
+}
+
+/**
  * Whose a study's protocol is, for the study's card (#423): the attribution
  * and the statement of change the protocol's source carries, as CDISC's
  * example protocols do.
@@ -246,9 +265,10 @@ export function builderSource({
         listProblem = '';
       } catch (error) {
         listFailed = true;
-        listProblem = oneStop(
-          `study.builder’s ${reading} could not be listed: ${messageOf(error)}`
-        );
+        listProblem =
+          reading === 'studies' && storageUnavailable(error)
+            ? 'Studies saved in study.builder are not available here: this page has no access to the browser’s storage.'
+            : oneStop(`study.builder’s ${reading} could not be listed: ${messageOf(error)}`);
       }
       offered = found;
       finding = null;
