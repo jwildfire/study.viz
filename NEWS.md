@@ -27,7 +27,7 @@ Open a folder study and see its charts drawn from its analysis tables, placed by
 
 714 unit tests and 136 browser tests pass. The folder study is the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.4.0.
 
-# study.viz v0.4.0
+# study.viz v0.4.0 (released as part of v0.5.0)
 
 **See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies): SIM-ALXN1840-WD-204 is listed from the site's portfolio index, with its phase and snapshot date.
 
@@ -46,7 +46,7 @@ See the folder studies a portfolio index lists, each with its title, phase, orig
 
 688 unit tests and 135 browser tests pass. The portfolio index lists one study, the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.3.0.
 
-# study.viz v0.3.0
+# study.viz v0.3.0 (released as part of v0.5.0)
 
 **See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies) and open SIM-ALXN1840-WD-204.
 
@@ -54,7 +54,7 @@ Open a study laid out as numbered folders of CSV files, one folder per layer fro
 
 ## What's new
 
-- **A study from a folder.** The Studies view lists SIM-ALXN1840-WD-204, marked Folder. Opened, the tables viewer shows its 45 tables grouped as the folders hold them: 1 Raw, 2.2 Operations, 3 ADaM, 4.1 ARD, 4.2 Metrics and 4.3 Results. Its raw tables are what the charts read. Every table is checked against the size, and where the browser can the checksum, its index records, and a missing or changed file stops the study from opening with a sentence that names it. A study too large for the reader's provisional limits says so before any table is downloaded. The layout, its index and the choices still open are in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md). [#78](https://github.com/jwildfire/study.viz/issues/78)
+- **A study from a folder.** The Studies view lists SIM-ALXN1840-WD-204, marked Folder. Opened, the tables viewer shows its 45 tables grouped as the folders hold them: 1 Raw, 2.2 Operations, 3 ADaM, 4.1 ARD, 4.2 Metrics and 4.3 Results. At this step its raw tables were what the charts read; since v0.5.0 the charts read its analysis tables, the `3_adam` folder. Every table is checked against the size, and where the browser can the checksum, its index records, and a missing or changed file stops the study from opening with a sentence that names it. A study too large for the reader's provisional limits says so before any table is downloaded. The layout, its index and the choices still open are in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md). [#78](https://github.com/jwildfire/study.viz/issues/78)
 
 ## Also in this release
 
