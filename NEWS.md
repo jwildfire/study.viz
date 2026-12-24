@@ -6,9 +6,23 @@ functionality-first account of what a user can now do. The GitHub release publis
 the section here when the release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
-# study.viz v0.2.0.9000 (Upcoming)
+# study.viz v0.3.0
 
-_Nothing merged yet._
+**See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies) and open SIM-ALXN1840-WD-204.
+
+Open a study laid out as numbered folders of CSV files, one folder per layer from raw data to results, and look through every table grouped by its folder. The layout and its index are a first draft and may change. Nothing here is qualified: every result is exploratory and should be confirmed.
+
+## What's new
+
+- **A study from a folder.** The Studies view lists SIM-ALXN1840-WD-204, marked Folder. Opened, the tables viewer shows its 45 tables grouped as the folders hold them: 1 Raw, 2.2 Operations, 3 ADaM, 4.1 ARD, 4.2 Metrics and 4.3 Results. Its raw tables are what the charts read. Every table is checked against the size, and where the browser can the checksum, its index records, and a missing or changed file stops the study from opening with a sentence that names it. A study too large for the reader's provisional limits says so before any table is downloaded. The layout, its index and the choices still open are in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md). [#78](https://github.com/jwildfire/study.viz/issues/78)
+
+## Also in this release
+
+- **`scripts/folder-study.mjs` converts a study built by study.builder into a study folder.** It writes the same bytes every time, keeps only the latest snapshot, and stops at a table it has no rule for. It writes nothing if a file would land outside the study folder. `npm run folder-study:check` holds the served study to what it writes, and runs on every pull request. [#78](https://github.com/jwildfire/study.viz/issues/78)
+
+## Tests and provenance
+
+651 unit tests and 133 browser tests pass. The study read from a folder is simulated: it is converted from SIM-ALXN1840-WD-204, a study that comes with the copy of study.builder v0.8.1, and every row is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The other copied libraries are unchanged from v0.2.0.
 
 # study.viz v0.2.0
 

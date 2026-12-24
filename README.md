@@ -34,6 +34,9 @@ npm run site   # build the site into _site/
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the commands and how a pull request merges, and
 [NEWS.md](NEWS.md) for what each release holds.
 
+The app can read a study laid out as numbered folders of CSV files; see
+[docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md) for the layout and its index, both provisional.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

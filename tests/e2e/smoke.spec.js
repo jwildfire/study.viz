@@ -170,4 +170,87 @@ test.describe('the built site', () => {
     expect(bytes.subarray(1, 4).toString('latin1')).toBe('PNG');
     expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
   });
+
+  test('APP-STUDY-017: on the site’s root page the study read from a folder is listed on the Studies view marked Folder, and opened, the tables viewer shows its tables grouped by folder in the layout’s order, with no console errors and no failed request', async ({
+    page
+  }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    const failed = [];
+    page.on('response', (response) => {
+      if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+    });
+    await page.setViewportSize({ width: 1440, height: 810 });
+    await page.goto('/_site/#studies');
+    await page.evaluate('window.__safetyVizApp.ready');
+    const row = page.locator('.sva-studies-row[data-study="folder:SIM-ALXN1840-WD-204"]');
+    await expect(row.locator('.sva-kind')).toHaveText('Folder');
+    await row.getByRole('button', { name: 'Open SIM-ALXN1840-WD-204' }).click();
+    // It opens on the data view, in the tables viewer, grouped by folder.
+    const groups = page.locator('.sva-explore-body [data-group]');
+    await expect(groups).toHaveText([
+      /^1 Raw\s*12$/,
+      /^2\.2 Operations\s*6$/,
+      /^3 ADaM\s*5$/,
+      /^4\.1 ARD\s*2$/,
+      /^4\.2 Metrics\s*16$/,
+      /^4\.3 Results\s*4$/
+    ]);
+    await expect(page.locator('.sva-chip-name')).toHaveText('SIM-ALXN1840-WD-204');
+    // Opened, a folder lists its tables in the index's order.
+    await page.locator('.sva-explore-body [data-group="3 ADaM"]').click();
+    await expect(page.locator('.sva-explore-body [data-table^="ADaM_"]')).toHaveCount(5);
+    const adam = await page
+      .locator('.sva-explore-body [data-table^="ADaM_"]')
+      .evaluateAll((picks) => picks.map((pick) => pick.dataset.table));
+    expect(adam).toEqual(['ADaM_ADSL', 'ADaM_ADAE', 'ADaM_ADEG', 'ADaM_ADLB', 'ADaM_ADVS']);
+    // Long labels must not draw over each other when a big folder is open.
+    await page.locator('.sva-explore-body [data-group="4.2 Metrics"]').click();
+    const rail = await page.locator('.sva-explore-body .sv-rail').evaluate((list) => {
+      const kids = [...list.children].map((kid) => ({
+        short: kid.scrollHeight > kid.clientHeight + 1,
+        top: kid.getBoundingClientRect().top,
+        bottom: kid.getBoundingClientRect().bottom
+      }));
+      return {
+        shrunk: kids.filter((kid) => kid.short).length,
+        overlaps: kids.filter((kid, i) => i > 0 && kid.top < kids[i - 1].bottom - 1).length
+      };
+    });
+    expect(rail).toEqual({ shrunk: 0, overlaps: 0 });
+    await page.locator('.sva-explore-body [data-group="4.2 Metrics"]').click();
+    // Its raw tables, and only they, are what the charts read.
+    const raw = await page.evaluate(() => window.__safetyVizApp.state.raw.map((file) => file.name));
+    expect(raw).toEqual(
+      [
+        'STUDY',
+        'SITE',
+        'SUBJ',
+        'ENROLL',
+        'VISIT',
+        'AE',
+        'LB',
+        'VS',
+        'EG',
+        'PD',
+        'STUDCOMP',
+        'SDRGCOMP'
+      ].map((name) => `Raw_${name}.csv`)
+    );
+    // Its facts: the snapshot, the tables in their folders, and the checksums checked.
+    const facts = await page.evaluate(
+      () => window.__safetyVizApp.portfolio().studies.find((one) => one.current).facts
+    );
+    expect(facts).toEqual([
+      { label: 'Read from', value: 'A study folder (SIM-ALXN1840-WD-204)' },
+      { label: 'Snapshot', value: '2012-03-31' },
+      { label: 'Tables', value: '45 in 6 of 6 folders' },
+      { label: 'Checksums', value: 'Every table matches its index' }
+    ]);
+    expect(failed).toEqual([]);
+    expect(errors).toEqual([]);
+  });
 });

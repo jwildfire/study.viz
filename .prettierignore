@@ -27,6 +27,10 @@ tests/fixtures/rbqm/
 # held to a recorded checksum, so formatting it would break the record.
 site/vendor/
 
+# The study read from a folder: written by scripts/folder-study.mjs, and held
+# to its output by npm run folder-study:check.
+site/studies/
+
 # The RBQM demo study's source record: written by scripts/vendor-rbqm-study.mjs,
 # which lists the kept columns one to a line.
 site/data/rbqm/SOURCE.json
