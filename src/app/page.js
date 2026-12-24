@@ -53,7 +53,8 @@ import {
 } from './libraries.js';
 import { renderDataPanel } from './data-panel.js';
 import { DEMO_STUDIES, studyUrls } from './studies.js';
-import { folderStudies } from './folder-view.js';
+import { folderStudies, portfolioFolderStudies } from './folder-view.js';
+import { PORTFOLIO_ADDRESS } from './portfolio-config.js';
 import {
   APP_STATUS_LINE,
   APP_STATUS_SIMULATED,
@@ -185,7 +186,8 @@ function sentenceFor(module, status, manifest) {
  * @param {string} [options.pitch] What the footer says the app does with a study; the page that mounts it says what is true there (#183).
  * @param {(url: string) => Promise<string>} [options.fetchText] Fetches the demo extracts' text; defaults to `fetch`, refusing an answer that is not a success.
  * @param {(container: Element, app: Object) => ?{refresh?: Function}} [options.dataView] Renders the data view; defaults to the data panel. It may return a `refresh`, which the page calls when a tab's state changes while the data view is open (#281).
- * @param {Array<{id: string, name: string, about?: string, base: string}>} [options.folders] The studies read from a folder (folder-view.js), listed on the Studies view; each is opened in the tables viewer, which needs `viewer`.
+ * @param {Array<{id: string, name: string, about?: string, base: string}>} [options.folders] The studies read from a folder (folder-view.js), listed on the Studies view; each is opened in the tables viewer, which needs `viewer`. With `portfolioIndex`, these are only the bundled fallback.
+ * @param {boolean|{fetch?: Function}} [options.portfolioIndex] List the folder studies from the portfolio index at the address portfolio-config.js holds, falling back to `folders` when it cannot be read; an object may carry the fetch to read with. The address is never taken from an option, the query string or the hash.
  * @returns {{ready: Promise<void>, loadFiles: Function, loadRaw: Function, loadDemo: Function, reset: Function, select: Function, state: Object, destroy: Function}} The app handle.
  */
 export function mountApp(
@@ -214,7 +216,10 @@ export function mountApp(
     portfolio: withPortfolio = false,
     viewer = null,
     // The studies read from a folder (folder-view.js): `[{ id, name, about, base }]`.
-    folders = []
+    folders = [],
+    // Whether the folder studies are listed from the portfolio index
+    // (portfolio-config.js), with `folders` as the bundled fallback.
+    portfolioIndex = false
   } = {}
 ) {
   const root = typeof target === 'string' ? document.querySelector(target) : target;
@@ -274,8 +279,17 @@ export function mountApp(
     }
     sources.push(source);
   }
-  const folderList =
-    Array.isArray(folders) && folders.length ? folderStudies(folders.filter(isRecord)) : null;
+  const bundledFolders = Array.isArray(folders) ? folders.filter(isRecord) : [];
+  const folderList = portfolioIndex
+    ? portfolioFolderStudies(bundledFolders, {
+        address: PORTFOLIO_ADDRESS,
+        ...(isRecord(portfolioIndex) && typeof portfolioIndex.fetch === 'function'
+          ? { fetch: portfolioIndex.fetch }
+          : {})
+      })
+    : bundledFolders.length
+      ? folderStudies(bundledFolders)
+      : null;
   const folderSource = folderList ? { studies: folderList } : null;
   const views = new Map();
   const viewLibrary = new Map(); // a view's id → the name of the library that brought it
@@ -1454,7 +1468,7 @@ export function mountApp(
      * study is one; so are the reader's own files while they are loaded; so is
      * each study a source says it has, as study.builder's ready-made and saved
      * studies. The one that is loaded is `current`.
-     * @returns {{studies: Object[], add: Object[], busy: string, problem: string}} What the chip and the Studies view draw.
+     * @returns {{studies: Object[], add: Object[], busy: string, loading: string, problem: string, note: string}} What the chip and the Studies view draw; `loading` says the list of folder studies is still being read, and is drawn only with the list; `note` says when the folder studies listed are the bundled ones, and why.
      */
     portfolio() {
       const loaded = loadedCount();
@@ -1477,6 +1491,8 @@ export function mountApp(
       }
       let busy = '';
       let problem = demoProblem;
+      let notice = '';
+      let loading = '';
       let namedListed = false;
       // The studies read from a folder are listed after the sources' own.
       const listers = folderSource ? [...sources, folderSource] : sources;
@@ -1490,6 +1506,8 @@ export function mountApp(
         }
         if (!isRecord(said)) continue;
         if (said.busy) busy = said.busy;
+        if (typeof said.loading === 'string' && said.loading) loading = said.loading;
+        if (typeof said.note === 'string' && said.note) notice = said.note;
         // A folder that did not open does not say so over another source's own problem.
         if (said.problem && !(source === folderSource && problem)) problem = said.problem;
         for (const entry of Array.isArray(said.studies) ? said.studies : []) {
@@ -1556,7 +1574,7 @@ export function mountApp(
           for (const way of source.studies.add) add.push({ ...way, run: () => way.run(handle) });
         }
       }
-      return { studies: list, add, busy, problem };
+      return { studies: list, add, busy, loading, problem, note: notice };
     },
 
     /**

@@ -106,7 +106,8 @@ export function drawChip(container, app) {
     memory.closed = said.problem || '';
     app.retag();
     if (state.chip) {
-      const first = container.querySelector('.sva-chip-pop button, .sva-chip-pop a');
+      // The first entry that can be chosen: a study that cannot be opened is passed over.
+      const first = container.querySelector('.sva-chip-pop button:not(:disabled), .sva-chip-pop a');
       if (first) first.focus();
     }
   };
@@ -210,10 +211,19 @@ export function drawChip(container, app) {
       });
       item.dataset.study = entry.id;
       item.setAttribute('role', 'menuitem');
+      // A study listed but not openable (folder-view.js's `unavailable`): shown,
+      // not chosen, with the reason in small words under its name.
+      const unavailable = Boolean(entry.unavailable && !entry.current);
+      if (unavailable) {
+        item.disabled = true;
+        item.setAttribute('aria-disabled', 'true');
+        item.title = entry.unavailable;
+      }
       if (entry.current) item.setAttribute('aria-current', 'true');
       const words = el('span', 'sva-chip-words');
       words.append(el('span', 'sva-chip-study', entry.name));
       if (entry.size) words.append(el('small', null, entry.size));
+      if (unavailable) words.append(el('small', 'sva-chip-why', entry.unavailable));
       item.append(words, kindPill(entry.kind));
       if (entry.current) {
         const tick = el('span', 'sva-chip-tick', '✓');
@@ -235,9 +245,10 @@ export function drawChip(container, app) {
       all('Add a study', 'sva-primary', 'add-study'),
       all('All studies', '', 'all-studies')
     );
-    // The list is not whole while studies are still being looked for.
-    if (said.busy) {
-      const busy = el('p', 'sva-chip-busy', said.busy);
+    // The list is not whole while studies are still being looked for, or
+    // while the list of folder studies is still being read.
+    if (said.busy || said.loading) {
+      const busy = el('p', 'sva-chip-busy', said.busy || said.loading);
       busy.setAttribute('role', 'status');
       pop.append(busy);
     }
@@ -376,15 +387,33 @@ export function studiesView() {
             remove.setAttribute('aria-label', `Remove ${entry.name} from this browser`);
             actions.append(remove);
           }
-          const open = button('sva-button sva-primary', 'Open', () => entry.open());
-          open.dataset.action = 'open';
-          open.setAttribute('aria-label', `Open ${entry.name}`);
-          actions.append(open);
+          if (entry.unavailable || typeof entry.open !== 'function') {
+            // Listed, but it cannot be opened: a plain sentence says why.
+            const why = el('small', 'sva-studies-why', entry.unavailable || 'It cannot be opened.');
+            why.dataset.action = 'unavailable';
+            actions.append(why);
+          } else {
+            const open = button('sva-button sva-primary', 'Open', () => entry.open());
+            open.dataset.action = 'open';
+            open.setAttribute('aria-label', `Open ${entry.name}`);
+            actions.append(open);
+          }
         }
         list.append(row);
       }
       container.append(list);
-      if (said.busy) container.append(el('p', 'sva-studies-lede', said.busy));
+      for (const line of [said.busy, said.loading].filter(Boolean)) {
+        const busy = el('p', 'sva-studies-lede', line);
+        busy.setAttribute('role', 'status');
+        container.append(busy);
+      }
+      // The folder studies listed are the bundled ones, and why (folder-view.js).
+      if (said.note) {
+        const line = el('p', 'sva-message sva-studies-note', said.note);
+        line.dataset.note = 'portfolio-fallback';
+        line.setAttribute('role', 'status');
+        container.append(line);
+      }
       if (said.problem) {
         const box = el('p', 'sva-message sva-problem', said.problem);
         box.setAttribute('role', 'alert');

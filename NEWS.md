@@ -6,6 +6,25 @@ functionality-first account of what a user can now do. The GitHub release publis
 the section here when the release-candidate pull request (dev -> main) merges and is tagged.
 -->
 
+# study.viz v0.4.0
+
+**See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies): SIM-ALXN1840-WD-204 is listed from the site's portfolio index, with its phase and snapshot date.
+
+See the folder studies a portfolio index lists, each with its title, phase, origin and snapshot dates, without the list being written into the app. The index's format is study.portfolio's and may change. Nothing here is qualified: every result is exploratory and should be confirmed.
+
+## What's new
+
+- **The list of folder studies comes from a portfolio index.** The Studies view reads `studies/portfolio.json` and lists each study it names after the other studies, marked Folder, with its phase, whether it is simulated, and the dates of its snapshots. A study whose data is published opens as before. One that is not yet published, or whose folder's path is refused, is listed with a sentence saying why it cannot be opened. In the study chip's list, a study that cannot be opened is dimmed and shows why in small text. If the index cannot be read, the studies bundled with the page are listed instead, with one line saying so and why. The app waits at most 10 seconds for the index; after that it says the index took too long. The index is held to provisional limits. Its size, at most 1 MiB, is checked before it is parsed. Its number of studies, at most 200, is checked before any study in it is looked at. The index, its limits and the choices still open are in [docs/FOLDER_STUDY.md](docs/FOLDER_STUDY.md#the-portfolio-index). [#79](https://github.com/jwildfire/study.viz/issues/79)
+
+## Also in this release
+
+- **`scripts/folder-study.mjs` also writes the site's portfolio index.** It lists the fixture study and names the commit of the copy of study.builder it was built from, never a path on any machine. `npm run folder-study:check` now holds the index to what the script writes too. [#79](https://github.com/jwildfire/study.viz/issues/79)
+- **The index's address is fixed in the app.** It cannot be changed from a link or the page, so a link cannot make the hosted app list someone else's studies. [#79](https://github.com/jwildfire/study.viz/issues/79)
+
+## Tests and provenance
+
+688 unit tests and 135 browser tests pass. The portfolio index lists one study, the simulated SIM-ALXN1840-WD-204 from v0.3.0, and every row in it is synthetic ([docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#a-study-from-a-folder)). The copied libraries are unchanged from v0.3.0.
+
 # study.viz v0.3.0
 
 **See it move:** open the [demo app's Studies view](https://jwildfire.github.io/study.viz/#studies) and open SIM-ALXN1840-WD-204.

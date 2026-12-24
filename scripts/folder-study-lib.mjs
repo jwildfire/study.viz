@@ -19,7 +19,13 @@ import {
   tableFile,
   tablePath
 } from '../src/app/folder-study.js';
-import { FOLDER_STUDIES } from '../src/app/studies.js';
+import {
+  makePortfolio,
+  portfolioOverLimits,
+  portfolioProblems,
+  studyPathProblem
+} from '../src/app/portfolio-index.js';
+import { FOLDER_PORTFOLIO, FOLDER_STUDIES } from '../src/app/studies.js';
 
 /** The six operations tables the contract renames to `Operations_<TABLE>`. */
 const OPERATIONS = ['QUERY', 'DATAENT', 'DATACHG', 'SITE', 'COUNTRY', 'STUDY'];
@@ -261,4 +267,127 @@ export function folderStudyOptions() {
     origin: study.origin,
     base: `./${study.dir}`
   }));
+}
+
+/**
+ * A built study's phase as a portfolio index gives it: study.builder's `P2`
+ * is written "Phase 2"; any other text is kept as it is.
+ * @param {Object} built The built study, as parsed.
+ * @returns {string} The phase.
+ * @throws {Error} When the built study names no phase.
+ */
+export function phaseOf(built) {
+  const phase = built && built.settings ? built.settings.phase : undefined;
+  if (typeof phase !== 'string' || !phase.trim()) {
+    throw new Error('This built study names no phase in its settings.');
+  }
+  const match = /^P(\d+)$/i.exec(phase.trim());
+  return match ? `Phase ${match[1]}` : phase.trim();
+}
+
+/**
+ * The bundled portfolio index (`FOLDER_PORTFOLIO`), in study.portfolio's
+ * format: one study per study folder, its path relative to the index's own
+ * folder, its run published with the dates its index lists. `built_from` names
+ * the commit the copy of study.builder records, never a path on this machine,
+ * and is never dirty: CI's `study-builder:check` holds the copy to its record.
+ * @param {Array<{study: Object, index: Object, phase: string}>} studies Each of `FOLDER_STUDIES`, the index the converter writes for it, and its phase.
+ * @param {{commit: string, portfolioDir: string}} options The recorded commit, and the folder the index is written in, relative to the repository like each study's `source`.
+ * @returns {{index: Object, bytes: Buffer}} The index and its bytes.
+ * @throws {Error} When a study's folder is not a plain path under the index's folder, or the index would be one the reader refuses.
+ */
+export function convertPortfolio(studies, { commit, portfolioDir }) {
+  const index = makePortfolio({
+    id: FOLDER_PORTFOLIO.id,
+    title: FOLDER_PORTFOLIO.title,
+    description: FOLDER_PORTFOLIO.description,
+    builtFrom: { commit, dirty: false },
+    studies: studies.map(({ study, index: folder, phase }) => {
+      const where = path.posix.relative(portfolioDir, study.source);
+      const refused = studyPathProblem(where);
+      if (refused) {
+        throw new Error(`The study ${study.id} is not under the portfolio's folder: ${refused}`);
+      }
+      return {
+        id: study.id,
+        title: study.name,
+        origin: study.origin,
+        phase,
+        path: where,
+        published: true,
+        snapshots: folder.snapshots.map((snapshot) => snapshot.date)
+      };
+    })
+  });
+  const problems = [portfolioOverLimits(index), ...portfolioProblems(index)].filter(Boolean);
+  if (problems.length) {
+    throw new Error(`The portfolio index would not be one the reader reads: ${problems[0]}`);
+  }
+  return { index, bytes: Buffer.from(`${JSON.stringify(index, null, 2)}\n`, 'utf8') };
+}
+
+/**
+ * The commit a copied library's record names.
+ * @param {string} file The record (`SOURCE.json`).
+ * @returns {string} Its commit, 40 hex digits.
+ * @throws {Error} When the record names none.
+ */
+export function recordedCommit(file) {
+  const record = JSON.parse(readFileSync(file, 'utf8'));
+  if (typeof record.commit !== 'string' || !/^[0-9a-f]{40}$/.test(record.commit)) {
+    throw new Error(`${path.basename(file)} records no commit of 40 hex digits.`);
+  }
+  return record.commit;
+}
+
+/**
+ * Refuse a symbolic link at the portfolio index's path, as `filesUnder` does
+ * in a study folder: the index is a plain file, or nothing yet.
+ * @param {string} file The index's path.
+ * @returns {void}
+ * @throws {Error} When the path is a symbolic link.
+ */
+function refuseLinkedPortfolio(file) {
+  let stat;
+  try {
+    stat = lstatSync(file);
+  } catch {
+    return;
+  }
+  if (stat.isSymbolicLink()) {
+    throw new Error(
+      `${path.basename(file)} is a symbolic link; the portfolio index is a plain file.`
+    );
+  }
+}
+
+/**
+ * Write the portfolio index's bytes, refusing a symbolic link at its path.
+ * @param {string} file The index's path.
+ * @param {Buffer} bytes What the converter writes.
+ * @returns {void}
+ * @throws {Error} When the path is a symbolic link.
+ */
+export function writePortfolio(file, bytes) {
+  refuseLinkedPortfolio(file);
+  writeFileSync(file, bytes);
+}
+
+/**
+ * How the portfolio index on disk differs from the bytes the converter writes,
+ * in a few words; null when it is those bytes.
+ * @param {string} file The index on disk.
+ * @param {Buffer} bytes What the converter writes.
+ * @returns {?string} "is missing." or "differs from what the converter writes.", or null.
+ * @throws {Error} When the path is a symbolic link.
+ */
+export function portfolioDrift(file, bytes) {
+  refuseLinkedPortfolio(file);
+  let held;
+  try {
+    held = readFileSync(file);
+  } catch {
+    return 'is missing.';
+  }
+  return held.equals(bytes) ? null : 'differs from what the converter writes.';
 }
