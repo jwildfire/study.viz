@@ -372,5 +372,6 @@ Each of these was a judgment call, open to change with the contract:
   becomes "Phase 2". Its `snapshots` list only the latest snapshot's date, since
   only that snapshot is written to the fixture. Its `id` and `title`
   (`study-viz-bundled`, "study.viz bundled studies") were chosen here.
-- `origin` and `phase` must be text in every study, as `id` and `title` are; an
-  index without them is refused.
+- `origin` must be text in every study, as `id` and `title` are; an index
+  without it is refused. `phase` may be left out since v0.5.0, as said above;
+  one that is given must be text that is not empty.
