@@ -1,0 +1,386 @@
+"USUBJID","ARM","SITEID","SEX","RACE","VISIT","VISITNUM","TEST","STRESU","STRESN","STNRLO","STNRHI","DY"
+"S26838","Treatment","SITE8309","M","Black","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",26.2,10,50,1
+"S32364","Treatment","SITE8309","F","Black","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",9.49,10,50,1
+"S40671","Treatment","SITE173","M","Other","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",30.1,10,50,1
+"S40671","Treatment","SITE173","M","Other","Day 25",34,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",44.1,10,50,25
+"S40671","Treatment","SITE173","M","Other","Day 26",35,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",13.5,10,50,26
+"S40671","Treatment","SITE173","M","Other","Day 27",36,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.5,10,50,27
+"S40671","Treatment","SITE173","M","Other","Day 28",37,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",20.1,10,50,28
+"S40671","Treatment","SITE173","M","Other","Day 29",38,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",34.3,10,50,29
+"S40671","Treatment","SITE173","M","Other","Day 30",39,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",18.2,10,50,30
+"S40671","Treatment","SITE173","M","Other","Day 31",40,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",50.8,10,50,31
+"S40671","Treatment","SITE173","M","Other","Day 32",41,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",16,10,50,32
+"S40671","Treatment","SITE173","M","Other","Day 33",42,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",21.2,10,50,33
+"S40671","Treatment","SITE173","M","Other","Day 34",43,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",25.7,10,50,34
+"S40671","Treatment","SITE173","M","Other","Day 35",44,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",27.3,10,50,35
+"S40671","Treatment","SITE173","M","Other","Day 36",45,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",39.5,10,50,36
+"S40671","Treatment","SITE173","M","Other","Day 37",46,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",17.1,10,50,37
+"S40671","Treatment","SITE173","M","Other","Day 38",47,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",32.3,10,50,38
+"S40671","Treatment","SITE173","M","Other","Day 39",48,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",28.1,10,50,39
+"S40671","Treatment","SITE173","M","Other","Day 40",49,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",28.7,10,50,40
+"S48482","Treatment","SITE173","F","Black","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",14.9,10,50,1
+"S48482","Treatment","SITE173","F","Black","Day 25",34,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",22.4,10,50,25
+"S48482","Treatment","SITE173","F","Black","Day 26",35,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",20,10,50,26
+"S48482","Treatment","SITE173","F","Black","Day 27",36,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",38.7,10,50,27
+"S48482","Treatment","SITE173","F","Black","Day 28",37,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",28.4,10,50,28
+"S48482","Treatment","SITE173","F","Black","Day 29",38,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",26.8,10,50,29
+"S48482","Treatment","SITE173","F","Black","Day 30",39,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",27.8,10,50,30
+"S48482","Treatment","SITE173","F","Black","Day 31",40,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",21.6,10,50,31
+"S48482","Treatment","SITE173","F","Black","Day 32",41,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",12.1,10,50,32
+"S48482","Treatment","SITE173","F","Black","Day 33",42,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",29.9,10,50,33
+"S48482","Treatment","SITE173","F","Black","Day 34",43,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.3,10,50,34
+"S48482","Treatment","SITE173","F","Black","Day 35",44,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.8,10,50,35
+"S48482","Treatment","SITE173","F","Black","Day 36",45,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",20.6,10,50,36
+"S48482","Treatment","SITE173","F","Black","Day 37",46,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",25.3,10,50,37
+"S48482","Treatment","SITE173","F","Black","Day 38",47,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",35.3,10,50,38
+"S48482","Treatment","SITE173","F","Black","Day 39",48,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",22.6,10,50,39
+"S48482","Treatment","SITE173","F","Black","Day 40",49,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",47.5,10,50,40
+"S54900","Treatment","SITE8309","M","White","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",37.9,10,50,1
+"S57666","Treatment","SITE173","F","White","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",22.6,10,50,1
+"S57666","Treatment","SITE173","F","White","Day 25",34,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",29,10,50,25
+"S57666","Treatment","SITE173","F","White","Day 26",35,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",30.2,10,50,26
+"S57666","Treatment","SITE173","F","White","Day 27",36,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",14.1,10,50,27
+"S57666","Treatment","SITE173","F","White","Day 28",37,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",16.6,10,50,28
+"S57666","Treatment","SITE173","F","White","Day 29",38,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",16.6,10,50,29
+"S57666","Treatment","SITE173","F","White","Day 30",39,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",29,10,50,30
+"S57666","Treatment","SITE173","F","White","Day 31",40,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",22.8,10,50,31
+"S57666","Treatment","SITE173","F","White","Day 32",41,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",31.5,10,50,32
+"S57666","Treatment","SITE173","F","White","Day 33",42,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",15.3,10,50,33
+"S57666","Treatment","SITE173","F","White","Day 34",43,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",15.2,10,50,34
+"S57666","Treatment","SITE173","F","White","Day 35",44,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.6,10,50,35
+"S58126","Treatment","SITE8309","M","Asian","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",18.6,10,50,1
+"S63645","Treatment","SITE173","F","Black","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",29.7,10,50,1
+"S63645","Treatment","SITE173","F","Black","Day 25",34,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",43.8,10,50,25
+"S63645","Treatment","SITE173","F","Black","Day 26",35,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",26.3,10,50,26
+"S63645","Treatment","SITE173","F","Black","Day 27",36,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",34.2,10,50,27
+"S63645","Treatment","SITE173","F","Black","Day 28",37,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",37.1,10,50,28
+"S63645","Treatment","SITE173","F","Black","Day 29",38,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",31.2,10,50,29
+"S63645","Treatment","SITE173","F","Black","Day 30",39,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",34.6,10,50,30
+"S63645","Treatment","SITE173","F","Black","Day 31",40,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",37.8,10,50,31
+"S63645","Treatment","SITE173","F","Black","Day 32",41,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",30.9,10,50,32
+"S63645","Treatment","SITE173","F","Black","Day 33",42,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",34.1,10,50,33
+"S63645","Treatment","SITE173","F","Black","Day 34",43,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.1,10,50,34
+"S63645","Treatment","SITE173","F","Black","Day 35",44,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",35.4,10,50,35
+"S63645","Treatment","SITE173","F","Black","Day 36",45,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",42.5,10,50,36
+"S63645","Treatment","SITE173","F","Black","Day 37",46,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",34.1,10,50,37
+"S63645","Treatment","SITE173","F","Black","Day 38",47,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.8,10,50,38
+"S63645","Treatment","SITE173","F","Black","Day 39",48,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",24.7,10,50,39
+"S63645","Treatment","SITE173","F","Black","Day 40",49,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",30.2,10,50,40
+"S65603","Treatment","SITE8309","M","Black","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",22.5,10,50,1
+"S65603","Treatment","SITE8309","M","Black","Day 25",34,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",11.5,10,50,25
+"S65603","Treatment","SITE8309","M","Black","Day 26",35,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",39.2,10,50,26
+"S65603","Treatment","SITE8309","M","Black","Day 27",36,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",27.3,10,50,27
+"S68240","Treatment","SITE8309","F","Other","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",19.1,10,50,1
+"S68381","Treatment","SITE173","F","White","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",29.7,10,50,1
+"S8340","Treatment","SITE8309","F","Asian","Day 1",10,"Blood sampling for PK: Plasma total Mo and PUF-Mo PD: Plasma total and PUF-Cu, LBC, ceruloplasmin, ceruloplasmin-bound Cu","",17.6,10,50,1
+"S26838","Treatment","SITE8309","M","Black","Screening",0,"Chemistry, hematology, Coagulation","",17.8,10,50,-42
+"S26838","Treatment","SITE8309","M","Black","Day -8",2,"Chemistry, hematology, Coagulation","",18.9,10,50,-8
+"S26838","Treatment","SITE8309","M","Black","Day -4",6,"Chemistry, hematology, Coagulation","",23.3,10,50,-4
+"S26838","Treatment","SITE8309","M","Black","Day -3",7,"Chemistry, hematology, Coagulation","",32.4,10,50,-3
+"S26838","Treatment","SITE8309","M","Black","Day -2",8,"Chemistry, hematology, Coagulation","",13.5,10,50,-2
+"S26838","Treatment","SITE8309","M","Black","Day -1",9,"Chemistry, hematology, Coagulation","",25.9,10,50,-1
+"S26838","Treatment","SITE8309","M","Black","Day 8",17,"Chemistry, hematology, Coagulation","",21.9,10,50,8
+"S32364","Treatment","SITE8309","F","Black","Screening",0,"Chemistry, hematology, Coagulation","",24.8,10,50,-22
+"S32364","Treatment","SITE8309","F","Black","Day -8",2,"Chemistry, hematology, Coagulation","",29.8,10,50,-8
+"S32364","Treatment","SITE8309","F","Black","Day -4",6,"Chemistry, hematology, Coagulation","",19.8,10,50,-4
+"S32364","Treatment","SITE8309","F","Black","Day -3",7,"Chemistry, hematology, Coagulation","",25.3,10,50,-3
+"S32364","Treatment","SITE8309","F","Black","Day -2",8,"Chemistry, hematology, Coagulation","",20,10,50,-2
+"S32364","Treatment","SITE8309","F","Black","Day -1",9,"Chemistry, hematology, Coagulation","",22.8,10,50,-1
+"S32364","Treatment","SITE8309","F","Black","Day 8",17,"Chemistry, hematology, Coagulation","",22.3,10,50,8
+"S32364","Treatment","SITE8309","F","Black","Day 14",23,"Chemistry, hematology, Coagulation","",34.4,10,50,14
+"S40671","Treatment","SITE173","M","Other","Screening",0,"Chemistry, hematology, Coagulation","",17.4,10,50,-27
+"S40671","Treatment","SITE173","M","Other","Day -8",2,"Chemistry, hematology, Coagulation","",13.7,10,50,-8
+"S40671","Treatment","SITE173","M","Other","Day -4",6,"Chemistry, hematology, Coagulation","",14,10,50,-4
+"S40671","Treatment","SITE173","M","Other","Day -3",7,"Chemistry, hematology, Coagulation","",31,10,50,-3
+"S40671","Treatment","SITE173","M","Other","Day -2",8,"Chemistry, hematology, Coagulation","",15.7,10,50,-2
+"S40671","Treatment","SITE173","M","Other","Day -1",9,"Chemistry, hematology, Coagulation","",23.6,10,50,-1
+"S40671","Treatment","SITE173","M","Other","Day 8",17,"Chemistry, hematology, Coagulation","",22.6,10,50,8
+"S40671","Treatment","SITE173","M","Other","Day 14",23,"Chemistry, hematology, Coagulation","",11.8,10,50,14
+"S40671","Treatment","SITE173","M","Other","Day 15",24,"Chemistry, hematology, Coagulation","",19,10,50,15
+"S40671","Treatment","SITE173","M","Other","Day 16",25,"Chemistry, hematology, Coagulation","",13.9,10,50,16
+"S40671","Treatment","SITE173","M","Other","Day 17",26,"Chemistry, hematology, Coagulation","",10.1,10,50,17
+"S40671","Treatment","SITE173","M","Other","Day 18",27,"Chemistry, hematology, Coagulation","",9.28,10,50,18
+"S40671","Treatment","SITE173","M","Other","Day 23",32,"Chemistry, hematology, Coagulation","",20.2,10,50,23
+"S40671","Treatment","SITE173","M","Other","Day 26",35,"Chemistry, hematology, Coagulation","",25.7,10,50,26
+"S40671","Treatment","SITE173","M","Other","Day 27",36,"Chemistry, hematology, Coagulation","",17.4,10,50,27
+"S40671","Treatment","SITE173","M","Other","Day 28",37,"Chemistry, hematology, Coagulation","",13.1,10,50,28
+"S40671","Treatment","SITE173","M","Other","Day 30",39,"Chemistry, hematology, Coagulation","",24.6,10,50,30
+"S40671","Treatment","SITE173","M","Other","Day 31",40,"Chemistry, hematology, Coagulation","",17.4,10,50,31
+"S40671","Treatment","SITE173","M","Other","Day 32",41,"Chemistry, hematology, Coagulation","",14.3,10,50,32
+"S40671","Treatment","SITE173","M","Other","Day 33",42,"Chemistry, hematology, Coagulation","",18.8,10,50,33
+"S40671","Treatment","SITE173","M","Other","Day 34",43,"Chemistry, hematology, Coagulation","",12.2,10,50,34
+"S40671","Treatment","SITE173","M","Other","Day 35",44,"Chemistry, hematology, Coagulation","",10.2,10,50,35
+"S40671","Treatment","SITE173","M","Other","Day 40",49,"Chemistry, hematology, Coagulation","",7.33,10,50,40
+"S40671","Treatment","SITE173","M","Other","EOS",50,"Chemistry, hematology, Coagulation","",14.7,10,50,54
+"S48482","Treatment","SITE173","F","Black","Screening",0,"Chemistry, hematology, Coagulation","",21.2,10,50,-26
+"S48482","Treatment","SITE173","F","Black","Day -8",2,"Chemistry, hematology, Coagulation","",26.4,10,50,-8
+"S48482","Treatment","SITE173","F","Black","Day -4",6,"Chemistry, hematology, Coagulation","",15.5,10,50,-4
+"S48482","Treatment","SITE173","F","Black","Day -3",7,"Chemistry, hematology, Coagulation","",35.3,10,50,-3
+"S48482","Treatment","SITE173","F","Black","Day -2",8,"Chemistry, hematology, Coagulation","",18.3,10,50,-2
+"S48482","Treatment","SITE173","F","Black","Day -1",9,"Chemistry, hematology, Coagulation","",27.2,10,50,-1
+"S48482","Treatment","SITE173","F","Black","Day 8",17,"Chemistry, hematology, Coagulation","",35.9,10,50,8
+"S48482","Treatment","SITE173","F","Black","Day 14",23,"Chemistry, hematology, Coagulation","",30,10,50,14
+"S48482","Treatment","SITE173","F","Black","Day 15",24,"Chemistry, hematology, Coagulation","",32.3,10,50,15
+"S48482","Treatment","SITE173","F","Black","Day 16",25,"Chemistry, hematology, Coagulation","",19.3,10,50,16
+"S48482","Treatment","SITE173","F","Black","Day 17",26,"Chemistry, hematology, Coagulation","",16.3,10,50,17
+"S48482","Treatment","SITE173","F","Black","Day 18",27,"Chemistry, hematology, Coagulation","",18,10,50,18
+"S48482","Treatment","SITE173","F","Black","Day 23",32,"Chemistry, hematology, Coagulation","",31.9,10,50,23
+"S48482","Treatment","SITE173","F","Black","Day 26",35,"Chemistry, hematology, Coagulation","",35.1,10,50,26
+"S48482","Treatment","SITE173","F","Black","Day 27",36,"Chemistry, hematology, Coagulation","",19.9,10,50,27
+"S48482","Treatment","SITE173","F","Black","Day 28",37,"Chemistry, hematology, Coagulation","",50.6,10,50,28
+"S48482","Treatment","SITE173","F","Black","Day 30",39,"Chemistry, hematology, Coagulation","",31.2,10,50,30
+"S48482","Treatment","SITE173","F","Black","Day 31",40,"Chemistry, hematology, Coagulation","",19.1,10,50,31
+"S48482","Treatment","SITE173","F","Black","Day 32",41,"Chemistry, hematology, Coagulation","",18.6,10,50,32
+"S48482","Treatment","SITE173","F","Black","Day 33",42,"Chemistry, hematology, Coagulation","",28.5,10,50,33
+"S48482","Treatment","SITE173","F","Black","Day 34",43,"Chemistry, hematology, Coagulation","",32.5,10,50,34
+"S48482","Treatment","SITE173","F","Black","Day 35",44,"Chemistry, hematology, Coagulation","",28.7,10,50,35
+"S48482","Treatment","SITE173","F","Black","Day 40",49,"Chemistry, hematology, Coagulation","",18.2,10,50,40
+"S48482","Treatment","SITE173","F","Black","EOS",50,"Chemistry, hematology, Coagulation","",25.9,10,50,54
+"S54900","Treatment","SITE8309","M","White","Screening",0,"Chemistry, hematology, Coagulation","",33.5,10,50,-42
+"S54900","Treatment","SITE8309","M","White","Day -8",2,"Chemistry, hematology, Coagulation","",17.7,10,50,-8
+"S54900","Treatment","SITE8309","M","White","Day -4",6,"Chemistry, hematology, Coagulation","",26.6,10,50,-4
+"S54900","Treatment","SITE8309","M","White","Day -3",7,"Chemistry, hematology, Coagulation","",20.6,10,50,-3
+"S54900","Treatment","SITE8309","M","White","Day -2",8,"Chemistry, hematology, Coagulation","",22.3,10,50,-2
+"S54900","Treatment","SITE8309","M","White","Day -1",9,"Chemistry, hematology, Coagulation","",25.4,10,50,-1
+"S54900","Treatment","SITE8309","M","White","Day 8",17,"Chemistry, hematology, Coagulation","",20.8,10,50,8
+"S57666","Treatment","SITE173","F","White","Screening",0,"Chemistry, hematology, Coagulation","",80.5,10,50,-35
+"S57666","Treatment","SITE173","F","White","Day -8",2,"Chemistry, hematology, Coagulation","",80.5,10,50,-8
+"S57666","Treatment","SITE173","F","White","Day -4",6,"Chemistry, hematology, Coagulation","",61.7,10,50,-4
+"S57666","Treatment","SITE173","F","White","Day -3",7,"Chemistry, hematology, Coagulation","",81.4,10,50,-3
+"S57666","Treatment","SITE173","F","White","Day -2",8,"Chemistry, hematology, Coagulation","",36.8,10,50,-2
+"S57666","Treatment","SITE173","F","White","Day -1",9,"Chemistry, hematology, Coagulation","",76.9,10,50,-1
+"S57666","Treatment","SITE173","F","White","Day 8",17,"Chemistry, hematology, Coagulation","",44.5,10,50,8
+"S57666","Treatment","SITE173","F","White","Day 14",23,"Chemistry, hematology, Coagulation","",89.4,10,50,14
+"S57666","Treatment","SITE173","F","White","Day 15",24,"Chemistry, hematology, Coagulation","",100,10,50,15
+"S57666","Treatment","SITE173","F","White","Day 16",25,"Chemistry, hematology, Coagulation","",59,10,50,16
+"S57666","Treatment","SITE173","F","White","Day 17",26,"Chemistry, hematology, Coagulation","",49.6,10,50,17
+"S57666","Treatment","SITE173","F","White","Day 18",27,"Chemistry, hematology, Coagulation","",54.5,10,50,18
+"S57666","Treatment","SITE173","F","White","Day 23",32,"Chemistry, hematology, Coagulation","",95.9,10,50,23
+"S57666","Treatment","SITE173","F","White","Day 26",35,"Chemistry, hematology, Coagulation","",84.6,10,50,26
+"S57666","Treatment","SITE173","F","White","Day 27",36,"Chemistry, hematology, Coagulation","",57.3,10,50,27
+"S57666","Treatment","SITE173","F","White","Day 28",37,"Chemistry, hematology, Coagulation","",63,10,50,28
+"S57666","Treatment","SITE173","F","White","Day 30",39,"Chemistry, hematology, Coagulation","",60.5,10,50,30
+"S57666","Treatment","SITE173","F","White","Day 31",40,"Chemistry, hematology, Coagulation","",53.9,10,50,31
+"S57666","Treatment","SITE173","F","White","Day 32",41,"Chemistry, hematology, Coagulation","",47.8,10,50,32
+"S57666","Treatment","SITE173","F","White","Day 33",42,"Chemistry, hematology, Coagulation","",61.9,10,50,33
+"S57666","Treatment","SITE173","F","White","Day 34",43,"Chemistry, hematology, Coagulation","",51.8,10,50,34
+"S57666","Treatment","SITE173","F","White","Day 35",44,"Chemistry, hematology, Coagulation","",43.2,10,50,35
+"S58126","Treatment","SITE8309","M","Asian","Screening",0,"Chemistry, hematology, Coagulation","",24,10,50,-12
+"S58126","Treatment","SITE8309","M","Asian","Day -8",2,"Chemistry, hematology, Coagulation","",21.8,10,50,-8
+"S58126","Treatment","SITE8309","M","Asian","Day -4",6,"Chemistry, hematology, Coagulation","",22.8,10,50,-4
+"S58126","Treatment","SITE8309","M","Asian","Day -3",7,"Chemistry, hematology, Coagulation","",23.1,10,50,-3
+"S58126","Treatment","SITE8309","M","Asian","Day -2",8,"Chemistry, hematology, Coagulation","",16.4,10,50,-2
+"S58126","Treatment","SITE8309","M","Asian","Day -1",9,"Chemistry, hematology, Coagulation","",16.3,10,50,-1
+"S58126","Treatment","SITE8309","M","Asian","Day 8",17,"Chemistry, hematology, Coagulation","",18.4,10,50,8
+"S58126","Treatment","SITE8309","M","Asian","Day 14",23,"Chemistry, hematology, Coagulation","",20.9,10,50,14
+"S58126","Treatment","SITE8309","M","Asian","Day 15",24,"Chemistry, hematology, Coagulation","",11.6,10,50,15
+"S58126","Treatment","SITE8309","M","Asian","Day 16",25,"Chemistry, hematology, Coagulation","",15.9,10,50,16
+"S58126","Treatment","SITE8309","M","Asian","Day 17",26,"Chemistry, hematology, Coagulation","",14.9,10,50,17
+"S63645","Treatment","SITE173","F","Black","Screening",0,"Chemistry, hematology, Coagulation","",21.2,10,50,-33
+"S63645","Treatment","SITE173","F","Black","Day -8",2,"Chemistry, hematology, Coagulation","",22.3,10,50,-8
+"S63645","Treatment","SITE173","F","Black","Day -4",6,"Chemistry, hematology, Coagulation","",24.8,10,50,-4
+"S63645","Treatment","SITE173","F","Black","Day -3",7,"Chemistry, hematology, Coagulation","",27.1,10,50,-3
+"S63645","Treatment","SITE173","F","Black","Day -2",8,"Chemistry, hematology, Coagulation","",28.1,10,50,-2
+"S63645","Treatment","SITE173","F","Black","Day -1",9,"Chemistry, hematology, Coagulation","",23,10,50,-1
+"S63645","Treatment","SITE173","F","Black","Day 8",17,"Chemistry, hematology, Coagulation","",28,10,50,8
+"S63645","Treatment","SITE173","F","Black","Day 14",23,"Chemistry, hematology, Coagulation","",30,10,50,14
+"S63645","Treatment","SITE173","F","Black","Day 15",24,"Chemistry, hematology, Coagulation","",19.7,10,50,15
+"S63645","Treatment","SITE173","F","Black","Day 16",25,"Chemistry, hematology, Coagulation","",20.4,10,50,16
+"S63645","Treatment","SITE173","F","Black","Day 17",26,"Chemistry, hematology, Coagulation","",17.3,10,50,17
+"S63645","Treatment","SITE173","F","Black","Day 18",27,"Chemistry, hematology, Coagulation","",23.3,10,50,18
+"S63645","Treatment","SITE173","F","Black","Day 23",32,"Chemistry, hematology, Coagulation","",21.1,10,50,23
+"S63645","Treatment","SITE173","F","Black","Day 26",35,"Chemistry, hematology, Coagulation","",15.3,10,50,26
+"S63645","Treatment","SITE173","F","Black","Day 27",36,"Chemistry, hematology, Coagulation","",30.2,10,50,27
+"S63645","Treatment","SITE173","F","Black","Day 28",37,"Chemistry, hematology, Coagulation","",19,10,50,28
+"S63645","Treatment","SITE173","F","Black","Day 30",39,"Chemistry, hematology, Coagulation","",22.4,10,50,30
+"S63645","Treatment","SITE173","F","Black","Day 31",40,"Chemistry, hematology, Coagulation","",29.6,10,50,31
+"S63645","Treatment","SITE173","F","Black","Day 32",41,"Chemistry, hematology, Coagulation","",26.1,10,50,32
+"S63645","Treatment","SITE173","F","Black","Day 33",42,"Chemistry, hematology, Coagulation","",24.9,10,50,33
+"S63645","Treatment","SITE173","F","Black","Day 34",43,"Chemistry, hematology, Coagulation","",23.2,10,50,34
+"S63645","Treatment","SITE173","F","Black","Day 35",44,"Chemistry, hematology, Coagulation","",22.1,10,50,35
+"S63645","Treatment","SITE173","F","Black","Day 40",49,"Chemistry, hematology, Coagulation","",14.2,10,50,40
+"S63645","Treatment","SITE173","F","Black","EOS",50,"Chemistry, hematology, Coagulation","",39.2,10,50,52
+"S65603","Treatment","SITE8309","M","Black","Screening",0,"Chemistry, hematology, Coagulation","",43,10,50,-29
+"S65603","Treatment","SITE8309","M","Black","Day -8",2,"Chemistry, hematology, Coagulation","",28.2,10,50,-8
+"S65603","Treatment","SITE8309","M","Black","Day -4",6,"Chemistry, hematology, Coagulation","",31.2,10,50,-4
+"S65603","Treatment","SITE8309","M","Black","Day -3",7,"Chemistry, hematology, Coagulation","",22.7,10,50,-3
+"S65603","Treatment","SITE8309","M","Black","Day -2",8,"Chemistry, hematology, Coagulation","",25.3,10,50,-2
+"S65603","Treatment","SITE8309","M","Black","Day -1",9,"Chemistry, hematology, Coagulation","",36.7,10,50,-1
+"S65603","Treatment","SITE8309","M","Black","Day 8",17,"Chemistry, hematology, Coagulation","",17.9,10,50,8
+"S65603","Treatment","SITE8309","M","Black","Day 14",23,"Chemistry, hematology, Coagulation","",26.8,10,50,14
+"S65603","Treatment","SITE8309","M","Black","Day 15",24,"Chemistry, hematology, Coagulation","",24.9,10,50,15
+"S65603","Treatment","SITE8309","M","Black","Day 16",25,"Chemistry, hematology, Coagulation","",28.4,10,50,16
+"S65603","Treatment","SITE8309","M","Black","Day 17",26,"Chemistry, hematology, Coagulation","",24.8,10,50,17
+"S65603","Treatment","SITE8309","M","Black","Day 18",27,"Chemistry, hematology, Coagulation","",42.7,10,50,18
+"S65603","Treatment","SITE8309","M","Black","Day 23",32,"Chemistry, hematology, Coagulation","",22.2,10,50,23
+"S65603","Treatment","SITE8309","M","Black","Day 26",35,"Chemistry, hematology, Coagulation","",27.9,10,50,26
+"S65603","Treatment","SITE8309","M","Black","Day 27",36,"Chemistry, hematology, Coagulation","",27.3,10,50,27
+"S68240","Treatment","SITE8309","F","Other","Screening",0,"Chemistry, hematology, Coagulation","",11.9,10,50,-34
+"S68240","Treatment","SITE8309","F","Other","Day -8",2,"Chemistry, hematology, Coagulation","",31.8,10,50,-8
+"S68240","Treatment","SITE8309","F","Other","Day -4",6,"Chemistry, hematology, Coagulation","",28.4,10,50,-4
+"S68240","Treatment","SITE8309","F","Other","Day -3",7,"Chemistry, hematology, Coagulation","",21.7,10,50,-3
+"S68240","Treatment","SITE8309","F","Other","Day -2",8,"Chemistry, hematology, Coagulation","",26.1,10,50,-2
+"S68240","Treatment","SITE8309","F","Other","Day -1",9,"Chemistry, hematology, Coagulation","",18.7,10,50,-1
+"S68240","Treatment","SITE8309","F","Other","Day 8",17,"Chemistry, hematology, Coagulation","",17.5,10,50,8
+"S68240","Treatment","SITE8309","F","Other","Day 14",23,"Chemistry, hematology, Coagulation","",18.3,10,50,14
+"S68240","Treatment","SITE8309","F","Other","Day 15",24,"Chemistry, hematology, Coagulation","",16.9,10,50,15
+"S68240","Treatment","SITE8309","F","Other","Day 16",25,"Chemistry, hematology, Coagulation","",15.8,10,50,16
+"S68240","Treatment","SITE8309","F","Other","Day 17",26,"Chemistry, hematology, Coagulation","",24.4,10,50,17
+"S68240","Treatment","SITE8309","F","Other","Day 18",27,"Chemistry, hematology, Coagulation","",23.8,10,50,18
+"S68240","Treatment","SITE8309","F","Other","Day 23",32,"Chemistry, hematology, Coagulation","",22.6,10,50,23
+"S68381","Treatment","SITE173","F","White","Screening",0,"Chemistry, hematology, Coagulation","",36.1,10,50,-32
+"S68381","Treatment","SITE173","F","White","Day -8",2,"Chemistry, hematology, Coagulation","",44.5,10,50,-8
+"S68381","Treatment","SITE173","F","White","Day -4",6,"Chemistry, hematology, Coagulation","",24.8,10,50,-4
+"S68381","Treatment","SITE173","F","White","Day -3",7,"Chemistry, hematology, Coagulation","",33,10,50,-3
+"S68381","Treatment","SITE173","F","White","Day -2",8,"Chemistry, hematology, Coagulation","",35.5,10,50,-2
+"S68381","Treatment","SITE173","F","White","Day -1",9,"Chemistry, hematology, Coagulation","",27.4,10,50,-1
+"S68381","Treatment","SITE173","F","White","Day 8",17,"Chemistry, hematology, Coagulation","",32.5,10,50,8
+"S8340","Treatment","SITE8309","F","Asian","Screening",0,"Chemistry, hematology, Coagulation","",50.3,10,50,-12
+"S8340","Treatment","SITE8309","F","Asian","Day -8",2,"Chemistry, hematology, Coagulation","",17.5,10,50,-8
+"S8340","Treatment","SITE8309","F","Asian","Day -4",6,"Chemistry, hematology, Coagulation","",18.2,10,50,-4
+"S8340","Treatment","SITE8309","F","Asian","Day -3",7,"Chemistry, hematology, Coagulation","",24.8,10,50,-3
+"S8340","Treatment","SITE8309","F","Asian","Day -2",8,"Chemistry, hematology, Coagulation","",12.4,10,50,-2
+"S8340","Treatment","SITE8309","F","Asian","Day -1",9,"Chemistry, hematology, Coagulation","",18.9,10,50,-1
+"S8340","Treatment","SITE8309","F","Asian","Day 8",17,"Chemistry, hematology, Coagulation","",22.9,10,50,8
+"S26838","Treatment","SITE8309","M","Black","Day -7",4,"Retained serum sample (safety)","",18.3,10,50,-7
+"S32364","Treatment","SITE8309","F","Black","Day -7",4,"Retained serum sample (safety)","",30.5,10,50,-7
+"S40671","Treatment","SITE173","M","Other","Day -7",4,"Retained serum sample (safety)","",21.9,10,50,-7
+"S48482","Treatment","SITE173","F","Black","Day -7",4,"Retained serum sample (safety)","",42.8,10,50,-7
+"S54900","Treatment","SITE8309","M","White","Day -7",4,"Retained serum sample (safety)","",15.8,10,50,-7
+"S57666","Treatment","SITE173","F","White","Day -7",4,"Retained serum sample (safety)","",48.6,10,50,-7
+"S58126","Treatment","SITE8309","M","Asian","Day -7",4,"Retained serum sample (safety)","",35.9,10,50,-7
+"S63645","Treatment","SITE173","F","Black","Day -7",4,"Retained serum sample (safety)","",16.9,10,50,-7
+"S65603","Treatment","SITE8309","M","Black","Day -7",4,"Retained serum sample (safety)","",20.2,10,50,-7
+"S68240","Treatment","SITE8309","F","Other","Day -7",4,"Retained serum sample (safety)","",15.4,10,50,-7
+"S68381","Treatment","SITE173","F","White","Day -7",4,"Retained serum sample (safety)","",37.5,10,50,-7
+"S8340","Treatment","SITE8309","F","Asian","Day -7",4,"Retained serum sample (safety)","",49.8,10,50,-7
+"S26838","Treatment","SITE8309","M","Black","Screening",0,"Urinalysis","",36.9,10,50,-42
+"S26838","Treatment","SITE8309","M","Black","Day -8",2,"Urinalysis","",52.1,10,50,-8
+"S26838","Treatment","SITE8309","M","Black","Day 8",17,"Urinalysis","",52.6,10,50,8
+"S32364","Treatment","SITE8309","F","Black","Screening",0,"Urinalysis","",28.6,10,50,-22
+"S32364","Treatment","SITE8309","F","Black","Day -8",2,"Urinalysis","",41.2,10,50,-8
+"S32364","Treatment","SITE8309","F","Black","Day 8",17,"Urinalysis","",21.1,10,50,8
+"S32364","Treatment","SITE8309","F","Black","Day 14",23,"Urinalysis","",28.2,10,50,14
+"S40671","Treatment","SITE173","M","Other","Screening",0,"Urinalysis","",19.5,10,50,-27
+"S40671","Treatment","SITE173","M","Other","Day -8",2,"Urinalysis","",8.23,10,50,-8
+"S40671","Treatment","SITE173","M","Other","Day 8",17,"Urinalysis","",14,10,50,8
+"S40671","Treatment","SITE173","M","Other","Day 14",23,"Urinalysis","",8.23,10,50,14
+"S40671","Treatment","SITE173","M","Other","Day 15",24,"Urinalysis","",9.58,10,50,15
+"S40671","Treatment","SITE173","M","Other","Day 16",25,"Urinalysis","",15.8,10,50,16
+"S40671","Treatment","SITE173","M","Other","Day 17",26,"Urinalysis","",10.5,10,50,17
+"S40671","Treatment","SITE173","M","Other","Day 18",27,"Urinalysis","",10.5,10,50,18
+"S40671","Treatment","SITE173","M","Other","Day 23",32,"Urinalysis","",12.9,10,50,23
+"S40671","Treatment","SITE173","M","Other","Day 26",35,"Urinalysis","",8.61,10,50,26
+"S40671","Treatment","SITE173","M","Other","Day 27",36,"Urinalysis","",6.31,10,50,27
+"S40671","Treatment","SITE173","M","Other","Day 28",37,"Urinalysis","",11.9,10,50,28
+"S40671","Treatment","SITE173","M","Other","Day 40",49,"Urinalysis","",11.7,10,50,40
+"S40671","Treatment","SITE173","M","Other","EOS",50,"Urinalysis","",7.96,10,50,54
+"S48482","Treatment","SITE173","F","Black","Screening",0,"Urinalysis","",71.4,10,50,-26
+"S48482","Treatment","SITE173","F","Black","Day -8",2,"Urinalysis","",48,10,50,-8
+"S48482","Treatment","SITE173","F","Black","Day 8",17,"Urinalysis","",82.8,10,50,8
+"S48482","Treatment","SITE173","F","Black","Day 14",23,"Urinalysis","",26.7,10,50,14
+"S48482","Treatment","SITE173","F","Black","Day 15",24,"Urinalysis","",47.3,10,50,15
+"S48482","Treatment","SITE173","F","Black","Day 16",25,"Urinalysis","",41.4,10,50,16
+"S48482","Treatment","SITE173","F","Black","Day 17",26,"Urinalysis","",60.9,10,50,17
+"S48482","Treatment","SITE173","F","Black","Day 18",27,"Urinalysis","",31.1,10,50,18
+"S48482","Treatment","SITE173","F","Black","Day 23",32,"Urinalysis","",60.4,10,50,23
+"S48482","Treatment","SITE173","F","Black","Day 26",35,"Urinalysis","",60.2,10,50,26
+"S48482","Treatment","SITE173","F","Black","Day 27",36,"Urinalysis","",50.6,10,50,27
+"S48482","Treatment","SITE173","F","Black","Day 28",37,"Urinalysis","",33,10,50,28
+"S48482","Treatment","SITE173","F","Black","Day 40",49,"Urinalysis","",67.4,10,50,40
+"S48482","Treatment","SITE173","F","Black","EOS",50,"Urinalysis","",46.4,10,50,54
+"S54900","Treatment","SITE8309","M","White","Screening",0,"Urinalysis","",13.5,10,50,-42
+"S54900","Treatment","SITE8309","M","White","Day -8",2,"Urinalysis","",12.5,10,50,-8
+"S54900","Treatment","SITE8309","M","White","Day 8",17,"Urinalysis","",25.2,10,50,8
+"S57666","Treatment","SITE173","F","White","Screening",0,"Urinalysis","",20,10,50,-35
+"S57666","Treatment","SITE173","F","White","Day -8",2,"Urinalysis","",30.1,10,50,-8
+"S57666","Treatment","SITE173","F","White","Day 8",17,"Urinalysis","",30.2,10,50,8
+"S57666","Treatment","SITE173","F","White","Day 14",23,"Urinalysis","",27.6,10,50,14
+"S57666","Treatment","SITE173","F","White","Day 15",24,"Urinalysis","",38.6,10,50,15
+"S57666","Treatment","SITE173","F","White","Day 16",25,"Urinalysis","",31.4,10,50,16
+"S57666","Treatment","SITE173","F","White","Day 17",26,"Urinalysis","",35.3,10,50,17
+"S57666","Treatment","SITE173","F","White","Day 18",27,"Urinalysis","",41.5,10,50,18
+"S57666","Treatment","SITE173","F","White","Day 23",32,"Urinalysis","",35.9,10,50,23
+"S57666","Treatment","SITE173","F","White","Day 26",35,"Urinalysis","",37.6,10,50,26
+"S57666","Treatment","SITE173","F","White","Day 27",36,"Urinalysis","",37,10,50,27
+"S57666","Treatment","SITE173","F","White","Day 28",37,"Urinalysis","",24.9,10,50,28
+"S58126","Treatment","SITE8309","M","Asian","Screening",0,"Urinalysis","",83.4,10,50,-12
+"S58126","Treatment","SITE8309","M","Asian","Day -8",2,"Urinalysis","",42.2,10,50,-8
+"S58126","Treatment","SITE8309","M","Asian","Day 8",17,"Urinalysis","",64.1,10,50,8
+"S58126","Treatment","SITE8309","M","Asian","Day 14",23,"Urinalysis","",46.3,10,50,14
+"S58126","Treatment","SITE8309","M","Asian","Day 15",24,"Urinalysis","",41.7,10,50,15
+"S58126","Treatment","SITE8309","M","Asian","Day 16",25,"Urinalysis","",57.8,10,50,16
+"S58126","Treatment","SITE8309","M","Asian","Day 17",26,"Urinalysis","",75.1,10,50,17
+"S63645","Treatment","SITE173","F","Black","Screening",0,"Urinalysis","",24.7,10,50,-33
+"S63645","Treatment","SITE173","F","Black","Day -8",2,"Urinalysis","",14.2,10,50,-8
+"S63645","Treatment","SITE173","F","Black","Day 8",17,"Urinalysis","",16.7,10,50,8
+"S63645","Treatment","SITE173","F","Black","Day 14",23,"Urinalysis","",9.92,10,50,14
+"S63645","Treatment","SITE173","F","Black","Day 15",24,"Urinalysis","",16.9,10,50,15
+"S63645","Treatment","SITE173","F","Black","Day 16",25,"Urinalysis","",19,10,50,16
+"S63645","Treatment","SITE173","F","Black","Day 17",26,"Urinalysis","",36.1,10,50,17
+"S63645","Treatment","SITE173","F","Black","Day 18",27,"Urinalysis","",9.36,10,50,18
+"S63645","Treatment","SITE173","F","Black","Day 23",32,"Urinalysis","",20.4,10,50,23
+"S63645","Treatment","SITE173","F","Black","Day 26",35,"Urinalysis","",24.2,10,50,26
+"S63645","Treatment","SITE173","F","Black","Day 27",36,"Urinalysis","",17.7,10,50,27
+"S63645","Treatment","SITE173","F","Black","Day 28",37,"Urinalysis","",21.4,10,50,28
+"S63645","Treatment","SITE173","F","Black","Day 40",49,"Urinalysis","",15,10,50,40
+"S63645","Treatment","SITE173","F","Black","EOS",50,"Urinalysis","",13.5,10,50,52
+"S65603","Treatment","SITE8309","M","Black","Screening",0,"Urinalysis","",20,10,50,-29
+"S65603","Treatment","SITE8309","M","Black","Day -8",2,"Urinalysis","",17.1,10,50,-8
+"S65603","Treatment","SITE8309","M","Black","Day 8",17,"Urinalysis","",18.3,10,50,8
+"S65603","Treatment","SITE8309","M","Black","Day 14",23,"Urinalysis","",14,10,50,14
+"S65603","Treatment","SITE8309","M","Black","Day 15",24,"Urinalysis","",10.5,10,50,15
+"S65603","Treatment","SITE8309","M","Black","Day 16",25,"Urinalysis","",12.9,10,50,16
+"S65603","Treatment","SITE8309","M","Black","Day 17",26,"Urinalysis","",16.2,10,50,17
+"S65603","Treatment","SITE8309","M","Black","Day 18",27,"Urinalysis","",19.6,10,50,18
+"S65603","Treatment","SITE8309","M","Black","Day 23",32,"Urinalysis","",21.9,10,50,23
+"S65603","Treatment","SITE8309","M","Black","Day 26",35,"Urinalysis","",25.5,10,50,26
+"S65603","Treatment","SITE8309","M","Black","Day 27",36,"Urinalysis","",20.3,10,50,27
+"S68240","Treatment","SITE8309","F","Other","Screening",0,"Urinalysis","",21.1,10,50,-34
+"S68240","Treatment","SITE8309","F","Other","Day -8",2,"Urinalysis","",22.9,10,50,-8
+"S68240","Treatment","SITE8309","F","Other","Day 8",17,"Urinalysis","",16.3,10,50,8
+"S68240","Treatment","SITE8309","F","Other","Day 14",23,"Urinalysis","",17.9,10,50,14
+"S68240","Treatment","SITE8309","F","Other","Day 15",24,"Urinalysis","",11.5,10,50,15
+"S68240","Treatment","SITE8309","F","Other","Day 16",25,"Urinalysis","",26.8,10,50,16
+"S68240","Treatment","SITE8309","F","Other","Day 17",26,"Urinalysis","",19.7,10,50,17
+"S68240","Treatment","SITE8309","F","Other","Day 18",27,"Urinalysis","",20.6,10,50,18
+"S68240","Treatment","SITE8309","F","Other","Day 23",32,"Urinalysis","",22.2,10,50,23
+"S68381","Treatment","SITE173","F","White","Screening",0,"Urinalysis","",14.4,10,50,-32
+"S68381","Treatment","SITE173","F","White","Day -8",2,"Urinalysis","",20.3,10,50,-8
+"S68381","Treatment","SITE173","F","White","Day 8",17,"Urinalysis","",29.3,10,50,8
+"S8340","Treatment","SITE8309","F","Asian","Screening",0,"Urinalysis","",34.1,10,50,-12
+"S8340","Treatment","SITE8309","F","Asian","Day -8",2,"Urinalysis","",20,10,50,-8
+"S8340","Treatment","SITE8309","F","Asian","Day 8",17,"Urinalysis","",18.9,10,50,8
+"S26838","Treatment","SITE8309","M","Black","Screening",0,"Urine/serum pregnancy tests","",20.7,10,50,-42
+"S26838","Treatment","SITE8309","M","Black","Day -8",2,"Urine/serum pregnancy tests","",30.2,10,50,-8
+"S32364","Treatment","SITE8309","F","Black","Screening",0,"Urine/serum pregnancy tests","",23.4,10,50,-22
+"S32364","Treatment","SITE8309","F","Black","Day -8",2,"Urine/serum pregnancy tests","",22.1,10,50,-8
+"S40671","Treatment","SITE173","M","Other","Screening",0,"Urine/serum pregnancy tests","",22.9,10,50,-27
+"S40671","Treatment","SITE173","M","Other","Day -8",2,"Urine/serum pregnancy tests","",13.8,10,50,-8
+"S40671","Treatment","SITE173","M","Other","Day 23",32,"Urine/serum pregnancy tests","",22.8,10,50,23
+"S40671","Treatment","SITE173","M","Other","EOS",50,"Urine/serum pregnancy tests","",15.4,10,50,54
+"S48482","Treatment","SITE173","F","Black","Screening",0,"Urine/serum pregnancy tests","",25.5,10,50,-26
+"S48482","Treatment","SITE173","F","Black","Day -8",2,"Urine/serum pregnancy tests","",23.4,10,50,-8
+"S48482","Treatment","SITE173","F","Black","Day 23",32,"Urine/serum pregnancy tests","",25.4,10,50,23
+"S48482","Treatment","SITE173","F","Black","EOS",50,"Urine/serum pregnancy tests","",23.5,10,50,54
+"S54900","Treatment","SITE8309","M","White","Screening",0,"Urine/serum pregnancy tests","",27.1,10,50,-42
+"S54900","Treatment","SITE8309","M","White","Day -8",2,"Urine/serum pregnancy tests","",14.6,10,50,-8
+"S57666","Treatment","SITE173","F","White","Screening",0,"Urine/serum pregnancy tests","",16.6,10,50,-35
+"S57666","Treatment","SITE173","F","White","Day -8",2,"Urine/serum pregnancy tests","",19.8,10,50,-8
+"S57666","Treatment","SITE173","F","White","Day 23",32,"Urine/serum pregnancy tests","",15.6,10,50,23
+"S58126","Treatment","SITE8309","M","Asian","Screening",0,"Urine/serum pregnancy tests","",48,10,50,-12
+"S58126","Treatment","SITE8309","M","Asian","Day -8",2,"Urine/serum pregnancy tests","",55.2,10,50,-8
+"S63645","Treatment","SITE173","F","Black","Screening",0,"Urine/serum pregnancy tests","",10,10,50,-33
+"S63645","Treatment","SITE173","F","Black","Day -8",2,"Urine/serum pregnancy tests","",14.4,10,50,-8
+"S63645","Treatment","SITE173","F","Black","Day 23",32,"Urine/serum pregnancy tests","",23.5,10,50,23
+"S63645","Treatment","SITE173","F","Black","EOS",50,"Urine/serum pregnancy tests","",15.7,10,50,52
+"S65603","Treatment","SITE8309","M","Black","Screening",0,"Urine/serum pregnancy tests","",18.1,10,50,-29
+"S65603","Treatment","SITE8309","M","Black","Day -8",2,"Urine/serum pregnancy tests","",13.3,10,50,-8
+"S65603","Treatment","SITE8309","M","Black","Day 23",32,"Urine/serum pregnancy tests","",18.6,10,50,23
+"S68240","Treatment","SITE8309","F","Other","Screening",0,"Urine/serum pregnancy tests","",13.4,10,50,-34
+"S68240","Treatment","SITE8309","F","Other","Day -8",2,"Urine/serum pregnancy tests","",19.3,10,50,-8
+"S68240","Treatment","SITE8309","F","Other","Day 23",32,"Urine/serum pregnancy tests","",18,10,50,23
+"S68381","Treatment","SITE173","F","White","Screening",0,"Urine/serum pregnancy tests","",35.8,10,50,-32
+"S68381","Treatment","SITE173","F","White","Day -8",2,"Urine/serum pregnancy tests","",20.8,10,50,-8
+"S8340","Treatment","SITE8309","F","Asian","Screening",0,"Urine/serum pregnancy tests","",32,10,50,-12
+"S8340","Treatment","SITE8309","F","Asian","Day -8",2,"Urine/serum pregnancy tests","",34.7,10,50,-8
