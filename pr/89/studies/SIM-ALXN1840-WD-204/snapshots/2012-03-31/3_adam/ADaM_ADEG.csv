@@ -1,0 +1,1222 @@
+"USUBJID","ARM","VISIT","VISITNUM","TEST","STRESU","STRESN","BASE","CHG","ABLFL","DY"
+"S26838","Treatment","Screening",0,"Heart Rate","beats/min",71,71,0,"",-42
+"S26838","Treatment","Day -21",1,"Heart Rate","beats/min",79,71,8,"",-21
+"S26838","Treatment","Day -8",2,"Heart Rate","beats/min",69,71,-2,"",-8
+"S26838","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",69,71,-2,"",-7
+"S26838","Treatment","Day -7",4,"Heart Rate","beats/min",65,71,-6,"",-7
+"S26838","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",62,71,-9,"",-6
+"S26838","Treatment","Day -4",6,"Heart Rate","beats/min",76,71,5,"",-4
+"S26838","Treatment","Day -3",7,"Heart Rate","beats/min",77,71,6,"",-3
+"S26838","Treatment","Day -2",8,"Heart Rate","beats/min",68,71,-3,"",-2
+"S26838","Treatment","Day -1",9,"Heart Rate","beats/min",69,71,-2,"",-1
+"S26838","Treatment","Day 1",10,"Heart Rate","beats/min",71,71,0,"Y",1
+"S26838","Treatment","Day 2",11,"Heart Rate","beats/min",70,71,-1,"",2
+"S26838","Treatment","Day 3",12,"Heart Rate","beats/min",67,71,-4,"",3
+"S26838","Treatment","Day 4",13,"Heart Rate","beats/min",61,71,-10,"",4
+"S26838","Treatment","Day 5",14,"Heart Rate","beats/min",77,71,6,"",5
+"S26838","Treatment","Day 6",15,"Heart Rate","beats/min",71,71,0,"",6
+"S26838","Treatment","Day 7",16,"Heart Rate","beats/min",78,71,7,"",7
+"S26838","Treatment","Day 8",17,"Heart Rate","beats/min",65,71,-6,"",8
+"S26838","Treatment","Day 9",18,"Heart Rate","beats/min",65,71,-6,"",9
+"S26838","Treatment","Day 10",19,"Heart Rate","beats/min",69,71,-2,"",10
+"S32364","Treatment","Screening",0,"Heart Rate","beats/min",51,52,-1,"",-22
+"S32364","Treatment","Day -21",1,"Heart Rate","beats/min",47,52,-5,"",-21
+"S32364","Treatment","Day -8",2,"Heart Rate","beats/min",57,52,5,"",-8
+"S32364","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",59,52,7,"",-7
+"S32364","Treatment","Day -7",4,"Heart Rate","beats/min",53,52,1,"",-7
+"S32364","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",62,52,10,"",-6
+"S32364","Treatment","Day -4",6,"Heart Rate","beats/min",53,52,1,"",-4
+"S32364","Treatment","Day -3",7,"Heart Rate","beats/min",52,52,0,"",-3
+"S32364","Treatment","Day -2",8,"Heart Rate","beats/min",51,52,-1,"",-2
+"S32364","Treatment","Day -1",9,"Heart Rate","beats/min",55,52,3,"",-1
+"S32364","Treatment","Day 1",10,"Heart Rate","beats/min",52,52,0,"Y",1
+"S32364","Treatment","Day 2",11,"Heart Rate","beats/min",53,52,1,"",2
+"S32364","Treatment","Day 3",12,"Heart Rate","beats/min",54,52,2,"",3
+"S32364","Treatment","Day 4",13,"Heart Rate","beats/min",51,52,-1,"",4
+"S32364","Treatment","Day 5",14,"Heart Rate","beats/min",49,52,-3,"",5
+"S32364","Treatment","Day 6",15,"Heart Rate","beats/min",58,52,6,"",6
+"S32364","Treatment","Day 7",16,"Heart Rate","beats/min",55,52,3,"",7
+"S32364","Treatment","Day 8",17,"Heart Rate","beats/min",55,52,3,"",8
+"S32364","Treatment","Day 9",18,"Heart Rate","beats/min",57,52,5,"",9
+"S32364","Treatment","Day 10",19,"Heart Rate","beats/min",53,52,1,"",10
+"S32364","Treatment","Day 11",20,"Heart Rate","beats/min",47,52,-5,"",11
+"S32364","Treatment","Day 12",21,"Heart Rate","beats/min",53,52,1,"",12
+"S32364","Treatment","Day 13",22,"Heart Rate","beats/min",56,52,4,"",13
+"S32364","Treatment","Day 14",23,"Heart Rate","beats/min",66,52,14,"",14
+"S40671","Treatment","Screening",0,"Heart Rate","beats/min",69,72,-3,"",-27
+"S40671","Treatment","Day -21",1,"Heart Rate","beats/min",65,72,-7,"",-21
+"S40671","Treatment","Day -8",2,"Heart Rate","beats/min",73,72,1,"",-8
+"S40671","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",67,72,-5,"",-7
+"S40671","Treatment","Day -7",4,"Heart Rate","beats/min",71,72,-1,"",-7
+"S40671","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",72,72,0,"",-6
+"S40671","Treatment","Day -4",6,"Heart Rate","beats/min",77,72,5,"",-4
+"S40671","Treatment","Day -3",7,"Heart Rate","beats/min",64,72,-8,"",-3
+"S40671","Treatment","Day -2",8,"Heart Rate","beats/min",76,72,4,"",-2
+"S40671","Treatment","Day -1",9,"Heart Rate","beats/min",77,72,5,"",-1
+"S40671","Treatment","Day 1",10,"Heart Rate","beats/min",72,72,0,"Y",1
+"S40671","Treatment","Day 2",11,"Heart Rate","beats/min",81,72,9,"",2
+"S40671","Treatment","Day 3",12,"Heart Rate","beats/min",66,72,-6,"",3
+"S40671","Treatment","Day 4",13,"Heart Rate","beats/min",69,72,-3,"",4
+"S40671","Treatment","Day 5",14,"Heart Rate","beats/min",70,72,-2,"",5
+"S40671","Treatment","Day 6",15,"Heart Rate","beats/min",73,72,1,"",6
+"S40671","Treatment","Day 7",16,"Heart Rate","beats/min",68,72,-4,"",7
+"S40671","Treatment","Day 8",17,"Heart Rate","beats/min",79,72,7,"",8
+"S40671","Treatment","Day 9",18,"Heart Rate","beats/min",67,72,-5,"",9
+"S40671","Treatment","Day 10",19,"Heart Rate","beats/min",74,72,2,"",10
+"S40671","Treatment","Day 11",20,"Heart Rate","beats/min",76,72,4,"",11
+"S40671","Treatment","Day 12",21,"Heart Rate","beats/min",69,72,-3,"",12
+"S40671","Treatment","Day 13",22,"Heart Rate","beats/min",77,72,5,"",13
+"S40671","Treatment","Day 14",23,"Heart Rate","beats/min",78,72,6,"",14
+"S40671","Treatment","Day 15",24,"Heart Rate","beats/min",68,72,-4,"",15
+"S40671","Treatment","Day 16",25,"Heart Rate","beats/min",67,72,-5,"",16
+"S40671","Treatment","Day 17",26,"Heart Rate","beats/min",73,72,1,"",17
+"S40671","Treatment","Day 18",27,"Heart Rate","beats/min",71,72,-1,"",18
+"S40671","Treatment","Day 19",28,"Heart Rate","beats/min",74,72,2,"",19
+"S40671","Treatment","Day 20",29,"Heart Rate","beats/min",78,72,6,"",20
+"S40671","Treatment","Day 21",30,"Heart Rate","beats/min",80,72,8,"",21
+"S40671","Treatment","Day 22",31,"Heart Rate","beats/min",77,72,5,"",22
+"S40671","Treatment","Day 23",32,"Heart Rate","beats/min",70,72,-2,"",23
+"S40671","Treatment","Day 24",33,"Heart Rate","beats/min",70,72,-2,"",24
+"S40671","Treatment","Day 25",34,"Heart Rate","beats/min",71,72,-1,"",25
+"S40671","Treatment","Day 26",35,"Heart Rate","beats/min",71,72,-1,"",26
+"S40671","Treatment","Day 27",36,"Heart Rate","beats/min",75,72,3,"",27
+"S40671","Treatment","Day 28",37,"Heart Rate","beats/min",79,72,7,"",28
+"S40671","Treatment","Day 29",38,"Heart Rate","beats/min",72,72,0,"",29
+"S40671","Treatment","Day 30",39,"Heart Rate","beats/min",76,72,4,"",30
+"S40671","Treatment","Day 31",40,"Heart Rate","beats/min",73,72,1,"",31
+"S40671","Treatment","Day 32",41,"Heart Rate","beats/min",77,72,5,"",32
+"S40671","Treatment","Day 33",42,"Heart Rate","beats/min",70,72,-2,"",33
+"S40671","Treatment","Day 34",43,"Heart Rate","beats/min",69,72,-3,"",34
+"S40671","Treatment","Day 35",44,"Heart Rate","beats/min",75,72,3,"",35
+"S40671","Treatment","Day 36",45,"Heart Rate","beats/min",74,72,2,"",36
+"S40671","Treatment","Day 37",46,"Heart Rate","beats/min",68,72,-4,"",37
+"S40671","Treatment","Day 38",47,"Heart Rate","beats/min",63,72,-9,"",38
+"S40671","Treatment","Day 39",48,"Heart Rate","beats/min",76,72,4,"",39
+"S40671","Treatment","Day 40",49,"Heart Rate","beats/min",69,72,-3,"",40
+"S40671","Treatment","EOS",50,"Heart Rate","beats/min",71,72,-1,"",54
+"S48482","Treatment","Screening",0,"Heart Rate","beats/min",80,80,0,"",-26
+"S48482","Treatment","Day -21",1,"Heart Rate","beats/min",78,80,-2,"",-21
+"S48482","Treatment","Day -8",2,"Heart Rate","beats/min",79,80,-1,"",-8
+"S48482","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",84,80,4,"",-7
+"S48482","Treatment","Day -7",4,"Heart Rate","beats/min",80,80,0,"",-7
+"S48482","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",81,80,1,"",-6
+"S48482","Treatment","Day -4",6,"Heart Rate","beats/min",79,80,-1,"",-4
+"S48482","Treatment","Day -3",7,"Heart Rate","beats/min",72,80,-8,"",-3
+"S48482","Treatment","Day -2",8,"Heart Rate","beats/min",72,80,-8,"",-2
+"S48482","Treatment","Day -1",9,"Heart Rate","beats/min",75,80,-5,"",-1
+"S48482","Treatment","Day 1",10,"Heart Rate","beats/min",80,80,0,"Y",1
+"S48482","Treatment","Day 2",11,"Heart Rate","beats/min",75,80,-5,"",2
+"S48482","Treatment","Day 3",12,"Heart Rate","beats/min",79,80,-1,"",3
+"S48482","Treatment","Day 4",13,"Heart Rate","beats/min",75,80,-5,"",4
+"S48482","Treatment","Day 5",14,"Heart Rate","beats/min",77,80,-3,"",5
+"S48482","Treatment","Day 6",15,"Heart Rate","beats/min",76,80,-4,"",6
+"S48482","Treatment","Day 7",16,"Heart Rate","beats/min",72,80,-8,"",7
+"S48482","Treatment","Day 8",17,"Heart Rate","beats/min",68,80,-12,"",8
+"S48482","Treatment","Day 9",18,"Heart Rate","beats/min",83,80,3,"",9
+"S48482","Treatment","Day 10",19,"Heart Rate","beats/min",77,80,-3,"",10
+"S48482","Treatment","Day 11",20,"Heart Rate","beats/min",73,80,-7,"",11
+"S48482","Treatment","Day 12",21,"Heart Rate","beats/min",84,80,4,"",12
+"S48482","Treatment","Day 13",22,"Heart Rate","beats/min",78,80,-2,"",13
+"S48482","Treatment","Day 14",23,"Heart Rate","beats/min",73,80,-7,"",14
+"S48482","Treatment","Day 15",24,"Heart Rate","beats/min",67,80,-13,"",15
+"S48482","Treatment","Day 16",25,"Heart Rate","beats/min",84,80,4,"",16
+"S48482","Treatment","Day 17",26,"Heart Rate","beats/min",76,80,-4,"",17
+"S48482","Treatment","Day 18",27,"Heart Rate","beats/min",84,80,4,"",18
+"S48482","Treatment","Day 19",28,"Heart Rate","beats/min",76,80,-4,"",19
+"S48482","Treatment","Day 20",29,"Heart Rate","beats/min",75,80,-5,"",20
+"S48482","Treatment","Day 21",30,"Heart Rate","beats/min",84,80,4,"",21
+"S48482","Treatment","Day 22",31,"Heart Rate","beats/min",76,80,-4,"",22
+"S48482","Treatment","Day 23",32,"Heart Rate","beats/min",80,80,0,"",23
+"S48482","Treatment","Day 24",33,"Heart Rate","beats/min",86,80,6,"",24
+"S48482","Treatment","Day 25",34,"Heart Rate","beats/min",79,80,-1,"",25
+"S48482","Treatment","Day 26",35,"Heart Rate","beats/min",78,80,-2,"",26
+"S48482","Treatment","Day 27",36,"Heart Rate","beats/min",74,80,-6,"",27
+"S48482","Treatment","Day 28",37,"Heart Rate","beats/min",79,80,-1,"",28
+"S48482","Treatment","Day 29",38,"Heart Rate","beats/min",80,80,0,"",29
+"S48482","Treatment","Day 30",39,"Heart Rate","beats/min",75,80,-5,"",30
+"S48482","Treatment","Day 31",40,"Heart Rate","beats/min",80,80,0,"",31
+"S48482","Treatment","Day 32",41,"Heart Rate","beats/min",74,80,-6,"",32
+"S48482","Treatment","Day 33",42,"Heart Rate","beats/min",74,80,-6,"",33
+"S48482","Treatment","Day 34",43,"Heart Rate","beats/min",76,80,-4,"",34
+"S48482","Treatment","Day 35",44,"Heart Rate","beats/min",70,80,-10,"",35
+"S48482","Treatment","Day 36",45,"Heart Rate","beats/min",71,80,-9,"",36
+"S48482","Treatment","Day 37",46,"Heart Rate","beats/min",82,80,2,"",37
+"S48482","Treatment","Day 38",47,"Heart Rate","beats/min",67,80,-13,"",38
+"S48482","Treatment","Day 39",48,"Heart Rate","beats/min",75,80,-5,"",39
+"S48482","Treatment","Day 40",49,"Heart Rate","beats/min",75,80,-5,"",40
+"S48482","Treatment","EOS",50,"Heart Rate","beats/min",72,80,-8,"",54
+"S54900","Treatment","Screening",0,"Heart Rate","beats/min",59,58,1,"",-42
+"S54900","Treatment","Day -21",1,"Heart Rate","beats/min",62,58,4,"",-21
+"S54900","Treatment","Day -8",2,"Heart Rate","beats/min",62,58,4,"",-8
+"S54900","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",64,58,6,"",-7
+"S54900","Treatment","Day -7",4,"Heart Rate","beats/min",69,58,11,"",-7
+"S54900","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",60,58,2,"",-6
+"S54900","Treatment","Day -4",6,"Heart Rate","beats/min",71,58,13,"",-4
+"S54900","Treatment","Day -3",7,"Heart Rate","beats/min",55,58,-3,"",-3
+"S54900","Treatment","Day -2",8,"Heart Rate","beats/min",63,58,5,"",-2
+"S54900","Treatment","Day -1",9,"Heart Rate","beats/min",62,58,4,"",-1
+"S54900","Treatment","Day 1",10,"Heart Rate","beats/min",58,58,0,"Y",1
+"S54900","Treatment","Day 2",11,"Heart Rate","beats/min",60,58,2,"",2
+"S54900","Treatment","Day 3",12,"Heart Rate","beats/min",65,58,7,"",3
+"S54900","Treatment","Day 4",13,"Heart Rate","beats/min",71,58,13,"",4
+"S54900","Treatment","Day 5",14,"Heart Rate","beats/min",69,58,11,"",5
+"S54900","Treatment","Day 6",15,"Heart Rate","beats/min",57,58,-1,"",6
+"S54900","Treatment","Day 7",16,"Heart Rate","beats/min",65,58,7,"",7
+"S54900","Treatment","Day 8",17,"Heart Rate","beats/min",60,58,2,"",8
+"S54900","Treatment","Day 9",18,"Heart Rate","beats/min",67,58,9,"",9
+"S54900","Treatment","Day 10",19,"Heart Rate","beats/min",71,58,13,"",10
+"S54900","Treatment","Day 11",20,"Heart Rate","beats/min",67,58,9,"",11
+"S54900","Treatment","Day 12",21,"Heart Rate","beats/min",64,58,6,"",12
+"S54900","Treatment","Day 13",22,"Heart Rate","beats/min",61,58,3,"",13
+"S57666","Treatment","Screening",0,"Heart Rate","beats/min",92,98,-6,"",-35
+"S57666","Treatment","Day -21",1,"Heart Rate","beats/min",93,98,-5,"",-21
+"S57666","Treatment","Day -8",2,"Heart Rate","beats/min",92,98,-6,"",-8
+"S57666","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",89,98,-9,"",-7
+"S57666","Treatment","Day -7",4,"Heart Rate","beats/min",93,98,-5,"",-7
+"S57666","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",90,98,-8,"",-6
+"S57666","Treatment","Day -4",6,"Heart Rate","beats/min",100,98,2,"",-4
+"S57666","Treatment","Day -3",7,"Heart Rate","beats/min",88,98,-10,"",-3
+"S57666","Treatment","Day -2",8,"Heart Rate","beats/min",88,98,-10,"",-2
+"S57666","Treatment","Day -1",9,"Heart Rate","beats/min",94,98,-4,"",-1
+"S57666","Treatment","Day 1",10,"Heart Rate","beats/min",98,98,0,"Y",1
+"S57666","Treatment","Day 2",11,"Heart Rate","beats/min",92,98,-6,"",2
+"S57666","Treatment","Day 3",12,"Heart Rate","beats/min",93,98,-5,"",3
+"S57666","Treatment","Day 4",13,"Heart Rate","beats/min",89,98,-9,"",4
+"S57666","Treatment","Day 5",14,"Heart Rate","beats/min",87,98,-11,"",5
+"S57666","Treatment","Day 6",15,"Heart Rate","beats/min",93,98,-5,"",6
+"S57666","Treatment","Day 7",16,"Heart Rate","beats/min",87,98,-11,"",7
+"S57666","Treatment","Day 8",17,"Heart Rate","beats/min",88,98,-10,"",8
+"S57666","Treatment","Day 9",18,"Heart Rate","beats/min",86,98,-12,"",9
+"S57666","Treatment","Day 10",19,"Heart Rate","beats/min",95,98,-3,"",10
+"S57666","Treatment","Day 11",20,"Heart Rate","beats/min",92,98,-6,"",11
+"S57666","Treatment","Day 12",21,"Heart Rate","beats/min",103,98,5,"",12
+"S57666","Treatment","Day 13",22,"Heart Rate","beats/min",99,98,1,"",13
+"S57666","Treatment","Day 14",23,"Heart Rate","beats/min",95,98,-3,"",14
+"S57666","Treatment","Day 15",24,"Heart Rate","beats/min",96,98,-2,"",15
+"S57666","Treatment","Day 16",25,"Heart Rate","beats/min",91,98,-7,"",16
+"S57666","Treatment","Day 17",26,"Heart Rate","beats/min",95,98,-3,"",17
+"S57666","Treatment","Day 18",27,"Heart Rate","beats/min",92,98,-6,"",18
+"S57666","Treatment","Day 19",28,"Heart Rate","beats/min",95,98,-3,"",19
+"S57666","Treatment","Day 20",29,"Heart Rate","beats/min",96,98,-2,"",20
+"S57666","Treatment","Day 21",30,"Heart Rate","beats/min",90,98,-8,"",21
+"S57666","Treatment","Day 22",31,"Heart Rate","beats/min",93,98,-5,"",22
+"S57666","Treatment","Day 23",32,"Heart Rate","beats/min",85,98,-13,"",23
+"S57666","Treatment","Day 24",33,"Heart Rate","beats/min",83,98,-15,"",24
+"S57666","Treatment","Day 25",34,"Heart Rate","beats/min",92,98,-6,"",25
+"S57666","Treatment","Day 26",35,"Heart Rate","beats/min",87,98,-11,"",26
+"S57666","Treatment","Day 27",36,"Heart Rate","beats/min",89,98,-9,"",27
+"S57666","Treatment","Day 28",37,"Heart Rate","beats/min",93,98,-5,"",28
+"S57666","Treatment","Day 29",38,"Heart Rate","beats/min",88,98,-10,"",29
+"S57666","Treatment","Day 30",39,"Heart Rate","beats/min",96,98,-2,"",30
+"S57666","Treatment","Day 31",40,"Heart Rate","beats/min",87,98,-11,"",31
+"S57666","Treatment","Day 32",41,"Heart Rate","beats/min",98,98,0,"",32
+"S57666","Treatment","Day 33",42,"Heart Rate","beats/min",84,98,-14,"",33
+"S57666","Treatment","Day 34",43,"Heart Rate","beats/min",91,98,-7,"",34
+"S57666","Treatment","Day 35",44,"Heart Rate","beats/min",95,98,-3,"",35
+"S58126","Treatment","Screening",0,"Heart Rate","beats/min",49,55,-6,"",-12
+"S58126","Treatment","Day -21",1,"Heart Rate","beats/min",53,55,-2,"",-21
+"S58126","Treatment","Day -8",2,"Heart Rate","beats/min",60,55,5,"",-8
+"S58126","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",50,55,-5,"",-7
+"S58126","Treatment","Day -7",4,"Heart Rate","beats/min",57,55,2,"",-7
+"S58126","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",57,55,2,"",-6
+"S58126","Treatment","Day -4",6,"Heart Rate","beats/min",57,55,2,"",-4
+"S58126","Treatment","Day -3",7,"Heart Rate","beats/min",60,55,5,"",-3
+"S58126","Treatment","Day -2",8,"Heart Rate","beats/min",59,55,4,"",-2
+"S58126","Treatment","Day -1",9,"Heart Rate","beats/min",72,55,17,"",-1
+"S58126","Treatment","Day 1",10,"Heart Rate","beats/min",55,55,0,"Y",1
+"S58126","Treatment","Day 2",11,"Heart Rate","beats/min",52,55,-3,"",2
+"S58126","Treatment","Day 3",12,"Heart Rate","beats/min",52,55,-3,"",3
+"S58126","Treatment","Day 4",13,"Heart Rate","beats/min",57,55,2,"",4
+"S58126","Treatment","Day 5",14,"Heart Rate","beats/min",63,55,8,"",5
+"S58126","Treatment","Day 6",15,"Heart Rate","beats/min",58,55,3,"",6
+"S58126","Treatment","Day 7",16,"Heart Rate","beats/min",63,55,8,"",7
+"S58126","Treatment","Day 8",17,"Heart Rate","beats/min",55,55,0,"",8
+"S58126","Treatment","Day 9",18,"Heart Rate","beats/min",48,55,-7,"",9
+"S58126","Treatment","Day 10",19,"Heart Rate","beats/min",55,55,0,"",10
+"S58126","Treatment","Day 11",20,"Heart Rate","beats/min",53,55,-2,"",11
+"S58126","Treatment","Day 12",21,"Heart Rate","beats/min",47,55,-8,"",12
+"S58126","Treatment","Day 13",22,"Heart Rate","beats/min",66,55,11,"",13
+"S58126","Treatment","Day 14",23,"Heart Rate","beats/min",59,55,4,"",14
+"S58126","Treatment","Day 15",24,"Heart Rate","beats/min",51,55,-4,"",15
+"S58126","Treatment","Day 16",25,"Heart Rate","beats/min",51,55,-4,"",16
+"S58126","Treatment","Day 17",26,"Heart Rate","beats/min",50,55,-5,"",17
+"S63645","Treatment","Screening",0,"Heart Rate","beats/min",71,73,-2,"",-33
+"S63645","Treatment","Day -21",1,"Heart Rate","beats/min",76,73,3,"",-21
+"S63645","Treatment","Day -8",2,"Heart Rate","beats/min",78,73,5,"",-8
+"S63645","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",77,73,4,"",-7
+"S63645","Treatment","Day -7",4,"Heart Rate","beats/min",76,73,3,"",-7
+"S63645","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",80,73,7,"",-6
+"S63645","Treatment","Day -4",6,"Heart Rate","beats/min",67,73,-6,"",-4
+"S63645","Treatment","Day -3",7,"Heart Rate","beats/min",63,73,-10,"",-3
+"S63645","Treatment","Day -2",8,"Heart Rate","beats/min",72,73,-1,"",-2
+"S63645","Treatment","Day -1",9,"Heart Rate","beats/min",75,73,2,"",-1
+"S63645","Treatment","Day 1",10,"Heart Rate","beats/min",73,73,0,"Y",1
+"S63645","Treatment","Day 2",11,"Heart Rate","beats/min",81,73,8,"",2
+"S63645","Treatment","Day 3",12,"Heart Rate","beats/min",73,73,0,"",3
+"S63645","Treatment","Day 4",13,"Heart Rate","beats/min",77,73,4,"",4
+"S63645","Treatment","Day 5",14,"Heart Rate","beats/min",70,73,-3,"",5
+"S63645","Treatment","Day 6",15,"Heart Rate","beats/min",71,73,-2,"",6
+"S63645","Treatment","Day 7",16,"Heart Rate","beats/min",75,73,2,"",7
+"S63645","Treatment","Day 8",17,"Heart Rate","beats/min",70,73,-3,"",8
+"S63645","Treatment","Day 9",18,"Heart Rate","beats/min",65,73,-8,"",9
+"S63645","Treatment","Day 10",19,"Heart Rate","beats/min",71,73,-2,"",10
+"S63645","Treatment","Day 11",20,"Heart Rate","beats/min",78,73,5,"",11
+"S63645","Treatment","Day 12",21,"Heart Rate","beats/min",74,73,1,"",12
+"S63645","Treatment","Day 13",22,"Heart Rate","beats/min",65,73,-8,"",13
+"S63645","Treatment","Day 14",23,"Heart Rate","beats/min",79,73,6,"",14
+"S63645","Treatment","Day 15",24,"Heart Rate","beats/min",76,73,3,"",15
+"S63645","Treatment","Day 16",25,"Heart Rate","beats/min",67,73,-6,"",16
+"S63645","Treatment","Day 17",26,"Heart Rate","beats/min",74,73,1,"",17
+"S63645","Treatment","Day 18",27,"Heart Rate","beats/min",69,73,-4,"",18
+"S63645","Treatment","Day 19",28,"Heart Rate","beats/min",80,73,7,"",19
+"S63645","Treatment","Day 20",29,"Heart Rate","beats/min",73,73,0,"",20
+"S63645","Treatment","Day 21",30,"Heart Rate","beats/min",73,73,0,"",21
+"S63645","Treatment","Day 22",31,"Heart Rate","beats/min",70,73,-3,"",22
+"S63645","Treatment","Day 23",32,"Heart Rate","beats/min",68,73,-5,"",23
+"S63645","Treatment","Day 24",33,"Heart Rate","beats/min",73,73,0,"",24
+"S63645","Treatment","Day 25",34,"Heart Rate","beats/min",77,73,4,"",25
+"S63645","Treatment","Day 26",35,"Heart Rate","beats/min",72,73,-1,"",26
+"S63645","Treatment","Day 27",36,"Heart Rate","beats/min",79,73,6,"",27
+"S63645","Treatment","Day 28",37,"Heart Rate","beats/min",71,73,-2,"",28
+"S63645","Treatment","Day 29",38,"Heart Rate","beats/min",76,73,3,"",29
+"S63645","Treatment","Day 30",39,"Heart Rate","beats/min",77,73,4,"",30
+"S63645","Treatment","Day 31",40,"Heart Rate","beats/min",72,73,-1,"",31
+"S63645","Treatment","Day 32",41,"Heart Rate","beats/min",87,73,14,"",32
+"S63645","Treatment","Day 33",42,"Heart Rate","beats/min",79,73,6,"",33
+"S63645","Treatment","Day 34",43,"Heart Rate","beats/min",71,73,-2,"",34
+"S63645","Treatment","Day 35",44,"Heart Rate","beats/min",77,73,4,"",35
+"S63645","Treatment","Day 36",45,"Heart Rate","beats/min",67,73,-6,"",36
+"S63645","Treatment","Day 37",46,"Heart Rate","beats/min",71,73,-2,"",37
+"S63645","Treatment","Day 38",47,"Heart Rate","beats/min",69,73,-4,"",38
+"S63645","Treatment","Day 39",48,"Heart Rate","beats/min",78,73,5,"",39
+"S63645","Treatment","Day 40",49,"Heart Rate","beats/min",76,73,3,"",40
+"S63645","Treatment","EOS",50,"Heart Rate","beats/min",76,73,3,"",52
+"S65603","Treatment","Screening",0,"Heart Rate","beats/min",79,68,11,"",-29
+"S65603","Treatment","Day -21",1,"Heart Rate","beats/min",75,68,7,"",-21
+"S65603","Treatment","Day -8",2,"Heart Rate","beats/min",72,68,4,"",-8
+"S65603","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",72,68,4,"",-7
+"S65603","Treatment","Day -7",4,"Heart Rate","beats/min",65,68,-3,"",-7
+"S65603","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",71,68,3,"",-6
+"S65603","Treatment","Day -4",6,"Heart Rate","beats/min",68,68,0,"",-4
+"S65603","Treatment","Day -3",7,"Heart Rate","beats/min",66,68,-2,"",-3
+"S65603","Treatment","Day -2",8,"Heart Rate","beats/min",76,68,8,"",-2
+"S65603","Treatment","Day -1",9,"Heart Rate","beats/min",70,68,2,"",-1
+"S65603","Treatment","Day 1",10,"Heart Rate","beats/min",68,68,0,"Y",1
+"S65603","Treatment","Day 2",11,"Heart Rate","beats/min",77,68,9,"",2
+"S65603","Treatment","Day 3",12,"Heart Rate","beats/min",70,68,2,"",3
+"S65603","Treatment","Day 4",13,"Heart Rate","beats/min",78,68,10,"",4
+"S65603","Treatment","Day 5",14,"Heart Rate","beats/min",75,68,7,"",5
+"S65603","Treatment","Day 6",15,"Heart Rate","beats/min",79,68,11,"",6
+"S65603","Treatment","Day 7",16,"Heart Rate","beats/min",67,68,-1,"",7
+"S65603","Treatment","Day 8",17,"Heart Rate","beats/min",89,68,21,"",8
+"S65603","Treatment","Day 9",18,"Heart Rate","beats/min",76,68,8,"",9
+"S65603","Treatment","Day 10",19,"Heart Rate","beats/min",82,68,14,"",10
+"S65603","Treatment","Day 11",20,"Heart Rate","beats/min",77,68,9,"",11
+"S65603","Treatment","Day 12",21,"Heart Rate","beats/min",70,68,2,"",12
+"S65603","Treatment","Day 13",22,"Heart Rate","beats/min",73,68,5,"",13
+"S65603","Treatment","Day 14",23,"Heart Rate","beats/min",72,68,4,"",14
+"S65603","Treatment","Day 15",24,"Heart Rate","beats/min",71,68,3,"",15
+"S65603","Treatment","Day 16",25,"Heart Rate","beats/min",71,68,3,"",16
+"S65603","Treatment","Day 17",26,"Heart Rate","beats/min",78,68,10,"",17
+"S65603","Treatment","Day 18",27,"Heart Rate","beats/min",75,68,7,"",18
+"S65603","Treatment","Day 19",28,"Heart Rate","beats/min",71,68,3,"",19
+"S65603","Treatment","Day 20",29,"Heart Rate","beats/min",79,68,11,"",20
+"S65603","Treatment","Day 21",30,"Heart Rate","beats/min",77,68,9,"",21
+"S65603","Treatment","Day 22",31,"Heart Rate","beats/min",73,68,5,"",22
+"S65603","Treatment","Day 23",32,"Heart Rate","beats/min",78,68,10,"",23
+"S65603","Treatment","Day 24",33,"Heart Rate","beats/min",80,68,12,"",24
+"S65603","Treatment","Day 25",34,"Heart Rate","beats/min",75,68,7,"",25
+"S65603","Treatment","Day 26",35,"Heart Rate","beats/min",71,68,3,"",26
+"S65603","Treatment","Day 27",36,"Heart Rate","beats/min",59,68,-9,"",27
+"S68240","Treatment","Screening",0,"Heart Rate","beats/min",88,79,9,"",-34
+"S68240","Treatment","Day -21",1,"Heart Rate","beats/min",94,79,15,"",-21
+"S68240","Treatment","Day -8",2,"Heart Rate","beats/min",92,79,13,"",-8
+"S68240","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",82,79,3,"",-7
+"S68240","Treatment","Day -7",4,"Heart Rate","beats/min",87,79,8,"",-7
+"S68240","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",86,79,7,"",-6
+"S68240","Treatment","Day -4",6,"Heart Rate","beats/min",87,79,8,"",-4
+"S68240","Treatment","Day -3",7,"Heart Rate","beats/min",90,79,11,"",-3
+"S68240","Treatment","Day -2",8,"Heart Rate","beats/min",79,79,0,"",-2
+"S68240","Treatment","Day -1",9,"Heart Rate","beats/min",93,79,14,"",-1
+"S68240","Treatment","Day 1",10,"Heart Rate","beats/min",79,79,0,"Y",1
+"S68240","Treatment","Day 2",11,"Heart Rate","beats/min",86,79,7,"",2
+"S68240","Treatment","Day 3",12,"Heart Rate","beats/min",89,79,10,"",3
+"S68240","Treatment","Day 4",13,"Heart Rate","beats/min",87,79,8,"",4
+"S68240","Treatment","Day 5",14,"Heart Rate","beats/min",91,79,12,"",5
+"S68240","Treatment","Day 6",15,"Heart Rate","beats/min",72,79,-7,"",6
+"S68240","Treatment","Day 7",16,"Heart Rate","beats/min",81,79,2,"",7
+"S68240","Treatment","Day 8",17,"Heart Rate","beats/min",82,79,3,"",8
+"S68240","Treatment","Day 9",18,"Heart Rate","beats/min",84,79,5,"",9
+"S68240","Treatment","Day 10",19,"Heart Rate","beats/min",89,79,10,"",10
+"S68240","Treatment","Day 11",20,"Heart Rate","beats/min",88,79,9,"",11
+"S68240","Treatment","Day 12",21,"Heart Rate","beats/min",85,79,6,"",12
+"S68240","Treatment","Day 13",22,"Heart Rate","beats/min",84,79,5,"",13
+"S68240","Treatment","Day 14",23,"Heart Rate","beats/min",89,79,10,"",14
+"S68240","Treatment","Day 15",24,"Heart Rate","beats/min",87,79,8,"",15
+"S68240","Treatment","Day 16",25,"Heart Rate","beats/min",85,79,6,"",16
+"S68240","Treatment","Day 17",26,"Heart Rate","beats/min",90,79,11,"",17
+"S68240","Treatment","Day 18",27,"Heart Rate","beats/min",82,79,3,"",18
+"S68240","Treatment","Day 19",28,"Heart Rate","beats/min",94,79,15,"",19
+"S68240","Treatment","Day 20",29,"Heart Rate","beats/min",86,79,7,"",20
+"S68240","Treatment","Day 21",30,"Heart Rate","beats/min",84,79,5,"",21
+"S68240","Treatment","Day 22",31,"Heart Rate","beats/min",85,79,6,"",22
+"S68240","Treatment","Day 23",32,"Heart Rate","beats/min",80,79,1,"",23
+"S68240","Treatment","Day 24",33,"Heart Rate","beats/min",84,79,5,"",24
+"S68381","Treatment","Screening",0,"Heart Rate","beats/min",81,73,8,"",-32
+"S68381","Treatment","Day -21",1,"Heart Rate","beats/min",72,73,-1,"",-21
+"S68381","Treatment","Day -8",2,"Heart Rate","beats/min",78,73,5,"",-8
+"S68381","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",66,73,-7,"",-7
+"S68381","Treatment","Day -7",4,"Heart Rate","beats/min",70,73,-3,"",-7
+"S68381","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",68,73,-5,"",-6
+"S68381","Treatment","Day -4",6,"Heart Rate","beats/min",74,73,1,"",-4
+"S68381","Treatment","Day -3",7,"Heart Rate","beats/min",75,73,2,"",-3
+"S68381","Treatment","Day -2",8,"Heart Rate","beats/min",70,73,-3,"",-2
+"S68381","Treatment","Day -1",9,"Heart Rate","beats/min",75,73,2,"",-1
+"S68381","Treatment","Day 1",10,"Heart Rate","beats/min",73,73,0,"Y",1
+"S68381","Treatment","Day 2",11,"Heart Rate","beats/min",73,73,0,"",2
+"S68381","Treatment","Day 3",12,"Heart Rate","beats/min",74,73,1,"",3
+"S68381","Treatment","Day 4",13,"Heart Rate","beats/min",68,73,-5,"",4
+"S68381","Treatment","Day 5",14,"Heart Rate","beats/min",76,73,3,"",5
+"S68381","Treatment","Day 6",15,"Heart Rate","beats/min",62,73,-11,"",6
+"S68381","Treatment","Day 7",16,"Heart Rate","beats/min",76,73,3,"",7
+"S68381","Treatment","Day 8",17,"Heart Rate","beats/min",69,73,-4,"",8
+"S68381","Treatment","Day 9",18,"Heart Rate","beats/min",67,73,-6,"",9
+"S68381","Treatment","Day 10",19,"Heart Rate","beats/min",76,73,3,"",10
+"S68381","Treatment","Day 11",20,"Heart Rate","beats/min",73,73,0,"",11
+"S8340","Treatment","Screening",0,"Heart Rate","beats/min",66,68,-2,"",-12
+"S8340","Treatment","Day -21",1,"Heart Rate","beats/min",69,68,1,"",-21
+"S8340","Treatment","Day -8",2,"Heart Rate","beats/min",64,68,-4,"",-8
+"S8340","Treatment","Day -6 & -5 Start",3,"Heart Rate","beats/min",64,68,-4,"",-7
+"S8340","Treatment","Day -7",4,"Heart Rate","beats/min",65,68,-3,"",-7
+"S8340","Treatment","Day -6 through -5",5,"Heart Rate","beats/min",62,68,-6,"",-6
+"S8340","Treatment","Day -4",6,"Heart Rate","beats/min",66,68,-2,"",-4
+"S8340","Treatment","Day -3",7,"Heart Rate","beats/min",66,68,-2,"",-3
+"S8340","Treatment","Day -2",8,"Heart Rate","beats/min",62,68,-6,"",-2
+"S8340","Treatment","Day -1",9,"Heart Rate","beats/min",68,68,0,"",-1
+"S8340","Treatment","Day 1",10,"Heart Rate","beats/min",68,68,0,"Y",1
+"S8340","Treatment","Day 2",11,"Heart Rate","beats/min",57,68,-11,"",2
+"S8340","Treatment","Day 3",12,"Heart Rate","beats/min",62,68,-6,"",3
+"S8340","Treatment","Day 4",13,"Heart Rate","beats/min",54,68,-14,"",4
+"S8340","Treatment","Day 5",14,"Heart Rate","beats/min",66,68,-2,"",5
+"S8340","Treatment","Day 6",15,"Heart Rate","beats/min",72,68,4,"",6
+"S8340","Treatment","Day 7",16,"Heart Rate","beats/min",70,68,2,"",7
+"S8340","Treatment","Day 8",17,"Heart Rate","beats/min",62,68,-6,"",8
+"S8340","Treatment","Day 9",18,"Heart Rate","beats/min",63,68,-5,"",9
+"S8340","Treatment","Day 10",19,"Heart Rate","beats/min",57,68,-11,"",10
+"S8340","Treatment","Day 11",20,"Heart Rate","beats/min",66,68,-2,"",11
+"S8340","Treatment","Day 12",21,"Heart Rate","beats/min",70,68,2,"",12
+"S8340","Treatment","Day 13",22,"Heart Rate","beats/min",70,68,2,"",13
+"S26838","Treatment","Screening",0,"QTcB","msec",394,382,12,"",-42
+"S26838","Treatment","Day -21",1,"QTcB","msec",372,382,-10,"",-21
+"S26838","Treatment","Day -8",2,"QTcB","msec",360,382,-22,"",-8
+"S26838","Treatment","Day -6 & -5 Start",3,"QTcB","msec",389,382,7,"",-7
+"S26838","Treatment","Day -7",4,"QTcB","msec",386,382,4,"",-7
+"S26838","Treatment","Day -6 through -5",5,"QTcB","msec",366,382,-16,"",-6
+"S26838","Treatment","Day -4",6,"QTcB","msec",387,382,5,"",-4
+"S26838","Treatment","Day -3",7,"QTcB","msec",383,382,1,"",-3
+"S26838","Treatment","Day -2",8,"QTcB","msec",370,382,-12,"",-2
+"S26838","Treatment","Day -1",9,"QTcB","msec",397,382,15,"",-1
+"S26838","Treatment","Day 1",10,"QTcB","msec",382,382,0,"Y",1
+"S26838","Treatment","Day 2",11,"QTcB","msec",378,382,-4,"",2
+"S26838","Treatment","Day 3",12,"QTcB","msec",373,382,-9,"",3
+"S26838","Treatment","Day 4",13,"QTcB","msec",385,382,3,"",4
+"S26838","Treatment","Day 5",14,"QTcB","msec",381,382,-1,"",5
+"S26838","Treatment","Day 6",15,"QTcB","msec",369,382,-13,"",6
+"S26838","Treatment","Day 7",16,"QTcB","msec",379,382,-3,"",7
+"S26838","Treatment","Day 8",17,"QTcB","msec",389,382,7,"",8
+"S26838","Treatment","Day 9",18,"QTcB","msec",390,382,8,"",9
+"S26838","Treatment","Day 10",19,"QTcB","msec",382,382,0,"",10
+"S32364","Treatment","Screening",0,"QTcB","msec",401,430,-29,"",-22
+"S32364","Treatment","Day -21",1,"QTcB","msec",403,430,-27,"",-21
+"S32364","Treatment","Day -8",2,"QTcB","msec",423,430,-7,"",-8
+"S32364","Treatment","Day -6 & -5 Start",3,"QTcB","msec",410,430,-20,"",-7
+"S32364","Treatment","Day -7",4,"QTcB","msec",400,430,-30,"",-7
+"S32364","Treatment","Day -6 through -5",5,"QTcB","msec",419,430,-11,"",-6
+"S32364","Treatment","Day -4",6,"QTcB","msec",409,430,-21,"",-4
+"S32364","Treatment","Day -3",7,"QTcB","msec",393,430,-37,"",-3
+"S32364","Treatment","Day -2",8,"QTcB","msec",414,430,-16,"",-2
+"S32364","Treatment","Day -1",9,"QTcB","msec",410,430,-20,"",-1
+"S32364","Treatment","Day 1",10,"QTcB","msec",430,430,0,"Y",1
+"S32364","Treatment","Day 2",11,"QTcB","msec",415,430,-15,"",2
+"S32364","Treatment","Day 3",12,"QTcB","msec",426,430,-4,"",3
+"S32364","Treatment","Day 4",13,"QTcB","msec",426,430,-4,"",4
+"S32364","Treatment","Day 5",14,"QTcB","msec",405,430,-25,"",5
+"S32364","Treatment","Day 6",15,"QTcB","msec",406,430,-24,"",6
+"S32364","Treatment","Day 7",16,"QTcB","msec",406,430,-24,"",7
+"S32364","Treatment","Day 8",17,"QTcB","msec",416,430,-14,"",8
+"S32364","Treatment","Day 9",18,"QTcB","msec",421,430,-9,"",9
+"S32364","Treatment","Day 10",19,"QTcB","msec",414,430,-16,"",10
+"S32364","Treatment","Day 11",20,"QTcB","msec",401,430,-29,"",11
+"S32364","Treatment","Day 12",21,"QTcB","msec",417,430,-13,"",12
+"S32364","Treatment","Day 13",22,"QTcB","msec",397,430,-33,"",13
+"S32364","Treatment","Day 14",23,"QTcB","msec",433,430,3,"",14
+"S40671","Treatment","Screening",0,"QTcB","msec",449,438,11,"",-27
+"S40671","Treatment","Day -21",1,"QTcB","msec",447,438,9,"",-21
+"S40671","Treatment","Day -8",2,"QTcB","msec",444,438,6,"",-8
+"S40671","Treatment","Day -6 & -5 Start",3,"QTcB","msec",442,438,4,"",-7
+"S40671","Treatment","Day -7",4,"QTcB","msec",443,438,5,"",-7
+"S40671","Treatment","Day -6 through -5",5,"QTcB","msec",453,438,15,"",-6
+"S40671","Treatment","Day -4",6,"QTcB","msec",452,438,14,"",-4
+"S40671","Treatment","Day -3",7,"QTcB","msec",418,438,-20,"",-3
+"S40671","Treatment","Day -2",8,"QTcB","msec",463,438,25,"",-2
+"S40671","Treatment","Day -1",9,"QTcB","msec",452,438,14,"",-1
+"S40671","Treatment","Day 1",10,"QTcB","msec",438,438,0,"Y",1
+"S40671","Treatment","Day 2",11,"QTcB","msec",469,438,31,"",2
+"S40671","Treatment","Day 3",12,"QTcB","msec",447,438,9,"",3
+"S40671","Treatment","Day 4",13,"QTcB","msec",453,438,15,"",4
+"S40671","Treatment","Day 5",14,"QTcB","msec",452,438,14,"",5
+"S40671","Treatment","Day 6",15,"QTcB","msec",452,438,14,"",6
+"S40671","Treatment","Day 7",16,"QTcB","msec",433,438,-5,"",7
+"S40671","Treatment","Day 8",17,"QTcB","msec",441,438,3,"",8
+"S40671","Treatment","Day 9",18,"QTcB","msec",445,438,7,"",9
+"S40671","Treatment","Day 10",19,"QTcB","msec",446,438,8,"",10
+"S40671","Treatment","Day 11",20,"QTcB","msec",444,438,6,"",11
+"S40671","Treatment","Day 12",21,"QTcB","msec",456,438,18,"",12
+"S40671","Treatment","Day 13",22,"QTcB","msec",448,438,10,"",13
+"S40671","Treatment","Day 14",23,"QTcB","msec",451,438,13,"",14
+"S40671","Treatment","Day 15",24,"QTcB","msec",443,438,5,"",15
+"S40671","Treatment","Day 16",25,"QTcB","msec",440,438,2,"",16
+"S40671","Treatment","Day 17",26,"QTcB","msec",450,438,12,"",17
+"S40671","Treatment","Day 18",27,"QTcB","msec",452,438,14,"",18
+"S40671","Treatment","Day 19",28,"QTcB","msec",432,438,-6,"",19
+"S40671","Treatment","Day 20",29,"QTcB","msec",448,438,10,"",20
+"S40671","Treatment","Day 21",30,"QTcB","msec",442,438,4,"",21
+"S40671","Treatment","Day 22",31,"QTcB","msec",439,438,1,"",22
+"S40671","Treatment","Day 23",32,"QTcB","msec",455,438,17,"",23
+"S40671","Treatment","Day 24",33,"QTcB","msec",443,438,5,"",24
+"S40671","Treatment","Day 25",34,"QTcB","msec",444,438,6,"",25
+"S40671","Treatment","Day 26",35,"QTcB","msec",434,438,-4,"",26
+"S40671","Treatment","Day 27",36,"QTcB","msec",444,438,6,"",27
+"S40671","Treatment","Day 28",37,"QTcB","msec",444,438,6,"",28
+"S40671","Treatment","Day 29",38,"QTcB","msec",438,438,0,"",29
+"S40671","Treatment","Day 30",39,"QTcB","msec",446,438,8,"",30
+"S40671","Treatment","Day 31",40,"QTcB","msec",458,438,20,"",31
+"S40671","Treatment","Day 32",41,"QTcB","msec",431,438,-7,"",32
+"S40671","Treatment","Day 33",42,"QTcB","msec",449,438,11,"",33
+"S40671","Treatment","Day 34",43,"QTcB","msec",436,438,-2,"",34
+"S40671","Treatment","Day 35",44,"QTcB","msec",451,438,13,"",35
+"S40671","Treatment","Day 36",45,"QTcB","msec",450,438,12,"",36
+"S40671","Treatment","Day 37",46,"QTcB","msec",437,438,-1,"",37
+"S40671","Treatment","Day 38",47,"QTcB","msec",446,438,8,"",38
+"S40671","Treatment","Day 39",48,"QTcB","msec",449,438,11,"",39
+"S40671","Treatment","Day 40",49,"QTcB","msec",452,438,14,"",40
+"S40671","Treatment","EOS",50,"QTcB","msec",435,438,-3,"",54
+"S48482","Treatment","Screening",0,"QTcB","msec",429,435,-6,"",-26
+"S48482","Treatment","Day -21",1,"QTcB","msec",456,435,21,"",-21
+"S48482","Treatment","Day -8",2,"QTcB","msec",430,435,-5,"",-8
+"S48482","Treatment","Day -6 & -5 Start",3,"QTcB","msec",459,435,24,"",-7
+"S48482","Treatment","Day -7",4,"QTcB","msec",444,435,9,"",-7
+"S48482","Treatment","Day -6 through -5",5,"QTcB","msec",439,435,4,"",-6
+"S48482","Treatment","Day -4",6,"QTcB","msec",440,435,5,"",-4
+"S48482","Treatment","Day -3",7,"QTcB","msec",437,435,2,"",-3
+"S48482","Treatment","Day -2",8,"QTcB","msec",429,435,-6,"",-2
+"S48482","Treatment","Day -1",9,"QTcB","msec",435,435,0,"",-1
+"S48482","Treatment","Day 1",10,"QTcB","msec",435,435,0,"Y",1
+"S48482","Treatment","Day 2",11,"QTcB","msec",440,435,5,"",2
+"S48482","Treatment","Day 3",12,"QTcB","msec",442,435,7,"",3
+"S48482","Treatment","Day 4",13,"QTcB","msec",436,435,1,"",4
+"S48482","Treatment","Day 5",14,"QTcB","msec",438,435,3,"",5
+"S48482","Treatment","Day 6",15,"QTcB","msec",439,435,4,"",6
+"S48482","Treatment","Day 7",16,"QTcB","msec",435,435,0,"",7
+"S48482","Treatment","Day 8",17,"QTcB","msec",447,435,12,"",8
+"S48482","Treatment","Day 9",18,"QTcB","msec",441,435,6,"",9
+"S48482","Treatment","Day 10",19,"QTcB","msec",447,435,12,"",10
+"S48482","Treatment","Day 11",20,"QTcB","msec",444,435,9,"",11
+"S48482","Treatment","Day 12",21,"QTcB","msec",458,435,23,"",12
+"S48482","Treatment","Day 13",22,"QTcB","msec",446,435,11,"",13
+"S48482","Treatment","Day 14",23,"QTcB","msec",436,435,1,"",14
+"S48482","Treatment","Day 15",24,"QTcB","msec",437,435,2,"",15
+"S48482","Treatment","Day 16",25,"QTcB","msec",453,435,18,"",16
+"S48482","Treatment","Day 17",26,"QTcB","msec",429,435,-6,"",17
+"S48482","Treatment","Day 18",27,"QTcB","msec",450,435,15,"",18
+"S48482","Treatment","Day 19",28,"QTcB","msec",444,435,9,"",19
+"S48482","Treatment","Day 20",29,"QTcB","msec",431,435,-4,"",20
+"S48482","Treatment","Day 21",30,"QTcB","msec",448,435,13,"",21
+"S48482","Treatment","Day 22",31,"QTcB","msec",436,435,1,"",22
+"S48482","Treatment","Day 23",32,"QTcB","msec",448,435,13,"",23
+"S48482","Treatment","Day 24",33,"QTcB","msec",433,435,-2,"",24
+"S48482","Treatment","Day 25",34,"QTcB","msec",437,435,2,"",25
+"S48482","Treatment","Day 26",35,"QTcB","msec",432,435,-3,"",26
+"S48482","Treatment","Day 27",36,"QTcB","msec",444,435,9,"",27
+"S48482","Treatment","Day 28",37,"QTcB","msec",440,435,5,"",28
+"S48482","Treatment","Day 29",38,"QTcB","msec",440,435,5,"",29
+"S48482","Treatment","Day 30",39,"QTcB","msec",415,435,-20,"",30
+"S48482","Treatment","Day 31",40,"QTcB","msec",445,435,10,"",31
+"S48482","Treatment","Day 32",41,"QTcB","msec",426,435,-9,"",32
+"S48482","Treatment","Day 33",42,"QTcB","msec",418,435,-17,"",33
+"S48482","Treatment","Day 34",43,"QTcB","msec",439,435,4,"",34
+"S48482","Treatment","Day 35",44,"QTcB","msec",437,435,2,"",35
+"S48482","Treatment","Day 36",45,"QTcB","msec",441,435,6,"",36
+"S48482","Treatment","Day 37",46,"QTcB","msec",449,435,14,"",37
+"S48482","Treatment","Day 38",47,"QTcB","msec",442,435,7,"",38
+"S48482","Treatment","Day 39",48,"QTcB","msec",430,435,-5,"",39
+"S48482","Treatment","Day 40",49,"QTcB","msec",437,435,2,"",40
+"S48482","Treatment","EOS",50,"QTcB","msec",431,435,-4,"",54
+"S54900","Treatment","Screening",0,"QTcB","msec",438,427,11,"",-42
+"S54900","Treatment","Day -21",1,"QTcB","msec",422,427,-5,"",-21
+"S54900","Treatment","Day -8",2,"QTcB","msec",436,427,9,"",-8
+"S54900","Treatment","Day -6 & -5 Start",3,"QTcB","msec",410,427,-17,"",-7
+"S54900","Treatment","Day -7",4,"QTcB","msec",431,427,4,"",-7
+"S54900","Treatment","Day -6 through -5",5,"QTcB","msec",436,427,9,"",-6
+"S54900","Treatment","Day -4",6,"QTcB","msec",413,427,-14,"",-4
+"S54900","Treatment","Day -3",7,"QTcB","msec",430,427,3,"",-3
+"S54900","Treatment","Day -2",8,"QTcB","msec",413,427,-14,"",-2
+"S54900","Treatment","Day -1",9,"QTcB","msec",421,427,-6,"",-1
+"S54900","Treatment","Day 1",10,"QTcB","msec",427,427,0,"Y",1
+"S54900","Treatment","Day 2",11,"QTcB","msec",424,427,-3,"",2
+"S54900","Treatment","Day 3",12,"QTcB","msec",424,427,-3,"",3
+"S54900","Treatment","Day 4",13,"QTcB","msec",411,427,-16,"",4
+"S54900","Treatment","Day 5",14,"QTcB","msec",437,427,10,"",5
+"S54900","Treatment","Day 6",15,"QTcB","msec",438,427,11,"",6
+"S54900","Treatment","Day 7",16,"QTcB","msec",419,427,-8,"",7
+"S54900","Treatment","Day 8",17,"QTcB","msec",420,427,-7,"",8
+"S54900","Treatment","Day 9",18,"QTcB","msec",433,427,6,"",9
+"S54900","Treatment","Day 10",19,"QTcB","msec",423,427,-4,"",10
+"S54900","Treatment","Day 11",20,"QTcB","msec",429,427,2,"",11
+"S54900","Treatment","Day 12",21,"QTcB","msec",416,427,-11,"",12
+"S54900","Treatment","Day 13",22,"QTcB","msec",421,427,-6,"",13
+"S57666","Treatment","Screening",0,"QTcB","msec",422,420,2,"",-35
+"S57666","Treatment","Day -21",1,"QTcB","msec",421,420,1,"",-21
+"S57666","Treatment","Day -8",2,"QTcB","msec",415,420,-5,"",-8
+"S57666","Treatment","Day -6 & -5 Start",3,"QTcB","msec",414,420,-6,"",-7
+"S57666","Treatment","Day -7",4,"QTcB","msec",403,420,-17,"",-7
+"S57666","Treatment","Day -6 through -5",5,"QTcB","msec",416,420,-4,"",-6
+"S57666","Treatment","Day -4",6,"QTcB","msec",414,420,-6,"",-4
+"S57666","Treatment","Day -3",7,"QTcB","msec",414,420,-6,"",-3
+"S57666","Treatment","Day -2",8,"QTcB","msec",410,420,-10,"",-2
+"S57666","Treatment","Day -1",9,"QTcB","msec",410,420,-10,"",-1
+"S57666","Treatment","Day 1",10,"QTcB","msec",420,420,0,"Y",1
+"S57666","Treatment","Day 2",11,"QTcB","msec",427,420,7,"",2
+"S57666","Treatment","Day 3",12,"QTcB","msec",420,420,0,"",3
+"S57666","Treatment","Day 4",13,"QTcB","msec",406,420,-14,"",4
+"S57666","Treatment","Day 5",14,"QTcB","msec",421,420,1,"",5
+"S57666","Treatment","Day 6",15,"QTcB","msec",406,420,-14,"",6
+"S57666","Treatment","Day 7",16,"QTcB","msec",415,420,-5,"",7
+"S57666","Treatment","Day 8",17,"QTcB","msec",418,420,-2,"",8
+"S57666","Treatment","Day 9",18,"QTcB","msec",403,420,-17,"",9
+"S57666","Treatment","Day 10",19,"QTcB","msec",420,420,0,"",10
+"S57666","Treatment","Day 11",20,"QTcB","msec",424,420,4,"",11
+"S57666","Treatment","Day 12",21,"QTcB","msec",426,420,6,"",12
+"S57666","Treatment","Day 13",22,"QTcB","msec",421,420,1,"",13
+"S57666","Treatment","Day 14",23,"QTcB","msec",408,420,-12,"",14
+"S57666","Treatment","Day 15",24,"QTcB","msec",408,420,-12,"",15
+"S57666","Treatment","Day 16",25,"QTcB","msec",436,420,16,"",16
+"S57666","Treatment","Day 17",26,"QTcB","msec",415,420,-5,"",17
+"S57666","Treatment","Day 18",27,"QTcB","msec",415,420,-5,"",18
+"S57666","Treatment","Day 19",28,"QTcB","msec",415,420,-5,"",19
+"S57666","Treatment","Day 20",29,"QTcB","msec",417,420,-3,"",20
+"S57666","Treatment","Day 21",30,"QTcB","msec",410,420,-10,"",21
+"S57666","Treatment","Day 22",31,"QTcB","msec",403,420,-17,"",22
+"S57666","Treatment","Day 23",32,"QTcB","msec",409,420,-11,"",23
+"S57666","Treatment","Day 24",33,"QTcB","msec",407,420,-13,"",24
+"S57666","Treatment","Day 25",34,"QTcB","msec",411,420,-9,"",25
+"S57666","Treatment","Day 26",35,"QTcB","msec",412,420,-8,"",26
+"S57666","Treatment","Day 27",36,"QTcB","msec",413,420,-7,"",27
+"S57666","Treatment","Day 28",37,"QTcB","msec",408,420,-12,"",28
+"S57666","Treatment","Day 29",38,"QTcB","msec",414,420,-6,"",29
+"S57666","Treatment","Day 30",39,"QTcB","msec",418,420,-2,"",30
+"S57666","Treatment","Day 31",40,"QTcB","msec",404,420,-16,"",31
+"S57666","Treatment","Day 32",41,"QTcB","msec",423,420,3,"",32
+"S57666","Treatment","Day 33",42,"QTcB","msec",407,420,-13,"",33
+"S57666","Treatment","Day 34",43,"QTcB","msec",404,420,-16,"",34
+"S57666","Treatment","Day 35",44,"QTcB","msec",411,420,-9,"",35
+"S58126","Treatment","Screening",0,"QTcB","msec",390,412,-22,"",-12
+"S58126","Treatment","Day -21",1,"QTcB","msec",394,412,-18,"",-21
+"S58126","Treatment","Day -8",2,"QTcB","msec",401,412,-11,"",-8
+"S58126","Treatment","Day -6 & -5 Start",3,"QTcB","msec",409,412,-3,"",-7
+"S58126","Treatment","Day -7",4,"QTcB","msec",406,412,-6,"",-7
+"S58126","Treatment","Day -6 through -5",5,"QTcB","msec",401,412,-11,"",-6
+"S58126","Treatment","Day -4",6,"QTcB","msec",401,412,-11,"",-4
+"S58126","Treatment","Day -3",7,"QTcB","msec",385,412,-27,"",-3
+"S58126","Treatment","Day -2",8,"QTcB","msec",391,412,-21,"",-2
+"S58126","Treatment","Day -1",9,"QTcB","msec",416,412,4,"",-1
+"S58126","Treatment","Day 1",10,"QTcB","msec",412,412,0,"Y",1
+"S58126","Treatment","Day 2",11,"QTcB","msec",394,412,-18,"",2
+"S58126","Treatment","Day 3",12,"QTcB","msec",384,412,-28,"",3
+"S58126","Treatment","Day 4",13,"QTcB","msec",397,412,-15,"",4
+"S58126","Treatment","Day 5",14,"QTcB","msec",404,412,-8,"",5
+"S58126","Treatment","Day 6",15,"QTcB","msec",400,412,-12,"",6
+"S58126","Treatment","Day 7",16,"QTcB","msec",396,412,-16,"",7
+"S58126","Treatment","Day 8",17,"QTcB","msec",399,412,-13,"",8
+"S58126","Treatment","Day 9",18,"QTcB","msec",404,412,-8,"",9
+"S58126","Treatment","Day 10",19,"QTcB","msec",406,412,-6,"",10
+"S58126","Treatment","Day 11",20,"QTcB","msec",392,412,-20,"",11
+"S58126","Treatment","Day 12",21,"QTcB","msec",394,412,-18,"",12
+"S58126","Treatment","Day 13",22,"QTcB","msec",395,412,-17,"",13
+"S58126","Treatment","Day 14",23,"QTcB","msec",408,412,-4,"",14
+"S58126","Treatment","Day 15",24,"QTcB","msec",404,412,-8,"",15
+"S58126","Treatment","Day 16",25,"QTcB","msec",394,412,-18,"",16
+"S58126","Treatment","Day 17",26,"QTcB","msec",388,412,-24,"",17
+"S63645","Treatment","Screening",0,"QTcB","msec",389,391,-2,"",-33
+"S63645","Treatment","Day -21",1,"QTcB","msec",396,391,5,"",-21
+"S63645","Treatment","Day -8",2,"QTcB","msec",388,391,-3,"",-8
+"S63645","Treatment","Day -6 & -5 Start",3,"QTcB","msec",397,391,6,"",-7
+"S63645","Treatment","Day -7",4,"QTcB","msec",406,391,15,"",-7
+"S63645","Treatment","Day -6 through -5",5,"QTcB","msec",397,391,6,"",-6
+"S63645","Treatment","Day -4",6,"QTcB","msec",395,391,4,"",-4
+"S63645","Treatment","Day -3",7,"QTcB","msec",394,391,3,"",-3
+"S63645","Treatment","Day -2",8,"QTcB","msec",385,391,-6,"",-2
+"S63645","Treatment","Day -1",9,"QTcB","msec",404,391,13,"",-1
+"S63645","Treatment","Day 1",10,"QTcB","msec",391,391,0,"Y",1
+"S63645","Treatment","Day 2",11,"QTcB","msec",394,391,3,"",2
+"S63645","Treatment","Day 3",12,"QTcB","msec",388,391,-3,"",3
+"S63645","Treatment","Day 4",13,"QTcB","msec",396,391,5,"",4
+"S63645","Treatment","Day 5",14,"QTcB","msec",397,391,6,"",5
+"S63645","Treatment","Day 6",15,"QTcB","msec",390,391,-1,"",6
+"S63645","Treatment","Day 7",16,"QTcB","msec",406,391,15,"",7
+"S63645","Treatment","Day 8",17,"QTcB","msec",383,391,-8,"",8
+"S63645","Treatment","Day 9",18,"QTcB","msec",375,391,-16,"",9
+"S63645","Treatment","Day 10",19,"QTcB","msec",391,391,0,"",10
+"S63645","Treatment","Day 11",20,"QTcB","msec",385,391,-6,"",11
+"S63645","Treatment","Day 12",21,"QTcB","msec",399,391,8,"",12
+"S63645","Treatment","Day 13",22,"QTcB","msec",383,391,-8,"",13
+"S63645","Treatment","Day 14",23,"QTcB","msec",396,391,5,"",14
+"S63645","Treatment","Day 15",24,"QTcB","msec",403,391,12,"",15
+"S63645","Treatment","Day 16",25,"QTcB","msec",394,391,3,"",16
+"S63645","Treatment","Day 17",26,"QTcB","msec",398,391,7,"",17
+"S63645","Treatment","Day 18",27,"QTcB","msec",407,391,16,"",18
+"S63645","Treatment","Day 19",28,"QTcB","msec",400,391,9,"",19
+"S63645","Treatment","Day 20",29,"QTcB","msec",397,391,6,"",20
+"S63645","Treatment","Day 21",30,"QTcB","msec",390,391,-1,"",21
+"S63645","Treatment","Day 22",31,"QTcB","msec",396,391,5,"",22
+"S63645","Treatment","Day 23",32,"QTcB","msec",383,391,-8,"",23
+"S63645","Treatment","Day 24",33,"QTcB","msec",407,391,16,"",24
+"S63645","Treatment","Day 25",34,"QTcB","msec",406,391,15,"",25
+"S63645","Treatment","Day 26",35,"QTcB","msec",383,391,-8,"",26
+"S63645","Treatment","Day 27",36,"QTcB","msec",395,391,4,"",27
+"S63645","Treatment","Day 28",37,"QTcB","msec",396,391,5,"",28
+"S63645","Treatment","Day 29",38,"QTcB","msec",393,391,2,"",29
+"S63645","Treatment","Day 30",39,"QTcB","msec",393,391,2,"",30
+"S63645","Treatment","Day 31",40,"QTcB","msec",391,391,0,"",31
+"S63645","Treatment","Day 32",41,"QTcB","msec",400,391,9,"",32
+"S63645","Treatment","Day 33",42,"QTcB","msec",415,391,24,"",33
+"S63645","Treatment","Day 34",43,"QTcB","msec",396,391,5,"",34
+"S63645","Treatment","Day 35",44,"QTcB","msec",381,391,-10,"",35
+"S63645","Treatment","Day 36",45,"QTcB","msec",399,391,8,"",36
+"S63645","Treatment","Day 37",46,"QTcB","msec",390,391,-1,"",37
+"S63645","Treatment","Day 38",47,"QTcB","msec",393,391,2,"",38
+"S63645","Treatment","Day 39",48,"QTcB","msec",392,391,1,"",39
+"S63645","Treatment","Day 40",49,"QTcB","msec",384,391,-7,"",40
+"S63645","Treatment","EOS",50,"QTcB","msec",400,391,9,"",52
+"S65603","Treatment","Screening",0,"QTcB","msec",420,431,-11,"",-29
+"S65603","Treatment","Day -21",1,"QTcB","msec",435,431,4,"",-21
+"S65603","Treatment","Day -8",2,"QTcB","msec",432,431,1,"",-8
+"S65603","Treatment","Day -6 & -5 Start",3,"QTcB","msec",421,431,-10,"",-7
+"S65603","Treatment","Day -7",4,"QTcB","msec",428,431,-3,"",-7
+"S65603","Treatment","Day -6 through -5",5,"QTcB","msec",425,431,-6,"",-6
+"S65603","Treatment","Day -4",6,"QTcB","msec",432,431,1,"",-4
+"S65603","Treatment","Day -3",7,"QTcB","msec",418,431,-13,"",-3
+"S65603","Treatment","Day -2",8,"QTcB","msec",425,431,-6,"",-2
+"S65603","Treatment","Day -1",9,"QTcB","msec",432,431,1,"",-1
+"S65603","Treatment","Day 1",10,"QTcB","msec",431,431,0,"Y",1
+"S65603","Treatment","Day 2",11,"QTcB","msec",431,431,0,"",2
+"S65603","Treatment","Day 3",12,"QTcB","msec",423,431,-8,"",3
+"S65603","Treatment","Day 4",13,"QTcB","msec",428,431,-3,"",4
+"S65603","Treatment","Day 5",14,"QTcB","msec",427,431,-4,"",5
+"S65603","Treatment","Day 6",15,"QTcB","msec",435,431,4,"",6
+"S65603","Treatment","Day 7",16,"QTcB","msec",424,431,-7,"",7
+"S65603","Treatment","Day 8",17,"QTcB","msec",419,431,-12,"",8
+"S65603","Treatment","Day 9",18,"QTcB","msec",416,431,-15,"",9
+"S65603","Treatment","Day 10",19,"QTcB","msec",430,431,-1,"",10
+"S65603","Treatment","Day 11",20,"QTcB","msec",421,431,-10,"",11
+"S65603","Treatment","Day 12",21,"QTcB","msec",435,431,4,"",12
+"S65603","Treatment","Day 13",22,"QTcB","msec",409,431,-22,"",13
+"S65603","Treatment","Day 14",23,"QTcB","msec",426,431,-5,"",14
+"S65603","Treatment","Day 15",24,"QTcB","msec",435,431,4,"",15
+"S65603","Treatment","Day 16",25,"QTcB","msec",432,431,1,"",16
+"S65603","Treatment","Day 17",26,"QTcB","msec",410,431,-21,"",17
+"S65603","Treatment","Day 18",27,"QTcB","msec",422,431,-9,"",18
+"S65603","Treatment","Day 19",28,"QTcB","msec",431,431,0,"",19
+"S65603","Treatment","Day 20",29,"QTcB","msec",437,431,6,"",20
+"S65603","Treatment","Day 21",30,"QTcB","msec",425,431,-6,"",21
+"S65603","Treatment","Day 22",31,"QTcB","msec",409,431,-22,"",22
+"S65603","Treatment","Day 23",32,"QTcB","msec",426,431,-5,"",23
+"S65603","Treatment","Day 24",33,"QTcB","msec",437,431,6,"",24
+"S65603","Treatment","Day 25",34,"QTcB","msec",421,431,-10,"",25
+"S65603","Treatment","Day 26",35,"QTcB","msec",418,431,-13,"",26
+"S65603","Treatment","Day 27",36,"QTcB","msec",424,431,-7,"",27
+"S68240","Treatment","Screening",0,"QTcB","msec",439,421,18,"",-34
+"S68240","Treatment","Day -21",1,"QTcB","msec",440,421,19,"",-21
+"S68240","Treatment","Day -8",2,"QTcB","msec",430,421,9,"",-8
+"S68240","Treatment","Day -6 & -5 Start",3,"QTcB","msec",430,421,9,"",-7
+"S68240","Treatment","Day -7",4,"QTcB","msec",424,421,3,"",-7
+"S68240","Treatment","Day -6 through -5",5,"QTcB","msec",438,421,17,"",-6
+"S68240","Treatment","Day -4",6,"QTcB","msec",421,421,0,"",-4
+"S68240","Treatment","Day -3",7,"QTcB","msec",446,421,25,"",-3
+"S68240","Treatment","Day -2",8,"QTcB","msec",430,421,9,"",-2
+"S68240","Treatment","Day -1",9,"QTcB","msec",433,421,12,"",-1
+"S68240","Treatment","Day 1",10,"QTcB","msec",421,421,0,"Y",1
+"S68240","Treatment","Day 2",11,"QTcB","msec",435,421,14,"",2
+"S68240","Treatment","Day 3",12,"QTcB","msec",419,421,-2,"",3
+"S68240","Treatment","Day 4",13,"QTcB","msec",434,421,13,"",4
+"S68240","Treatment","Day 5",14,"QTcB","msec",445,421,24,"",5
+"S68240","Treatment","Day 6",15,"QTcB","msec",430,421,9,"",6
+"S68240","Treatment","Day 7",16,"QTcB","msec",417,421,-4,"",7
+"S68240","Treatment","Day 8",17,"QTcB","msec",443,421,22,"",8
+"S68240","Treatment","Day 9",18,"QTcB","msec",417,421,-4,"",9
+"S68240","Treatment","Day 10",19,"QTcB","msec",420,421,-1,"",10
+"S68240","Treatment","Day 11",20,"QTcB","msec",427,421,6,"",11
+"S68240","Treatment","Day 12",21,"QTcB","msec",433,421,12,"",12
+"S68240","Treatment","Day 13",22,"QTcB","msec",404,421,-17,"",13
+"S68240","Treatment","Day 14",23,"QTcB","msec",433,421,12,"",14
+"S68240","Treatment","Day 15",24,"QTcB","msec",443,421,22,"",15
+"S68240","Treatment","Day 16",25,"QTcB","msec",443,421,22,"",16
+"S68240","Treatment","Day 17",26,"QTcB","msec",428,421,7,"",17
+"S68240","Treatment","Day 18",27,"QTcB","msec",416,421,-5,"",18
+"S68240","Treatment","Day 19",28,"QTcB","msec",454,421,33,"",19
+"S68240","Treatment","Day 20",29,"QTcB","msec",440,421,19,"",20
+"S68240","Treatment","Day 21",30,"QTcB","msec",439,421,18,"",21
+"S68240","Treatment","Day 22",31,"QTcB","msec",432,421,11,"",22
+"S68240","Treatment","Day 23",32,"QTcB","msec",430,421,9,"",23
+"S68240","Treatment","Day 24",33,"QTcB","msec",431,421,10,"",24
+"S68381","Treatment","Screening",0,"QTcB","msec",418,412,6,"",-32
+"S68381","Treatment","Day -21",1,"QTcB","msec",415,412,3,"",-21
+"S68381","Treatment","Day -8",2,"QTcB","msec",412,412,0,"",-8
+"S68381","Treatment","Day -6 & -5 Start",3,"QTcB","msec",407,412,-5,"",-7
+"S68381","Treatment","Day -7",4,"QTcB","msec",406,412,-6,"",-7
+"S68381","Treatment","Day -6 through -5",5,"QTcB","msec",406,412,-6,"",-6
+"S68381","Treatment","Day -4",6,"QTcB","msec",422,412,10,"",-4
+"S68381","Treatment","Day -3",7,"QTcB","msec",421,412,9,"",-3
+"S68381","Treatment","Day -2",8,"QTcB","msec",389,412,-23,"",-2
+"S68381","Treatment","Day -1",9,"QTcB","msec",418,412,6,"",-1
+"S68381","Treatment","Day 1",10,"QTcB","msec",412,412,0,"Y",1
+"S68381","Treatment","Day 2",11,"QTcB","msec",415,412,3,"",2
+"S68381","Treatment","Day 3",12,"QTcB","msec",416,412,4,"",3
+"S68381","Treatment","Day 4",13,"QTcB","msec",415,412,3,"",4
+"S68381","Treatment","Day 5",14,"QTcB","msec",423,412,11,"",5
+"S68381","Treatment","Day 6",15,"QTcB","msec",408,412,-4,"",6
+"S68381","Treatment","Day 7",16,"QTcB","msec",410,412,-2,"",7
+"S68381","Treatment","Day 8",17,"QTcB","msec",410,412,-2,"",8
+"S68381","Treatment","Day 9",18,"QTcB","msec",405,412,-7,"",9
+"S68381","Treatment","Day 10",19,"QTcB","msec",419,412,7,"",10
+"S68381","Treatment","Day 11",20,"QTcB","msec",420,412,8,"",11
+"S8340","Treatment","Screening",0,"QTcB","msec",417,412,5,"",-12
+"S8340","Treatment","Day -21",1,"QTcB","msec",417,412,5,"",-21
+"S8340","Treatment","Day -8",2,"QTcB","msec",412,412,0,"",-8
+"S8340","Treatment","Day -6 & -5 Start",3,"QTcB","msec",414,412,2,"",-7
+"S8340","Treatment","Day -7",4,"QTcB","msec",417,412,5,"",-7
+"S8340","Treatment","Day -6 through -5",5,"QTcB","msec",405,412,-7,"",-6
+"S8340","Treatment","Day -4",6,"QTcB","msec",415,412,3,"",-4
+"S8340","Treatment","Day -3",7,"QTcB","msec",408,412,-4,"",-3
+"S8340","Treatment","Day -2",8,"QTcB","msec",415,412,3,"",-2
+"S8340","Treatment","Day -1",9,"QTcB","msec",416,412,4,"",-1
+"S8340","Treatment","Day 1",10,"QTcB","msec",412,412,0,"Y",1
+"S8340","Treatment","Day 2",11,"QTcB","msec",409,412,-3,"",2
+"S8340","Treatment","Day 3",12,"QTcB","msec",409,412,-3,"",3
+"S8340","Treatment","Day 4",13,"QTcB","msec",409,412,-3,"",4
+"S8340","Treatment","Day 5",14,"QTcB","msec",415,412,3,"",5
+"S8340","Treatment","Day 6",15,"QTcB","msec",413,412,1,"",6
+"S8340","Treatment","Day 7",16,"QTcB","msec",409,412,-3,"",7
+"S8340","Treatment","Day 8",17,"QTcB","msec",409,412,-3,"",8
+"S8340","Treatment","Day 9",18,"QTcB","msec",409,412,-3,"",9
+"S8340","Treatment","Day 10",19,"QTcB","msec",412,412,0,"",10
+"S8340","Treatment","Day 11",20,"QTcB","msec",411,412,-1,"",11
+"S8340","Treatment","Day 12",21,"QTcB","msec",393,412,-19,"",12
+"S8340","Treatment","Day 13",22,"QTcB","msec",406,412,-6,"",13
+"S26838","Treatment","Screening",0,"QTcF","msec",387,378,9,"",-42
+"S26838","Treatment","Day -21",1,"QTcF","msec",365,378,-13,"",-21
+"S26838","Treatment","Day -8",2,"QTcF","msec",358,378,-20,"",-8
+"S26838","Treatment","Day -6 & -5 Start",3,"QTcF","msec",390,378,12,"",-7
+"S26838","Treatment","Day -7",4,"QTcF","msec",381,378,3,"",-7
+"S26838","Treatment","Day -6 through -5",5,"QTcF","msec",364,378,-14,"",-6
+"S26838","Treatment","Day -4",6,"QTcF","msec",374,378,-4,"",-4
+"S26838","Treatment","Day -3",7,"QTcF","msec",381,378,3,"",-3
+"S26838","Treatment","Day -2",8,"QTcF","msec",363,378,-15,"",-2
+"S26838","Treatment","Day -1",9,"QTcF","msec",395,378,17,"",-1
+"S26838","Treatment","Day 1",10,"QTcF","msec",378,378,0,"Y",1
+"S26838","Treatment","Day 2",11,"QTcF","msec",379,378,1,"",2
+"S26838","Treatment","Day 3",12,"QTcF","msec",374,378,-4,"",3
+"S26838","Treatment","Day 4",13,"QTcF","msec",387,378,9,"",4
+"S26838","Treatment","Day 5",14,"QTcF","msec",373,378,-5,"",5
+"S26838","Treatment","Day 6",15,"QTcF","msec",367,378,-11,"",6
+"S26838","Treatment","Day 7",16,"QTcF","msec",378,378,0,"",7
+"S26838","Treatment","Day 8",17,"QTcF","msec",386,378,8,"",8
+"S26838","Treatment","Day 9",18,"QTcF","msec",387,378,9,"",9
+"S26838","Treatment","Day 10",19,"QTcF","msec",380,378,2,"",10
+"S32364","Treatment","Screening",0,"QTcF","msec",404,429,-25,"",-22
+"S32364","Treatment","Day -21",1,"QTcF","msec",408,429,-21,"",-21
+"S32364","Treatment","Day -8",2,"QTcF","msec",427,429,-2,"",-8
+"S32364","Treatment","Day -6 & -5 Start",3,"QTcF","msec",405,429,-24,"",-7
+"S32364","Treatment","Day -7",4,"QTcF","msec",409,429,-20,"",-7
+"S32364","Treatment","Day -6 through -5",5,"QTcF","msec",415,429,-14,"",-6
+"S32364","Treatment","Day -4",6,"QTcF","msec",413,429,-16,"",-4
+"S32364","Treatment","Day -3",7,"QTcF","msec",403,429,-26,"",-3
+"S32364","Treatment","Day -2",8,"QTcF","msec",413,429,-16,"",-2
+"S32364","Treatment","Day -1",9,"QTcF","msec",411,429,-18,"",-1
+"S32364","Treatment","Day 1",10,"QTcF","msec",429,429,0,"Y",1
+"S32364","Treatment","Day 2",11,"QTcF","msec",421,429,-8,"",2
+"S32364","Treatment","Day 3",12,"QTcF","msec",428,429,-1,"",3
+"S32364","Treatment","Day 4",13,"QTcF","msec",426,429,-3,"",4
+"S32364","Treatment","Day 5",14,"QTcF","msec",410,429,-19,"",5
+"S32364","Treatment","Day 6",15,"QTcF","msec",410,429,-19,"",6
+"S32364","Treatment","Day 7",16,"QTcF","msec",412,429,-17,"",7
+"S32364","Treatment","Day 8",17,"QTcF","msec",422,429,-7,"",8
+"S32364","Treatment","Day 9",18,"QTcF","msec",422,429,-7,"",9
+"S32364","Treatment","Day 10",19,"QTcF","msec",416,429,-13,"",10
+"S32364","Treatment","Day 11",20,"QTcF","msec",400,429,-29,"",11
+"S32364","Treatment","Day 12",21,"QTcF","msec",416,429,-13,"",12
+"S32364","Treatment","Day 13",22,"QTcF","msec",401,429,-28,"",13
+"S32364","Treatment","Day 14",23,"QTcF","msec",426,429,-3,"",14
+"S40671","Treatment","Screening",0,"QTcF","msec",445,434,11,"",-27
+"S40671","Treatment","Day -21",1,"QTcF","msec",443,434,9,"",-21
+"S40671","Treatment","Day -8",2,"QTcF","msec",442,434,8,"",-8
+"S40671","Treatment","Day -6 & -5 Start",3,"QTcF","msec",439,434,5,"",-7
+"S40671","Treatment","Day -7",4,"QTcF","msec",441,434,7,"",-7
+"S40671","Treatment","Day -6 through -5",5,"QTcF","msec",448,434,14,"",-6
+"S40671","Treatment","Day -4",6,"QTcF","msec",445,434,11,"",-4
+"S40671","Treatment","Day -3",7,"QTcF","msec",423,434,-11,"",-3
+"S40671","Treatment","Day -2",8,"QTcF","msec",458,434,24,"",-2
+"S40671","Treatment","Day -1",9,"QTcF","msec",443,434,9,"",-1
+"S40671","Treatment","Day 1",10,"QTcF","msec",434,434,0,"Y",1
+"S40671","Treatment","Day 2",11,"QTcF","msec",460,434,26,"",2
+"S40671","Treatment","Day 3",12,"QTcF","msec",446,434,12,"",3
+"S40671","Treatment","Day 4",13,"QTcF","msec",450,434,16,"",4
+"S40671","Treatment","Day 5",14,"QTcF","msec",448,434,14,"",5
+"S40671","Treatment","Day 6",15,"QTcF","msec",446,434,12,"",6
+"S40671","Treatment","Day 7",16,"QTcF","msec",439,434,5,"",7
+"S40671","Treatment","Day 8",17,"QTcF","msec",437,434,3,"",8
+"S40671","Treatment","Day 9",18,"QTcF","msec",444,434,10,"",9
+"S40671","Treatment","Day 10",19,"QTcF","msec",439,434,5,"",10
+"S40671","Treatment","Day 11",20,"QTcF","msec",443,434,9,"",11
+"S40671","Treatment","Day 12",21,"QTcF","msec",454,434,20,"",12
+"S40671","Treatment","Day 13",22,"QTcF","msec",444,434,10,"",13
+"S40671","Treatment","Day 14",23,"QTcF","msec",440,434,6,"",14
+"S40671","Treatment","Day 15",24,"QTcF","msec",442,434,8,"",15
+"S40671","Treatment","Day 16",25,"QTcF","msec",436,434,2,"",16
+"S40671","Treatment","Day 17",26,"QTcF","msec",447,434,13,"",17
+"S40671","Treatment","Day 18",27,"QTcF","msec",445,434,11,"",18
+"S40671","Treatment","Day 19",28,"QTcF","msec",427,434,-7,"",19
+"S40671","Treatment","Day 20",29,"QTcF","msec",442,434,8,"",20
+"S40671","Treatment","Day 21",30,"QTcF","msec",440,434,6,"",21
+"S40671","Treatment","Day 22",31,"QTcF","msec",429,434,-5,"",22
+"S40671","Treatment","Day 23",32,"QTcF","msec",448,434,14,"",23
+"S40671","Treatment","Day 24",33,"QTcF","msec",442,434,8,"",24
+"S40671","Treatment","Day 25",34,"QTcF","msec",434,434,0,"",25
+"S40671","Treatment","Day 26",35,"QTcF","msec",434,434,0,"",26
+"S40671","Treatment","Day 27",36,"QTcF","msec",440,434,6,"",27
+"S40671","Treatment","Day 28",37,"QTcF","msec",441,434,7,"",28
+"S40671","Treatment","Day 29",38,"QTcF","msec",433,434,-1,"",29
+"S40671","Treatment","Day 30",39,"QTcF","msec",437,434,3,"",30
+"S40671","Treatment","Day 31",40,"QTcF","msec",454,434,20,"",31
+"S40671","Treatment","Day 32",41,"QTcF","msec",430,434,-4,"",32
+"S40671","Treatment","Day 33",42,"QTcF","msec",446,434,12,"",33
+"S40671","Treatment","Day 34",43,"QTcF","msec",434,434,0,"",34
+"S40671","Treatment","Day 35",44,"QTcF","msec",444,434,10,"",35
+"S40671","Treatment","Day 36",45,"QTcF","msec",446,434,12,"",36
+"S40671","Treatment","Day 37",46,"QTcF","msec",436,434,2,"",37
+"S40671","Treatment","Day 38",47,"QTcF","msec",439,434,5,"",38
+"S40671","Treatment","Day 39",48,"QTcF","msec",440,434,6,"",39
+"S40671","Treatment","Day 40",49,"QTcF","msec",448,434,14,"",40
+"S40671","Treatment","EOS",50,"QTcF","msec",430,434,-4,"",54
+"S48482","Treatment","Screening",0,"QTcF","msec",430,423,7,"",-26
+"S48482","Treatment","Day -21",1,"QTcF","msec",452,423,29,"",-21
+"S48482","Treatment","Day -8",2,"QTcF","msec",422,423,-1,"",-8
+"S48482","Treatment","Day -6 & -5 Start",3,"QTcF","msec",450,423,27,"",-7
+"S48482","Treatment","Day -7",4,"QTcF","msec",442,423,19,"",-7
+"S48482","Treatment","Day -6 through -5",5,"QTcF","msec",432,423,9,"",-6
+"S48482","Treatment","Day -4",6,"QTcF","msec",435,423,12,"",-4
+"S48482","Treatment","Day -3",7,"QTcF","msec",436,423,13,"",-3
+"S48482","Treatment","Day -2",8,"QTcF","msec",427,423,4,"",-2
+"S48482","Treatment","Day -1",9,"QTcF","msec",429,423,6,"",-1
+"S48482","Treatment","Day 1",10,"QTcF","msec",423,423,0,"Y",1
+"S48482","Treatment","Day 2",11,"QTcF","msec",433,423,10,"",2
+"S48482","Treatment","Day 3",12,"QTcF","msec",430,423,7,"",3
+"S48482","Treatment","Day 4",13,"QTcF","msec",432,423,9,"",4
+"S48482","Treatment","Day 5",14,"QTcF","msec",430,423,7,"",5
+"S48482","Treatment","Day 6",15,"QTcF","msec",430,423,7,"",6
+"S48482","Treatment","Day 7",16,"QTcF","msec",434,423,11,"",7
+"S48482","Treatment","Day 8",17,"QTcF","msec",442,423,19,"",8
+"S48482","Treatment","Day 9",18,"QTcF","msec",435,423,12,"",9
+"S48482","Treatment","Day 10",19,"QTcF","msec",443,423,20,"",10
+"S48482","Treatment","Day 11",20,"QTcF","msec",446,423,23,"",11
+"S48482","Treatment","Day 12",21,"QTcF","msec",447,423,24,"",12
+"S48482","Treatment","Day 13",22,"QTcF","msec",442,423,19,"",13
+"S48482","Treatment","Day 14",23,"QTcF","msec",431,423,8,"",14
+"S48482","Treatment","Day 15",24,"QTcF","msec",438,423,15,"",15
+"S48482","Treatment","Day 16",25,"QTcF","msec",445,423,22,"",16
+"S48482","Treatment","Day 17",26,"QTcF","msec",426,423,3,"",17
+"S48482","Treatment","Day 18",27,"QTcF","msec",441,423,18,"",18
+"S48482","Treatment","Day 19",28,"QTcF","msec",438,423,15,"",19
+"S48482","Treatment","Day 20",29,"QTcF","msec",423,423,0,"",20
+"S48482","Treatment","Day 21",30,"QTcF","msec",440,423,17,"",21
+"S48482","Treatment","Day 22",31,"QTcF","msec",438,423,15,"",22
+"S48482","Treatment","Day 23",32,"QTcF","msec",445,423,22,"",23
+"S48482","Treatment","Day 24",33,"QTcF","msec",425,423,2,"",24
+"S48482","Treatment","Day 25",34,"QTcF","msec",428,423,5,"",25
+"S48482","Treatment","Day 26",35,"QTcF","msec",430,423,7,"",26
+"S48482","Treatment","Day 27",36,"QTcF","msec",438,423,15,"",27
+"S48482","Treatment","Day 28",37,"QTcF","msec",439,423,16,"",28
+"S48482","Treatment","Day 29",38,"QTcF","msec",432,423,9,"",29
+"S48482","Treatment","Day 30",39,"QTcF","msec",414,423,-9,"",30
+"S48482","Treatment","Day 31",40,"QTcF","msec",437,423,14,"",31
+"S48482","Treatment","Day 32",41,"QTcF","msec",430,423,7,"",32
+"S48482","Treatment","Day 33",42,"QTcF","msec",415,423,-8,"",33
+"S48482","Treatment","Day 34",43,"QTcF","msec",431,423,8,"",34
+"S48482","Treatment","Day 35",44,"QTcF","msec",433,423,10,"",35
+"S48482","Treatment","Day 36",45,"QTcF","msec",437,423,14,"",36
+"S48482","Treatment","Day 37",46,"QTcF","msec",443,423,20,"",37
+"S48482","Treatment","Day 38",47,"QTcF","msec",437,423,14,"",38
+"S48482","Treatment","Day 39",48,"QTcF","msec",424,423,1,"",39
+"S48482","Treatment","Day 40",49,"QTcF","msec",430,423,7,"",40
+"S48482","Treatment","EOS",50,"QTcF","msec",434,423,11,"",54
+"S54900","Treatment","Screening",0,"QTcF","msec",433,430,3,"",-42
+"S54900","Treatment","Day -21",1,"QTcF","msec",421,430,-9,"",-21
+"S54900","Treatment","Day -8",2,"QTcF","msec",435,430,5,"",-8
+"S54900","Treatment","Day -6 & -5 Start",3,"QTcF","msec",413,430,-17,"",-7
+"S54900","Treatment","Day -7",4,"QTcF","msec",433,430,3,"",-7
+"S54900","Treatment","Day -6 through -5",5,"QTcF","msec",436,430,6,"",-6
+"S54900","Treatment","Day -4",6,"QTcF","msec",412,430,-18,"",-4
+"S54900","Treatment","Day -3",7,"QTcF","msec",429,430,-1,"",-3
+"S54900","Treatment","Day -2",8,"QTcF","msec",415,430,-15,"",-2
+"S54900","Treatment","Day -1",9,"QTcF","msec",421,430,-9,"",-1
+"S54900","Treatment","Day 1",10,"QTcF","msec",430,430,0,"Y",1
+"S54900","Treatment","Day 2",11,"QTcF","msec",425,430,-5,"",2
+"S54900","Treatment","Day 3",12,"QTcF","msec",418,430,-12,"",3
+"S54900","Treatment","Day 4",13,"QTcF","msec",409,430,-21,"",4
+"S54900","Treatment","Day 5",14,"QTcF","msec",432,430,2,"",5
+"S54900","Treatment","Day 6",15,"QTcF","msec",439,430,9,"",6
+"S54900","Treatment","Day 7",16,"QTcF","msec",419,430,-11,"",7
+"S54900","Treatment","Day 8",17,"QTcF","msec",420,430,-10,"",8
+"S54900","Treatment","Day 9",18,"QTcF","msec",431,430,1,"",9
+"S54900","Treatment","Day 10",19,"QTcF","msec",418,430,-12,"",10
+"S54900","Treatment","Day 11",20,"QTcF","msec",427,430,-3,"",11
+"S54900","Treatment","Day 12",21,"QTcF","msec",412,430,-18,"",12
+"S54900","Treatment","Day 13",22,"QTcF","msec",422,430,-8,"",13
+"S57666","Treatment","Screening",0,"QTcF","msec",407,409,-2,"",-35
+"S57666","Treatment","Day -21",1,"QTcF","msec",410,409,1,"",-21
+"S57666","Treatment","Day -8",2,"QTcF","msec",406,409,-3,"",-8
+"S57666","Treatment","Day -6 & -5 Start",3,"QTcF","msec",406,409,-3,"",-7
+"S57666","Treatment","Day -7",4,"QTcF","msec",397,409,-12,"",-7
+"S57666","Treatment","Day -6 through -5",5,"QTcF","msec",411,409,2,"",-6
+"S57666","Treatment","Day -4",6,"QTcF","msec",399,409,-10,"",-4
+"S57666","Treatment","Day -3",7,"QTcF","msec",408,409,-1,"",-3
+"S57666","Treatment","Day -2",8,"QTcF","msec",400,409,-9,"",-2
+"S57666","Treatment","Day -1",9,"QTcF","msec",397,409,-12,"",-1
+"S57666","Treatment","Day 1",10,"QTcF","msec",409,409,0,"Y",1
+"S57666","Treatment","Day 2",11,"QTcF","msec",412,409,3,"",2
+"S57666","Treatment","Day 3",12,"QTcF","msec",407,409,-2,"",3
+"S57666","Treatment","Day 4",13,"QTcF","msec",398,409,-11,"",4
+"S57666","Treatment","Day 5",14,"QTcF","msec",413,409,4,"",5
+"S57666","Treatment","Day 6",15,"QTcF","msec",399,409,-10,"",6
+"S57666","Treatment","Day 7",16,"QTcF","msec",404,409,-5,"",7
+"S57666","Treatment","Day 8",17,"QTcF","msec",409,409,0,"",8
+"S57666","Treatment","Day 9",18,"QTcF","msec",396,409,-13,"",9
+"S57666","Treatment","Day 10",19,"QTcF","msec",411,409,2,"",10
+"S57666","Treatment","Day 11",20,"QTcF","msec",413,409,4,"",11
+"S57666","Treatment","Day 12",21,"QTcF","msec",412,409,3,"",12
+"S57666","Treatment","Day 13",22,"QTcF","msec",410,409,1,"",13
+"S57666","Treatment","Day 14",23,"QTcF","msec",396,409,-13,"",14
+"S57666","Treatment","Day 15",24,"QTcF","msec",401,409,-8,"",15
+"S57666","Treatment","Day 16",25,"QTcF","msec",422,409,13,"",16
+"S57666","Treatment","Day 17",26,"QTcF","msec",406,409,-3,"",17
+"S57666","Treatment","Day 18",27,"QTcF","msec",400,409,-9,"",18
+"S57666","Treatment","Day 19",28,"QTcF","msec",404,409,-5,"",19
+"S57666","Treatment","Day 20",29,"QTcF","msec",406,409,-3,"",20
+"S57666","Treatment","Day 21",30,"QTcF","msec",404,409,-5,"",21
+"S57666","Treatment","Day 22",31,"QTcF","msec",391,409,-18,"",22
+"S57666","Treatment","Day 23",32,"QTcF","msec",403,409,-6,"",23
+"S57666","Treatment","Day 24",33,"QTcF","msec",405,409,-4,"",24
+"S57666","Treatment","Day 25",34,"QTcF","msec",406,409,-3,"",25
+"S57666","Treatment","Day 26",35,"QTcF","msec",404,409,-5,"",26
+"S57666","Treatment","Day 27",36,"QTcF","msec",410,409,1,"",27
+"S57666","Treatment","Day 28",37,"QTcF","msec",400,409,-9,"",28
+"S57666","Treatment","Day 29",38,"QTcF","msec",411,409,2,"",29
+"S57666","Treatment","Day 30",39,"QTcF","msec",405,409,-4,"",30
+"S57666","Treatment","Day 31",40,"QTcF","msec",395,409,-14,"",31
+"S57666","Treatment","Day 32",41,"QTcF","msec",407,409,-2,"",32
+"S57666","Treatment","Day 33",42,"QTcF","msec",404,409,-5,"",33
+"S57666","Treatment","Day 34",43,"QTcF","msec",392,409,-17,"",34
+"S57666","Treatment","Day 35",44,"QTcF","msec",403,409,-6,"",35
+"S58126","Treatment","Screening",0,"QTcF","msec",395,408,-13,"",-12
+"S58126","Treatment","Day -21",1,"QTcF","msec",394,408,-14,"",-21
+"S58126","Treatment","Day -8",2,"QTcF","msec",400,408,-8,"",-8
+"S58126","Treatment","Day -6 & -5 Start",3,"QTcF","msec",408,408,0,"",-7
+"S58126","Treatment","Day -7",4,"QTcF","msec",407,408,-1,"",-7
+"S58126","Treatment","Day -6 through -5",5,"QTcF","msec",403,408,-5,"",-6
+"S58126","Treatment","Day -4",6,"QTcF","msec",397,408,-11,"",-4
+"S58126","Treatment","Day -3",7,"QTcF","msec",387,408,-21,"",-3
+"S58126","Treatment","Day -2",8,"QTcF","msec",392,408,-16,"",-2
+"S58126","Treatment","Day -1",9,"QTcF","msec",416,408,8,"",-1
+"S58126","Treatment","Day 1",10,"QTcF","msec",408,408,0,"Y",1
+"S58126","Treatment","Day 2",11,"QTcF","msec",395,408,-13,"",2
+"S58126","Treatment","Day 3",12,"QTcF","msec",394,408,-14,"",3
+"S58126","Treatment","Day 4",13,"QTcF","msec",394,408,-14,"",4
+"S58126","Treatment","Day 5",14,"QTcF","msec",402,408,-6,"",5
+"S58126","Treatment","Day 6",15,"QTcF","msec",404,408,-4,"",6
+"S58126","Treatment","Day 7",16,"QTcF","msec",395,408,-13,"",7
+"S58126","Treatment","Day 8",17,"QTcF","msec",400,408,-8,"",8
+"S58126","Treatment","Day 9",18,"QTcF","msec",406,408,-2,"",9
+"S58126","Treatment","Day 10",19,"QTcF","msec",407,408,-1,"",10
+"S58126","Treatment","Day 11",20,"QTcF","msec",396,408,-12,"",11
+"S58126","Treatment","Day 12",21,"QTcF","msec",399,408,-9,"",12
+"S58126","Treatment","Day 13",22,"QTcF","msec",390,408,-18,"",13
+"S58126","Treatment","Day 14",23,"QTcF","msec",404,408,-4,"",14
+"S58126","Treatment","Day 15",24,"QTcF","msec",402,408,-6,"",15
+"S58126","Treatment","Day 16",25,"QTcF","msec",396,408,-12,"",16
+"S58126","Treatment","Day 17",26,"QTcF","msec",392,408,-16,"",17
+"S63645","Treatment","Screening",0,"QTcF","msec",382,390,-8,"",-33
+"S63645","Treatment","Day -21",1,"QTcF","msec",387,390,-3,"",-21
+"S63645","Treatment","Day -8",2,"QTcF","msec",381,390,-9,"",-8
+"S63645","Treatment","Day -6 & -5 Start",3,"QTcF","msec",391,390,1,"",-7
+"S63645","Treatment","Day -7",4,"QTcF","msec",397,390,7,"",-7
+"S63645","Treatment","Day -6 through -5",5,"QTcF","msec",393,390,3,"",-6
+"S63645","Treatment","Day -4",6,"QTcF","msec",391,390,1,"",-4
+"S63645","Treatment","Day -3",7,"QTcF","msec",393,390,3,"",-3
+"S63645","Treatment","Day -2",8,"QTcF","msec",381,390,-9,"",-2
+"S63645","Treatment","Day -1",9,"QTcF","msec",398,390,8,"",-1
+"S63645","Treatment","Day 1",10,"QTcF","msec",390,390,0,"Y",1
+"S63645","Treatment","Day 2",11,"QTcF","msec",389,390,-1,"",2
+"S63645","Treatment","Day 3",12,"QTcF","msec",383,390,-7,"",3
+"S63645","Treatment","Day 4",13,"QTcF","msec",384,390,-6,"",4
+"S63645","Treatment","Day 5",14,"QTcF","msec",390,390,0,"",5
+"S63645","Treatment","Day 6",15,"QTcF","msec",385,390,-5,"",6
+"S63645","Treatment","Day 7",16,"QTcF","msec",402,390,12,"",7
+"S63645","Treatment","Day 8",17,"QTcF","msec",383,390,-7,"",8
+"S63645","Treatment","Day 9",18,"QTcF","msec",371,390,-19,"",9
+"S63645","Treatment","Day 10",19,"QTcF","msec",387,390,-3,"",10
+"S63645","Treatment","Day 11",20,"QTcF","msec",380,390,-10,"",11
+"S63645","Treatment","Day 12",21,"QTcF","msec",395,390,5,"",12
+"S63645","Treatment","Day 13",22,"QTcF","msec",384,390,-6,"",13
+"S63645","Treatment","Day 14",23,"QTcF","msec",391,390,1,"",14
+"S63645","Treatment","Day 15",24,"QTcF","msec",401,390,11,"",15
+"S63645","Treatment","Day 16",25,"QTcF","msec",393,390,3,"",16
+"S63645","Treatment","Day 17",26,"QTcF","msec",391,390,1,"",17
+"S63645","Treatment","Day 18",27,"QTcF","msec",401,390,11,"",18
+"S63645","Treatment","Day 19",28,"QTcF","msec",394,390,4,"",19
+"S63645","Treatment","Day 20",29,"QTcF","msec",396,390,6,"",20
+"S63645","Treatment","Day 21",30,"QTcF","msec",385,390,-5,"",21
+"S63645","Treatment","Day 22",31,"QTcF","msec",390,390,0,"",22
+"S63645","Treatment","Day 23",32,"QTcF","msec",386,390,-4,"",23
+"S63645","Treatment","Day 24",33,"QTcF","msec",400,390,10,"",24
+"S63645","Treatment","Day 25",34,"QTcF","msec",402,390,12,"",25
+"S63645","Treatment","Day 26",35,"QTcF","msec",382,390,-8,"",26
+"S63645","Treatment","Day 27",36,"QTcF","msec",388,390,-2,"",27
+"S63645","Treatment","Day 28",37,"QTcF","msec",395,390,5,"",28
+"S63645","Treatment","Day 29",38,"QTcF","msec",389,390,-1,"",29
+"S63645","Treatment","Day 30",39,"QTcF","msec",386,390,-4,"",30
+"S63645","Treatment","Day 31",40,"QTcF","msec",390,390,0,"",31
+"S63645","Treatment","Day 32",41,"QTcF","msec",390,390,0,"",32
+"S63645","Treatment","Day 33",42,"QTcF","msec",406,390,16,"",33
+"S63645","Treatment","Day 34",43,"QTcF","msec",391,390,1,"",34
+"S63645","Treatment","Day 35",44,"QTcF","msec",378,390,-12,"",35
+"S63645","Treatment","Day 36",45,"QTcF","msec",398,390,8,"",36
+"S63645","Treatment","Day 37",46,"QTcF","msec",392,390,2,"",37
+"S63645","Treatment","Day 38",47,"QTcF","msec",390,390,0,"",38
+"S63645","Treatment","Day 39",48,"QTcF","msec",386,390,-4,"",39
+"S63645","Treatment","Day 40",49,"QTcF","msec",380,390,-10,"",40
+"S63645","Treatment","EOS",50,"QTcF","msec",394,390,4,"",52
+"S65603","Treatment","Screening",0,"QTcF","msec",419,430,-11,"",-29
+"S65603","Treatment","Day -21",1,"QTcF","msec",428,430,-2,"",-21
+"S65603","Treatment","Day -8",2,"QTcF","msec",425,430,-5,"",-8
+"S65603","Treatment","Day -6 & -5 Start",3,"QTcF","msec",416,430,-14,"",-7
+"S65603","Treatment","Day -7",4,"QTcF","msec",427,430,-3,"",-7
+"S65603","Treatment","Day -6 through -5",5,"QTcF","msec",419,430,-11,"",-6
+"S65603","Treatment","Day -4",6,"QTcF","msec",430,430,0,"",-4
+"S65603","Treatment","Day -3",7,"QTcF","msec",414,430,-16,"",-3
+"S65603","Treatment","Day -2",8,"QTcF","msec",421,430,-9,"",-2
+"S65603","Treatment","Day -1",9,"QTcF","msec",424,430,-6,"",-1
+"S65603","Treatment","Day 1",10,"QTcF","msec",430,430,0,"Y",1
+"S65603","Treatment","Day 2",11,"QTcF","msec",428,430,-2,"",2
+"S65603","Treatment","Day 3",12,"QTcF","msec",422,430,-8,"",3
+"S65603","Treatment","Day 4",13,"QTcF","msec",427,430,-3,"",4
+"S65603","Treatment","Day 5",14,"QTcF","msec",420,430,-10,"",5
+"S65603","Treatment","Day 6",15,"QTcF","msec",428,430,-2,"",6
+"S65603","Treatment","Day 7",16,"QTcF","msec",420,430,-10,"",7
+"S65603","Treatment","Day 8",17,"QTcF","msec",409,430,-21,"",8
+"S65603","Treatment","Day 9",18,"QTcF","msec",410,430,-20,"",9
+"S65603","Treatment","Day 10",19,"QTcF","msec",424,430,-6,"",10
+"S65603","Treatment","Day 11",20,"QTcF","msec",419,430,-11,"",11
+"S65603","Treatment","Day 12",21,"QTcF","msec",429,430,-1,"",12
+"S65603","Treatment","Day 13",22,"QTcF","msec",409,430,-21,"",13
+"S65603","Treatment","Day 14",23,"QTcF","msec",427,430,-3,"",14
+"S65603","Treatment","Day 15",24,"QTcF","msec",430,430,0,"",15
+"S65603","Treatment","Day 16",25,"QTcF","msec",427,430,-3,"",16
+"S65603","Treatment","Day 17",26,"QTcF","msec",409,430,-21,"",17
+"S65603","Treatment","Day 18",27,"QTcF","msec",424,430,-6,"",18
+"S65603","Treatment","Day 19",28,"QTcF","msec",428,430,-2,"",19
+"S65603","Treatment","Day 20",29,"QTcF","msec",430,430,0,"",20
+"S65603","Treatment","Day 21",30,"QTcF","msec",417,430,-13,"",21
+"S65603","Treatment","Day 22",31,"QTcF","msec",410,430,-20,"",22
+"S65603","Treatment","Day 23",32,"QTcF","msec",422,430,-8,"",23
+"S65603","Treatment","Day 24",33,"QTcF","msec",426,430,-4,"",24
+"S65603","Treatment","Day 25",34,"QTcF","msec",414,430,-16,"",25
+"S65603","Treatment","Day 26",35,"QTcF","msec",415,430,-15,"",26
+"S65603","Treatment","Day 27",36,"QTcF","msec",425,430,-5,"",27
+"S68240","Treatment","Screening",0,"QTcF","msec",430,419,11,"",-34
+"S68240","Treatment","Day -21",1,"QTcF","msec",428,419,9,"",-21
+"S68240","Treatment","Day -8",2,"QTcF","msec",421,419,2,"",-8
+"S68240","Treatment","Day -6 & -5 Start",3,"QTcF","msec",421,419,2,"",-7
+"S68240","Treatment","Day -7",4,"QTcF","msec",420,419,1,"",-7
+"S68240","Treatment","Day -6 through -5",5,"QTcF","msec",427,419,8,"",-6
+"S68240","Treatment","Day -4",6,"QTcF","msec",410,419,-9,"",-4
+"S68240","Treatment","Day -3",7,"QTcF","msec",432,419,13,"",-3
+"S68240","Treatment","Day -2",8,"QTcF","msec",424,419,5,"",-2
+"S68240","Treatment","Day -1",9,"QTcF","msec",422,419,3,"",-1
+"S68240","Treatment","Day 1",10,"QTcF","msec",419,419,0,"Y",1
+"S68240","Treatment","Day 2",11,"QTcF","msec",428,419,9,"",2
+"S68240","Treatment","Day 3",12,"QTcF","msec",415,419,-4,"",3
+"S68240","Treatment","Day 4",13,"QTcF","msec",427,419,8,"",4
+"S68240","Treatment","Day 5",14,"QTcF","msec",434,419,15,"",5
+"S68240","Treatment","Day 6",15,"QTcF","msec",428,419,9,"",6
+"S68240","Treatment","Day 7",16,"QTcF","msec",414,419,-5,"",7
+"S68240","Treatment","Day 8",17,"QTcF","msec",437,419,18,"",8
+"S68240","Treatment","Day 9",18,"QTcF","msec",410,419,-9,"",9
+"S68240","Treatment","Day 10",19,"QTcF","msec",412,419,-7,"",10
+"S68240","Treatment","Day 11",20,"QTcF","msec",420,419,1,"",11
+"S68240","Treatment","Day 12",21,"QTcF","msec",424,419,5,"",12
+"S68240","Treatment","Day 13",22,"QTcF","msec",398,419,-21,"",13
+"S68240","Treatment","Day 14",23,"QTcF","msec",425,419,6,"",14
+"S68240","Treatment","Day 15",24,"QTcF","msec",436,419,17,"",15
+"S68240","Treatment","Day 16",25,"QTcF","msec",432,419,13,"",16
+"S68240","Treatment","Day 17",26,"QTcF","msec",421,419,2,"",17
+"S68240","Treatment","Day 18",27,"QTcF","msec",412,419,-7,"",18
+"S68240","Treatment","Day 19",28,"QTcF","msec",444,419,25,"",19
+"S68240","Treatment","Day 20",29,"QTcF","msec",437,419,18,"",20
+"S68240","Treatment","Day 21",30,"QTcF","msec",430,419,11,"",21
+"S68240","Treatment","Day 22",31,"QTcF","msec",423,419,4,"",22
+"S68240","Treatment","Day 23",32,"QTcF","msec",420,419,1,"",23
+"S68240","Treatment","Day 24",33,"QTcF","msec",426,419,7,"",24
+"S68381","Treatment","Screening",0,"QTcF","msec",410,411,-1,"",-32
+"S68381","Treatment","Day -21",1,"QTcF","msec",412,411,1,"",-21
+"S68381","Treatment","Day -8",2,"QTcF","msec",407,411,-4,"",-8
+"S68381","Treatment","Day -6 & -5 Start",3,"QTcF","msec",405,411,-6,"",-7
+"S68381","Treatment","Day -7",4,"QTcF","msec",400,411,-11,"",-7
+"S68381","Treatment","Day -6 through -5",5,"QTcF","msec",399,411,-12,"",-6
+"S68381","Treatment","Day -4",6,"QTcF","msec",416,411,5,"",-4
+"S68381","Treatment","Day -3",7,"QTcF","msec",415,411,4,"",-3
+"S68381","Treatment","Day -2",8,"QTcF","msec",387,411,-24,"",-2
+"S68381","Treatment","Day -1",9,"QTcF","msec",412,411,1,"",-1
+"S68381","Treatment","Day 1",10,"QTcF","msec",411,411,0,"Y",1
+"S68381","Treatment","Day 2",11,"QTcF","msec",412,411,1,"",2
+"S68381","Treatment","Day 3",12,"QTcF","msec",412,411,1,"",3
+"S68381","Treatment","Day 4",13,"QTcF","msec",411,411,0,"",4
+"S68381","Treatment","Day 5",14,"QTcF","msec",421,411,10,"",5
+"S68381","Treatment","Day 6",15,"QTcF","msec",407,411,-4,"",6
+"S68381","Treatment","Day 7",16,"QTcF","msec",404,411,-7,"",7
+"S68381","Treatment","Day 8",17,"QTcF","msec",407,411,-4,"",8
+"S68381","Treatment","Day 9",18,"QTcF","msec",401,411,-10,"",9
+"S68381","Treatment","Day 10",19,"QTcF","msec",413,411,2,"",10
+"S68381","Treatment","Day 11",20,"QTcF","msec",416,411,5,"",11
+"S8340","Treatment","Screening",0,"QTcF","msec",417,409,8,"",-12
+"S8340","Treatment","Day -21",1,"QTcF","msec",410,409,1,"",-21
+"S8340","Treatment","Day -8",2,"QTcF","msec",408,409,-1,"",-8
+"S8340","Treatment","Day -6 & -5 Start",3,"QTcF","msec",415,409,6,"",-7
+"S8340","Treatment","Day -7",4,"QTcF","msec",416,409,7,"",-7
+"S8340","Treatment","Day -6 through -5",5,"QTcF","msec",406,409,-3,"",-6
+"S8340","Treatment","Day -4",6,"QTcF","msec",408,409,-1,"",-4
+"S8340","Treatment","Day -3",7,"QTcF","msec",401,409,-8,"",-3
+"S8340","Treatment","Day -2",8,"QTcF","msec",413,409,4,"",-2
+"S8340","Treatment","Day -1",9,"QTcF","msec",412,409,3,"",-1
+"S8340","Treatment","Day 1",10,"QTcF","msec",409,409,0,"Y",1
+"S8340","Treatment","Day 2",11,"QTcF","msec",407,409,-2,"",2
+"S8340","Treatment","Day 3",12,"QTcF","msec",409,409,0,"",3
+"S8340","Treatment","Day 4",13,"QTcF","msec",411,409,2,"",4
+"S8340","Treatment","Day 5",14,"QTcF","msec",418,409,9,"",5
+"S8340","Treatment","Day 6",15,"QTcF","msec",410,409,1,"",6
+"S8340","Treatment","Day 7",16,"QTcF","msec",409,409,0,"",7
+"S8340","Treatment","Day 8",17,"QTcF","msec",406,409,-3,"",8
+"S8340","Treatment","Day 9",18,"QTcF","msec",413,409,4,"",9
+"S8340","Treatment","Day 10",19,"QTcF","msec",412,409,3,"",10
+"S8340","Treatment","Day 11",20,"QTcF","msec",411,409,2,"",11
+"S8340","Treatment","Day 12",21,"QTcF","msec",392,409,-17,"",12
+"S8340","Treatment","Day 13",22,"QTcF","msec",400,409,-9,"",13
